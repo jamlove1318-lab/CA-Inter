@@ -1,4 +1,5 @@
 import { CaseStudyQuestion } from '../types/question';
+import { PAPER56_EXTRA_CASE_STUDIES } from './paper56CaseStudies';
 
 export const CASE_STUDIES_DATABASE: CaseStudyQuestion[] = [
   {
@@ -475,4 +476,5 @@ Conclusion: Mr. Alok's participation through video conferencing from the US is l
       }
     ]
   }
+  ...PAPER56_EXTRA_CASE_STUDIES,
 ];
