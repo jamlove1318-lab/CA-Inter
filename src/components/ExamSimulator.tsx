@@ -40,8 +40,7 @@ export const ExamSimulator: React.FC = () => {
   // Filter paper questions with guaranteed full sets
   const paperSubject = CA_INTER_SUBJECTS.find(s => s.id === selectedSubjectId) || CA_INTER_SUBJECTS[0];
   const paperMcqs = React.useMemo(() => {
-    // Paper 4 (Costing) is descriptive-only in the CA Intermediate scheme.
-    if (paperSubject.mcqMarks === 0) return [];
+    // All six CA Intermediate papers include the MCQ component under the new scheme.
     const list = MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId).map(q => shuffleMcqOptions(q));
     while (list.length < 5) {
       list.push(QuestionGeneratorService.generateDynamicMcq(selectedSubjectId));
