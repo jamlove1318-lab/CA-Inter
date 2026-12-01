@@ -42,13 +42,70 @@ The repository should retain an attempt tag and syllabus-version check for every
 - [January 2027 Paper 6 RTP](https://boslive.icai.org/revision_test_paper/94901bos-aps6603-jan2027-p6.pdf)
 - [January 2027 RTP index and paper-wise coverage reference](https://caharshgupta.com/ca-inter-rtp-revision-test-papers/)
 
-The January 2027 RTP is a high-priority source because it is specific to the target attempt. Its coverage summaries indicate:
-- Paper 5: 20 questions, comprising case-scenario MCQs, independent MCQs and descriptive questions, with all 11 chapters represented.
-- Paper 6: separate FM and SM sections, case-based MCQs, independent MCQs and descriptive questions, including both numerical and theory/application work.
+The January 2027 RTP is a high-priority source because it is specific to the target attempt. An independent index records 16 Paper 5 questions and 28 Paper 6 questions; counting conventions can differ when subparts and caselets are counted separately, so the official PDF is authoritative. The indexed coverage includes case-scenario MCQs, independent MCQs and descriptive questions, with Paper 6 separated into FM and SM work.\n\nThe RTP is used to identify topic coverage and question construction patterns. This repository's added questions are independently written practice variations, not copied RTP questions.
 
-The RTP is used to identify topic coverage and question construction patterns. This repository's added questions are independently written practice variations, not copied RTP questions.
+#
+## Eight-attempt new-scheme PYQ corpus
 
-### ICAI Mock Test Papers
+The following official ICAI question-paper PDFs cover the May 2024 to September 2026 new-scheme attempts. These are the source-paper set for chapter and question-pattern review.
+
+| Attempt | Paper 5 — Auditing and Ethics | Paper 6 — FM and SM |
+|---|---|---|
+| September 2026 | [Official PDF](https://resource.cdn.icai.org/94207bos-aps4903-int-sep2026-p5.pdf) | [Official PDF](https://resource.cdn.icai.org/94309bos-aps4903-int-sep2026-p6.pdf) |
+| May 2026 | [Official PDF](https://resource.cdn.icai.org/92223bos-aps4903-int-may2026-p5.pdf) | [Official PDF](https://resource.cdn.icai.org/92261bos-aps4903-int-may2026-p6.pdf) |
+| January 2026 | [Official PDF](https://resource.cdn.icai.org/90667bos-aps3856-int-jan2026-p5.pdf) | [Official PDF](https://resource.cdn.icai.org/90369bos-aps3856-int-jan2026-p6.pdf) |
+| September 2025 | [Official PDF](https://resource.cdn.icai.org/88273bos-aps2271-int-p5-sep2025.pdf) | [Official PDF](https://resource.cdn.icai.org/88294bos160925.pdf) |
+| May 2025 | [Official PDF](https://resource.cdn.icai.org/86050bos-aps471-int-p5.pdf) | [Official PDF](https://resource.cdn.icai.org/86051bos-aps471-int-p6.pdf) |
+| January 2025 | [Official PDF](https://resource.cdn.icai.org/84223bos67894-p5.pdf) | [Official PDF](https://resource.cdn.icai.org/84224bos67894-p6.pdf) |
+| September 2024 | [Official PDF](https://resource.cdn.icai.org/82232bos66294.pdf) | [Official PDF](https://resource.cdn.icai.org/82246bos66313.pdf) |
+| May 2024 | [Official PDF](https://resource.cdn.icai.org/80289bos64445.pdf) | [Official PDF](https://resource.cdn.icai.org/80550bos64734.pdf) |
+
+The public [CAprep paper index](https://www.caprep.co.in/papers/intermediate) lists PYQ, RTP and MTP material for these attempts and records indexed question counts. It is an independent third-party index, not an ICAI publication. Its counts are useful for navigation only and must not be confused with the official marks or question-paper structure.
+
+## Historical chapter trend used to set revision priority
+
+An independent CAprep analysis indexes eight new-scheme attempts (May 2024 to September 2026). The observed averages below are not official ICAI weightages, are not a prediction, and can be affected by shared marks across multi-topic questions.
+
+**Paper 5 — average indexed marks across eight attempts**
+- Audit Evidence: 18.88 (appeared in 8/8)
+- Audit Report: 14.88 (8/8)
+- Audit of Items of Financial Statements: 14.44 (8/8)
+- Audit Strategy and Planning: 12.44 (8/8)
+- Risk Assessment and Internal Control: 12.25 (8/8)
+- Ethics and Terms of Audit Engagements: 9.50 (8/8)
+- Special Features of Audit of Different Types of Entities: 7.75 (8/8)
+- Completion and Review: 7.63 (8/8)
+- Audit of Banks: 5.63 (8/8)
+- Nature, Objective and Scope of Audit: 4.88 (8/8)
+- Audit Documentation: 3.75 (7/8)
+
+**Paper 6 — average indexed marks across eight attempts**
+- Cost of Capital: 38.13 (8/8)
+- Financial Analysis and Planning — Ratio Analysis: 20.06 (8/8)
+- Introduction to Strategic Management: 17.31 (8/8)
+- Financing Decisions — Leverages: 6.63 (6/8)
+- Strategic Analysis — External Environment: 6.50 (5/8)
+- Strategic Analysis — Internal Environment: 6.38 (7/8)
+- Financing Decisions — Capital Structure: 5.81 (7/8)
+- Management of Working Capital: 5.81 (5/8)
+- Strategic Choices: 5.38 (5/8)
+- Investment Decisions: 4.81 (7/8)
+- Types of Financing: 1.50 (4/8)
+- Dividend Decision: 1.25 (3/8)
+- Strategy Implementation and Evaluation: 1.06 (4/8)
+- Scope and Objectives of Financial Management: 0.25 (1/8)
+
+Source: [CAprep Paper 5 chapter trend](https://www.caprep.co.in/ca-intermediate-auditing-and-ethics-weightage) and [CAprep Paper 6 chapter trend](https://www.caprep.co.in/ca-intermediate-financial-management-and-strategic-management-weightage). Use these as revision-priority signals only; prepare the full syllabus.
+
+## January 2027 MTP schedule and access status
+
+The January 2027 ICAI MTP schedule is:
+- Series I: Paper 5 on 27 November 2026; Paper 6 on 30 November 2026 (completed).
+- Series II: Paper 5 on 11 December 2026; Paper 6 on 14 December 2026 (upcoming as of 1 December 2026).
+
+The schedule and BoS access instructions are listed through the [ICAI BoS Knowledge Portal](https://boslive.icai.org/). Public guidance states that the question paper is uploaded on the day of the MTP and the answer key within 48 hours. The exact January 2027 Series I Paper 5 and Paper 6 PDFs have not yet been independently retrieved into this repository branch. Do not mark those exact MTP papers as reviewed or incorporated until their files are accessed and checked. Series II should be added after it is administered and the official answer keys are available.
+
+## ICAI Mock Test Papers
 
 Public ICAI BoS MTP resources used as additional pattern references include:
 
