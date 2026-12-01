@@ -9,7 +9,7 @@ export interface PastPaperMetadata {
   durationMinutes: number;
   difficultyRating: 'Moderate' | 'Hard' | 'Very Tricky' | 'Not rated';
   sourceUrl?: string;
-  sourceStatus?: 'linked-not-extracted' | 'official-rtp-linked-not-extracted';
+  sourceStatus?: 'linked-not-extracted' | 'official-rtp-linked-not-extracted' | 'partially-mapped';
   keyTopicsTested: string[];
   examinerObservations: string;
   recommendedForRevision: boolean;
@@ -76,7 +76,9 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     ],
     examinerObservations: 'Common pitfall was answering general theory without citing specific Standard on Auditing numbers (SA 705, SA 501, SA 505) and failing to address whether misstatement is pervasive.',
     recommendedForRevision: true,
-    questionIds: ['desc_p5_sa705_01', 'mcq_p5_01']
+    questionIds: ['desc_p5_sa705_01', 'mcq_p5_01'],
+    sourceUrl: 'https://resource.cdn.icai.org/80289bos64445.pdf',
+    sourceStatus: 'partially-mapped'
   },
   {
     id: 'pp_p3_may24',
@@ -140,7 +142,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
   }
 ,
   {
-    id: 'icai_sep2026_p5_past exam',
+    id: 'icai_sep2026_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI September 2026 Paper-5: Auditing and Ethics',
     session: 'September 2026',
@@ -157,7 +159,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_sep2026_p6_past exam',
+    id: 'icai_sep2026_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI September 2026 Paper-6: Financial Management and Strategic Management',
     session: 'September 2026',
@@ -174,7 +176,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_may2026_p5_past exam',
+    id: 'icai_may2026_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI May 2026 Paper-5: Auditing and Ethics',
     session: 'May 2026',
@@ -191,7 +193,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_may2026_p6_past exam',
+    id: 'icai_may2026_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI May 2026 Paper-6: Financial Management and Strategic Management',
     session: 'May 2026',
@@ -208,7 +210,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_jan2026_p5_past exam',
+    id: 'icai_jan2026_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI January 2026 Paper-5: Auditing and Ethics',
     session: 'January 2026',
@@ -225,7 +227,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_jan2026_p6_past exam',
+    id: 'icai_jan2026_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI January 2026 Paper-6: Financial Management and Strategic Management',
     session: 'January 2026',
@@ -242,7 +244,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_sep2025_p5_past exam',
+    id: 'icai_sep2025_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI September 2025 Paper-5: Auditing and Ethics',
     session: 'September 2025',
@@ -259,7 +261,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_sep2025_p6_past exam',
+    id: 'icai_sep2025_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI September 2025 Paper-6: Financial Management and Strategic Management',
     session: 'September 2025',
@@ -276,7 +278,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_may2025_p5_past exam',
+    id: 'icai_may2025_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI May 2025 Paper-5: Auditing and Ethics',
     session: 'May 2025',
@@ -293,7 +295,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_may2025_p6_past exam',
+    id: 'icai_may2025_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI May 2025 Paper-6: Financial Management and Strategic Management',
     session: 'May 2025',
@@ -310,7 +312,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_jan2025_p5_past exam',
+    id: 'icai_jan2025_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI January 2025 Paper-5: Auditing and Ethics',
     session: 'January 2025',
@@ -327,7 +329,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_jan2025_p6_past exam',
+    id: 'icai_jan2025_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI January 2025 Paper-6: Financial Management and Strategic Management',
     session: 'January 2025',
@@ -344,7 +346,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_sep2024_p5_past exam',
+    id: 'icai_sep2024_p5_past_exam',
     subjectId: 'p5_audit',
     title: 'ICAI September 2024 Paper-5: Auditing and Ethics',
     session: 'September 2024',
@@ -361,7 +363,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_sep2024_p6_past exam',
+    id: 'icai_sep2024_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI September 2024 Paper-6: Financial Management and Strategic Management',
     session: 'September 2024',
@@ -378,24 +380,7 @@ export const PAST_PAPERS_VAULT: PastPaperMetadata[] = [
     sourceStatus: 'linked-not-extracted'
   },
   {
-    id: 'icai_may2024_p5_past exam',
-    subjectId: 'p5_audit',
-    title: 'ICAI May 2024 Paper-5: Auditing and Ethics',
-    session: 'May 2024',
-    year: 2024,
-    type: 'Past Exam',
-    totalMarks: 100,
-    durationMinutes: 180,
-    difficultyRating: 'Not rated',
-    keyTopicsTested: [],
-    examinerObservations: 'Official source PDF linked. Question-by-question extraction and answer verification are not yet completed in this app; this entry is a source link, not an in-app solved paper.',
-    recommendedForRevision: true,
-    questionIds: [],
-    sourceUrl: 'https://resource.cdn.icai.org/80289bos64445.pdf',
-    sourceStatus: 'linked-not-extracted'
-  },
-  {
-    id: 'icai_may2024_p6_past exam',
+    id: 'icai_may2024_p6_past_exam',
     subjectId: 'p6_fm_sm',
     title: 'ICAI May 2024 Paper-6: Financial Management and Strategic Management',
     session: 'May 2024',
