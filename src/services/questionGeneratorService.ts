@@ -4722,7 +4722,7 @@ Required:
 
   public static generateDynamicCaseStudy(subjectId?: string): CaseStudyQuestion {
     if (subjectId === 'p5_audit' || subjectId === 'p6_fm_sm') {
-      const subjectCases = CASE_STUDIES_DATABASE.filter(item => item.subjectId === subjectId);
+      const subjectCases = CASE_STUDIES_DATABASE.filter(item => item.subjectId === subjectId && item.mcqs.every(question => question.subjectId === subjectId) && item.descriptiveQuestions.every(question => question.subjectId === subjectId));
       if (subjectCases.length === 0) throw new Error('No integrated case-study templates configured for ' + subjectId);
       const selected = this.drawFromPersistentCycle('case-study:' + subjectId, subjectCases);
       return this.cloneCaseStudyForPractice(selected);
