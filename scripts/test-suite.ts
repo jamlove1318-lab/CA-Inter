@@ -172,13 +172,13 @@ assert(p6Case.subjectId === 'p6_fm_sm' && p6Case.mcqs.every(question => question
 assert(p5Case.totalMarks === 15 && p6Case.totalMarks === 15, 'Paper 5 and Paper 6 integrated cases use 15-mark practice blueprints');
 
 (QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:descriptive:p5_audit'] = [];
-const p5DescriptiveCycle = Array.from({ length: 12 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p5_audit'));
+const p5DescriptiveCycle = Array.from({ length: paper5Descriptives.length + 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p5_audit'));
 const p5UniqueTextCount = new Set(p5DescriptiveCycle.map(question => question.questionText)).size;
-assert(p5UniqueTextCount === 12, `Paper 5 rotates 12 distinct descriptive blueprints without repetition (found ${p5UniqueTextCount})`);
+assert(p5UniqueTextCount === paper5Descriptives.length + 4, `Paper 5 rotates its full curated and dynamic descriptive pool without repetition (found ${p5UniqueTextCount})`);
 (QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:descriptive:p6_fm_sm'] = [];
-const p6DescriptiveCycle = Array.from({ length: 16 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p6_fm_sm'));
+const p6DescriptiveCycle = Array.from({ length: paper6Descriptives.length + 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p6_fm_sm'));
 const p6UniqueTextCount = new Set(p6DescriptiveCycle.map(question => question.questionText)).size;
-assert(p6UniqueTextCount === 16, `Paper 6 rotates 16 distinct descriptive blueprints without repetition (found ${p6UniqueTextCount})`);
+assert(p6UniqueTextCount === paper6Descriptives.length + 4, `Paper 6 rotates its full curated and dynamic descriptive pool without repetition (found ${p6UniqueTextCount})`);
 
 
 (QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:mcq:audit'] = [];
