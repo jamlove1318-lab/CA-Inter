@@ -57,7 +57,17 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
 }
 
-// 3. Audit that every static and generated question maps to a real syllabus chapter.
+// 3. Audit official CA Intermediate paper mark split.
+console.log('\\n3. Auditing CA Intermediate paper mark split...');
+for (const subject of CA_INTER_SUBJECTS) {
+  assert(subject.mcqMarks === 30, `${subject.code} includes 30 marks of MCQs`);
+  assert(subject.descriptiveMarks === 70, `${subject.code} includes 70 descriptive marks`);
+  assert(subject.mcqMarks + subject.descriptiveMarks === 100, `${subject.code} totals 100 marks`);
+}
+const costingSample = QuestionGeneratorService.generateDynamicMcq('p4_costing');
+assert(costingSample.subjectId === 'p4_costing', 'Paper 4 dynamic MCQ generator returns Costing questions');
+
+ // 4. Audit that every static and generated question maps to a real syllabus chapter.
 console.log('\\n3. Auditing question-to-chapter mapping...');
 const validChapterKeys = new Set(CA_INTER_SUBJECTS.flatMap(subject => subject.chapters.map(chapter => subject.id + ':' + chapter.id)));
 for (const question of [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE]) {
