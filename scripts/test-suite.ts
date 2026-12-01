@@ -141,9 +141,11 @@ assert(p5Case.subjectId === 'p5_audit' && p5Case.mcqs.every(question => question
 assert(p6Case.subjectId === 'p6_fm_sm' && p6Case.mcqs.every(question => question.subjectId === 'p6_fm_sm'), 'Paper 6 case-study generator returns only Paper 6 content');
 assert(p5Case.totalMarks === 15 && p6Case.totalMarks === 15, 'Paper 5 and Paper 6 integrated cases use 15-mark practice blueprints');
 
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:descriptive:p5_audit'] = [];
 const p5DescriptiveCycle = Array.from({ length: 12 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p5_audit'));
 const p5UniqueTextCount = new Set(p5DescriptiveCycle.map(question => question.questionText)).size;
 assert(p5UniqueTextCount === 12, `Paper 5 rotates 12 distinct descriptive blueprints without repetition (found ${p5UniqueTextCount})`);
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:descriptive:p6_fm_sm'] = [];
 const p6DescriptiveCycle = Array.from({ length: 16 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p6_fm_sm'));
 const p6UniqueTextCount = new Set(p6DescriptiveCycle.map(question => question.questionText)).size;
 assert(p6UniqueTextCount === 16, `Paper 6 rotates 16 distinct descriptive blueprints without repetition (found ${p6UniqueTextCount})`);
