@@ -1,0 +1,591 @@
+import { DescriptiveQuestion, McqQuestion } from '../types/question';
+
+/**
+ * Original exam-practice material for CA Intermediate January 2027.
+ * These are independently written questions aligned to the applicable ICAI syllabus
+ * and observed PYQ/RTP/MTP assessment patterns. They are NOT reproduced ICAI questions.
+ */
+export const PAPER56_EXTRA_MCQS: McqQuestion[] = [
+  // PAPER 5 — AUDITING AND ETHICS
+  {
+    id: 'p5x_mcq_nature_01', subjectId: 'p5_audit', chapterId: 'audit_nature_sqc', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Nature, Objective and Scope of Audit',
+    questionText: 'Which statement best explains why an audit provides reasonable assurance rather than absolute assurance?',
+    options: [
+      { id: 'a', text: 'The auditor is not required to obtain any external evidence' },
+      { id: 'b', text: 'An audit is subject to inherent limitations, including sampling, judgment and the persuasive rather than conclusive nature of much audit evidence' },
+      { id: 'c', text: 'The auditor guarantees that no fraud or error exists' },
+      { id: 'd', text: 'Management, rather than the auditor, decides the audit opinion'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Reasonable assurance is high but not absolute. An audit is not a guarantee that every material misstatement will be detected.',
+    explanation: 'An audit is subject to inherent limitations. Financial reporting involves judgment, audit evidence is often persuasive rather than conclusive, and auditors use sampling and procedures within practical constraints. Therefore, the auditor obtains reasonable assurance, not absolute assurance.'
+  },
+  {
+    id: 'p5x_mcq_strategy_01', subjectId: 'p5_audit', chapterId: 'audit_strategy', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 300 — Planning an Audit of Financial Statements',
+    questionText: 'Under SA 300, which of the following is the primary purpose of establishing an overall audit strategy?',
+    options: [
+      { id: 'a', text: 'To determine the detailed nature, timing and extent of every individual audit procedure without later revision' },
+      { id: 'b', text: 'To set the scope, timing and direction of the audit and guide the development of the audit plan' },
+      { id: 'c', text: 'To transfer responsibility for the financial statements to the auditor' },
+      { id: 'd', text: 'To replace the need for supervision and review'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Overall audit strategy is the high-level direction; the audit plan contains the more detailed procedures.',
+    explanation: 'SA 300 requires the auditor to establish an overall audit strategy that sets the scope, timing and direction of the audit and guides the development of the more detailed audit plan. The strategy and plan are updated when necessary.'
+  },
+  {
+    id: 'p5x_mcq_risk_01', subjectId: 'p5_audit', chapterId: 'risk_assessment', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 315 and SA 240 — Risk Assessment and Fraud',
+    questionText: 'During risk assessment, the auditor identifies a significant risk of management override of controls. Which response is most appropriate?',
+    options: [
+      { id: 'a', text: 'Rely exclusively on management representation because management operates the controls' },
+      { id: 'b', text: 'Treat the risk as eliminated if no fraud was reported in the previous year' },
+      { id: 'c', text: 'Design and perform audit procedures responsive to the assessed risk, including testing journal entries and reviewing accounting estimates for bias' },
+      { id: 'd', text: 'Reduce substantive procedures because management override is a control risk'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Management override is a presumed fraud risk requiring specific audit responses; management representation alone is insufficient.',
+    explanation: 'SA 240 recognises management override as a fraud risk present in all entities. The auditor designs procedures including testing journal entries and other adjustments, reviewing accounting estimates for bias, and evaluating significant unusual transactions.'
+  },
+  {
+    id: 'p5x_mcq_evidence_01', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 530 — Audit Sampling',
+    questionText: 'An auditor selects every 25th sales invoice after choosing a random starting point. Which sampling method is being used?',
+    options: [
+      { id: 'a', text: 'Haphazard selection' },
+      { id: 'b', text: 'Systematic selection' },
+      { id: 'c', text: 'Block selection' },
+      { id: 'd', text: 'Monetary-unit selection'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'A fixed interval after a random start is systematic selection.',
+    explanation: 'Systematic selection involves dividing the number of sampling units in the population by the sample size to determine a sampling interval, with a random starting point. Selecting every 25th invoice is systematic selection.'
+  },
+  {
+    id: 'p5x_mcq_fsitems_01', subjectId: 'p5_audit', chapterId: 'audit_fs_items', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 500 and SA 501 — Inventory held by third parties',
+    questionText: 'A material quantity of the entity’s inventory is held by an independent warehouse. Which procedure is most directly relevant to obtaining evidence about its existence and condition?',
+    options: [
+      { id: 'a', text: 'Obtain direct confirmation from the warehouse custodian and, where appropriate, perform or arrange inspection or other suitable procedures' },
+      { id: 'b', text: 'Accept the inventory listing prepared by management without corroboration' },
+      { id: 'c', text: 'Inspect only the entity’s purchase budget' },
+      { id: 'd', text: 'Obtain a written representation and perform no further work'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'A third-party confirmation is useful, but its reliability and the need for inspection or other procedures must also be evaluated.',
+    explanation: 'For inventory held by third parties, the auditor obtains evidence about existence and condition through confirmation of quantities and condition, inspection or other appropriate procedures depending on the circumstances and assessed risks.'
+  },
+  {
+    id: 'p5x_mcq_docs_01', subjectId: 'p5_audit', chapterId: 'audit_documentation', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 230 — Audit Documentation',
+    questionText: 'After the assembly of the final audit file has been completed, the engagement team discovers that a document must be amended to clarify work actually performed before the report date. What should the auditor do?',
+    options: [
+      { id: 'a', text: 'Delete the original document and replace it without leaving a record' },
+      { id: 'b', text: 'Make the change without recording who made it' },
+      { id: 'c', text: 'Document the specific reasons for the amendment, when and by whom it was made and reviewed' },
+      { id: 'd', text: 'Re-date the auditor’s report automatically'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Post-assembly changes are not prohibited, but they must be traceable and must not disguise when the work was performed.',
+    explanation: 'SA 230 requires the auditor, in exceptional circumstances after final file assembly, to document the specific reasons for making the amendment and when and by whom it was made and reviewed. The documentation must preserve the audit trail.'
+  },
+  {
+    id: 'p5x_mcq_completion_01', subjectId: 'p5_audit', chapterId: 'audit_completion', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 560 — Subsequent Events',
+    questionText: 'The auditor becomes aware, after the date of the auditor’s report but before the financial statements are issued, of a fact that may have caused the auditor to amend the report had it been known earlier. What is the auditor’s first course of action under SA 560?',
+    options: [
+      { id: 'a', text: 'Ignore the fact because the report has already been signed' },
+      { id: 'b', text: 'Discuss the matter with management and, where appropriate, those charged with governance, and determine whether the financial statements need amendment' },
+      { id: 'c', text: 'Immediately withdraw the report in every case' },
+      { id: 'd', text: 'Issue a new audit opinion without examining the circumstances'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'The response depends on whether the financial statements require amendment and whether management takes the necessary action.',
+    explanation: 'Under SA 560, when a fact becomes known after the auditor’s report date but before the financial statements are issued, the auditor discusses it with management and, where appropriate, those charged with governance, determines whether amendment is necessary and inquires how management intends to address it.'
+  },
+  {
+    id: 'p5x_mcq_report_01', subjectId: 'p5_audit', chapterId: 'audit_report', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 706 — Emphasis of Matter Paragraphs',
+    questionText: 'The auditor wishes to draw users’ attention to a matter appropriately presented or disclosed in the financial statements that is fundamental to users’ understanding of those statements. Which reporting mechanism is appropriate, assuming the matter does not require a modified opinion?',
+    options: [
+      { id: 'a', text: 'A disclaimer of opinion' },
+      { id: 'b', text: 'A qualified opinion' },
+      { id: 'c', text: 'An Emphasis of Matter paragraph in accordance with SA 706' },
+      { id: 'd', text: 'A Basis for Adverse Opinion paragraph'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'An Emphasis of Matter paragraph does not modify the opinion and is used only for a matter appropriately presented or disclosed.',
+    explanation: 'SA 706 permits an Emphasis of Matter paragraph to draw attention to a matter appropriately presented or disclosed in the financial statements that, in the auditor’s judgment, is of such importance that it is fundamental to users’ understanding. It does not modify the audit opinion.'
+  },
+  {
+    id: 'p5x_mcq_entity_01', subjectId: 'p5_audit', chapterId: 'company_audit', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Section 139(6), Companies Act, 2013',
+    questionText: 'In a company other than a Government company, the first auditor is not appointed by the Board within 30 days of registration. Who is required to appoint the first auditor, and within what further period?',
+    options: [
+      { id: 'a', text: 'The Central Government within 60 days' },
+      { id: 'b', text: 'The members at an extraordinary general meeting within 90 days' },
+      { id: 'c', text: 'The Registrar of Companies within 30 days' },
+      { id: 'd', text: 'The Audit Committee within 45 days'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Do not confuse the ordinary company rule under Section 139(6) with the separate CAG appointment process for Government companies under Section 139(7).',
+    explanation: 'Under Section 139(6), the Board appoints the first auditor of a company other than a Government company within 30 days of registration. If the Board fails, it informs the members, who appoint the auditor at an extraordinary general meeting within 90 days.'
+  },
+  {
+    id: 'p5x_mcq_bank_01', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Audit of Banks — Verification of Drawing Power',
+    questionText: 'While auditing a cash-credit account, the auditor finds that the drawing power was computed using stock statements that are several months old. What is the most relevant audit concern?',
+    options: [
+      { id: 'a', text: 'The drawing power may not reflect current eligible stock and receivables, potentially overstating the available borrowing limit' },
+      { id: 'b', text: 'The borrower automatically becomes a standard asset' },
+      { id: 'c', text: 'The bank must classify every cash-credit account as an NPA' },
+      { id: 'd', text: 'The auditor should ignore drawing power if the account has collateral'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Drawing power should be based on current eligible security information and the applicable margin, not stale stock statements.',
+    explanation: 'For cash-credit and overdraft accounts, the auditor examines whether drawing power is correctly determined from current stock and book-debt statements after applying prescribed margins and exclusions. Stale statements may result in excess drawings and an incorrect assessment of the account.'
+  },
+  {
+    id: 'p5x_mcq_ethics_01', subjectId: 'p5_audit', chapterId: 'audit_ethics', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Code of Ethics — Independence and Financial Interests',
+    questionText: 'A partner in the audit firm holds a direct financial interest in an audit client. Which fundamental independence concern arises most directly?',
+    options: [
+      { id: 'a', text: 'Self-interest threat' },
+      { id: 'b', text: 'Advocacy threat only' },
+      { id: 'c', text: 'Familiarity threat only' },
+      { id: 'd', text: 'No threat arises if the partner does not work on the engagement'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'A direct financial interest creates a self-interest threat; safeguards cannot make a prohibited direct interest acceptable where the Code requires divestment.',
+    explanation: 'A direct financial interest in an audit client creates a self-interest threat to independence. The applicable Code of Ethics requirements must be followed; where a direct interest is prohibited, removing the individual from the engagement alone does not cure the firm-level independence breach.'
+  },
+  {
+    id: 'p5x_mcq_ethics_02', subjectId: 'p5_audit', chapterId: 'audit_ethics', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 210 — Agreeing the Terms of Audit Engagements',
+    questionText: 'Which of the following is a necessary precondition for an audit under SA 210?',
+    options: [
+      { id: 'a', text: 'Management accepts responsibility for preparing the financial statements in accordance with the applicable financial reporting framework' },
+      { id: 'b', text: 'The auditor agrees to prepare the financial statements and approve all transactions' },
+      { id: 'c', text: 'Management guarantees that no fraud will occur' },
+      { id: 'd', text: 'The auditor is permitted to restrict access to selected records'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Management’s acknowledgement of its responsibilities, including access to information and persons, is central to the preconditions.',
+    explanation: 'SA 210 requires the auditor to determine whether the preconditions for an audit are present. These include use of an acceptable financial reporting framework and management acknowledging responsibility for preparation of the financial statements, internal control and providing the auditor access to relevant information and persons.'
+  },
+
+  // PAPER 6 — FINANCIAL MANAGEMENT AND STRATEGIC MANAGEMENT
+  {
+    id: 'p6x_mcq_scope_01', subjectId: 'p6_fm_sm', chapterId: 'fm_scope', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Financial Management — Objectives and Wealth Maximisation',
+    questionText: 'Which objective is generally considered superior for financial management because it considers the timing, risk and magnitude of returns?',
+    options: [
+      { id: 'a', text: 'Maximisation of current-year accounting profit only' },
+      { id: 'b', text: 'Maximisation of shareholders’ wealth' },
+      { id: 'c', text: 'Maximisation of sales volume regardless of cost' },
+      { id: 'd', text: 'Minimisation of taxes without regard to business risk'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Profit maximisation alone may ignore timing and risk; wealth maximisation is forward-looking.',
+    explanation: 'Shareholders’ wealth maximisation focuses on the market value of shares and takes account of the timing, risk and magnitude of expected returns. Profit maximisation by itself may ignore these factors.'
+  },
+  {
+    id: 'p6x_mcq_financing_01', subjectId: 'p6_fm_sm', chapterId: 'fm_financing', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Types of Financing — Commercial Paper',
+    questionText: 'Which instrument is generally an unsecured money-market instrument issued by a highly rated company to meet short-term funding requirements?',
+    options: [
+      { id: 'a', text: 'Equity share' },
+      { id: 'b', text: 'Commercial paper' },
+      { id: 'c', text: 'Perpetual debenture' },
+      { id: 'd', text: 'Preference share'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Commercial paper is a short-term unsecured instrument; it is not long-term ownership capital.',
+    explanation: 'Commercial paper is an unsecured short-term money-market instrument issued by eligible, creditworthy companies to meet short-term funding needs, subject to applicable regulatory conditions.'
+  },
+  {
+    id: 'p6x_mcq_ratios_01', subjectId: 'p6_fm_sm', chapterId: 'fm_ratios', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Ratio Analysis — Quick Ratio',
+    questionText: 'Current assets are ₹ 8,00,000, including inventory of ₹ 1,50,000 and prepaid expenses of ₹ 50,000. Current liabilities are ₹ 5,00,000. What is the quick ratio?',
+    options: [
+      { id: 'a', text: '1.60 : 1' },
+      { id: 'b', text: '1.30 : 1' },
+      { id: 'c', text: '1.20 : 1' },
+      { id: 'd', text: '1.50 : 1'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Quick assets exclude both inventory and prepaid expenses.',
+    explanation: 'Quick assets = ₹ 8,00,000 − ₹ 1,50,000 − ₹ 50,000 = ₹ 6,00,000. Quick ratio = ₹ 6,00,000 / ₹ 5,00,000 = 1.20 : 1.'
+  },
+  {
+    id: 'p6x_mcq_costcapital_01', subjectId: 'p6_fm_sm', chapterId: 'fm_cost_capital', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Cost of Capital — After-tax Cost of Debt',
+    questionText: 'A company has issued 12% debentures at par. Its applicable corporate tax rate is 30%. Ignoring issue costs, what is the after-tax cost of debt?',
+    options: [
+      { id: 'a', text: '12.0%' },
+      { id: 'b', text: '8.4%' },
+      { id: 'c', text: '3.6%' },
+      { id: 'd', text: '9.6%'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Interest is tax-deductible, so the after-tax cost is Kd × (1 − tax rate).',
+    explanation: 'After-tax cost of debt = 12% × (1 − 0.30) = 12% × 0.70 = 8.4%.'
+  },
+  {
+    id: 'p6x_mcq_capstruct_02', subjectId: 'p6_fm_sm', chapterId: 'fm_capital_struct', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Capital Structure — EBIT-EPS Indifference Point',
+    questionText: 'Plan A has 1,00,000 equity shares and no debt. Plan B has 80,000 equity shares and debt carrying annual interest of ₹ 40,000. Ignore tax and preference dividend. At what EBIT will EPS be equal under both plans?',
+    options: [
+      { id: 'a', text: '₹ 1,00,000' },
+      { id: 'b', text: '₹ 1,50,000' },
+      { id: 'c', text: '₹ 2,00,000' },
+      { id: 'd', text: '₹ 2,50,000'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Set EBIT / 1,00,000 equal to (EBIT − 40,000) / 80,000.',
+    explanation: 'At indifference: EBIT/1,00,000 = (EBIT − 40,000)/80,000. Multiplying through gives 0.8 EBIT = EBIT − 40,000; therefore 0.2 EBIT = 40,000 and EBIT = ₹ 2,00,000.'
+  },
+  {
+    id: 'p6x_mcq_leverage_01', subjectId: 'p6_fm_sm', chapterId: 'fm_leverages', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Leverages — Degree of Operating Leverage',
+    questionText: 'A company earns contribution of ₹ 12 lakh and EBIT of ₹ 8 lakh. What is its degree of operating leverage?',
+    options: [
+      { id: 'a', text: '0.67' },
+      { id: 'b', text: '1.25' },
+      { id: 'c', text: '1.50' },
+      { id: 'd', text: '2.00'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'DOL = Contribution / EBIT, not EBIT / Contribution.',
+    explanation: 'Degree of operating leverage = Contribution / EBIT = ₹ 12 lakh / ₹ 8 lakh = 1.50.'
+  },
+  {
+    id: 'p6x_mcq_investment_01', subjectId: 'p6_fm_sm', chapterId: 'fm_cap_budgeting', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Investment Decisions — Net Present Value',
+    questionText: 'A project requires an initial investment of ₹ 5,00,000. The present value of its expected future cash inflows, discounted at the required rate of return, is ₹ 5,60,000. What is the NPV and decision under the NPV method?',
+    options: [
+      { id: 'a', text: 'Negative NPV of ₹ 60,000; reject' },
+      { id: 'b', text: 'Zero NPV; indifferent' },
+      { id: 'c', text: 'Positive NPV of ₹ 60,000; accept' },
+      { id: 'd', text: 'Positive NPV of ₹ 5,60,000; accept'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'NPV = PV of inflows − initial outflow.',
+    explanation: 'NPV = ₹ 5,60,000 − ₹ 5,00,000 = +₹ 60,000. A positive NPV indicates that the project is expected to earn more than the required return, so it should be accepted, subject to other relevant considerations.'
+  },
+  {
+    id: 'p6x_mcq_dividend_01', subjectId: 'p6_fm_sm', chapterId: 'fm_dividend', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Dividend Decisions — Walter Model',
+    questionText: 'Under Walter’s model, if the firm’s internal rate of return (r) is greater than its cost of equity (Ke), which dividend policy is theoretically optimal, assuming the model’s conditions hold?',
+    options: [
+      { id: 'a', text: '100% payout, because retained earnings are costly' },
+      { id: 'b', text: 'Zero payout, because earnings should be retained for investment at a return greater than Ke' },
+      { id: 'c', text: 'A payout ratio of exactly 50% in every case' },
+      { id: 'd', text: 'Dividend policy has no effect on share value under Walter’s model'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'When r > Ke, retention creates value in Walter’s model; when r < Ke, payout is preferred.',
+    explanation: 'Walter’s model states that when the firm’s internal rate of return exceeds the cost of equity, retaining earnings for reinvestment maximises share value. The theoretical optimum is a zero payout ratio, subject to the model’s assumptions.'
+  },
+  {
+    id: 'p6x_mcq_wc_01', subjectId: 'p6_fm_sm', chapterId: 'fm_working_capital', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Working Capital — Net Operating Cycle',
+    questionText: 'A manufacturer has raw material holding period of 30 days, WIP period of 10 days, finished goods holding period of 20 days, debtors collection period of 40 days and creditors payment period of 25 days. What is the net operating cycle?',
+    options: [
+      { id: 'a', text: '75 days' },
+      { id: 'b', text: '100 days' },
+      { id: 'c', text: '125 days' },
+      { id: 'd', text: '55 days'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Add all operating periods and deduct the creditors payment period once.',
+    explanation: 'Gross operating cycle = 30 + 10 + 20 + 40 = 100 days. Net operating cycle = 100 − 25 = 75 days.'
+  },
+  {
+    id: 'p6x_mcq_sm_intro_01', subjectId: 'p6_fm_sm', chapterId: 'sm_intro', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Management — Strategic Intent',
+    questionText: 'Which statement best describes a strategic vision?',
+    options: [
+      { id: 'a', text: 'A detailed list of daily operational procedures' },
+      { id: 'b', text: 'A statement of the organisation’s desired future position and what it aspires to become' },
+      { id: 'c', text: 'A record of last year’s financial transactions' },
+      { id: 'd', text: 'A list of statutory filings due in the current month'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Vision is future-oriented aspiration; mission explains the organisation’s present purpose and business.',
+    explanation: 'A strategic vision describes the organisation’s desired future state and provides a long-term direction for strategy. It differs from a mission statement, which explains the organisation’s basic purpose and present business.'
+  },
+  {
+    id: 'p6x_mcq_sm_external_01', subjectId: 'p6_fm_sm', chapterId: 'sm_analysis', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Strategic Analysis — Porter’s Five Forces',
+    questionText: 'A manufacturer depends on one specialised supplier. Switching suppliers would require major redesign and certification costs. Which competitive force is most directly strengthened?',
+    options: [
+      { id: 'a', text: 'Threat of new entrants' },
+      { id: 'b', text: 'Bargaining power of suppliers' },
+      { id: 'c', text: 'Threat of substitutes' },
+      { id: 'd', text: 'Bargaining power of buyers'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'High switching costs and supplier concentration strengthen supplier bargaining power.',
+    explanation: 'Supplier concentration and high switching costs increase the bargaining power of suppliers because the buyer has fewer practical alternatives and faces significant costs in changing suppliers.'
+  },
+  {
+    id: 'p6x_mcq_sm_internal_01', subjectId: 'p6_fm_sm', chapterId: 'sm_internal', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Analysis — Core Competence',
+    questionText: 'Which characteristic is most important for a resource or capability to qualify as a core competence?',
+    options: [
+      { id: 'a', text: 'It is easy for competitors to imitate and provides no customer benefit' },
+      { id: 'b', text: 'It is a temporary advantage arising only from a one-time discount' },
+      { id: 'c', text: 'It provides significant customer value, differentiates the organisation and is difficult for competitors to imitate' },
+      { id: 'd', text: 'It is unrelated to the organisation’s products or markets'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Core competence is not merely a strength; it must contribute to customer value and competitive differentiation and be hard to imitate.',
+    explanation: 'A core competence is a distinctive collective learning or capability that contributes significantly to customer value, supports entry into multiple markets and is difficult for competitors to imitate.'
+  },
+  {
+    id: 'p6x_mcq_sm_choices_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Strategic Choices — Ansoff Matrix',
+    questionText: 'A company launches a completely new product for a customer segment in which it has never operated. Which Ansoff growth strategy does this represent?',
+    options: [
+      { id: 'a', text: 'Market penetration' },
+      { id: 'b', text: 'Market development' },
+      { id: 'c', text: 'Product development' },
+      { id: 'd', text: 'Diversification'
+      }
+    ],
+    correctOptionId: 'd',
+    trapNote: 'New product + new market = diversification.',
+    explanation: 'Under the Ansoff Matrix, diversification involves introducing new products into new markets. It generally carries greater risk than market penetration, market development or product development.'
+  },
+  {
+    id: 'p6x_mcq_sm_exec_01', subjectId: 'p6_fm_sm', chapterId: 'sm_exec', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategy Implementation — Balanced Scorecard',
+    questionText: 'Which of the following is NOT one of the four traditional perspectives of the Balanced Scorecard?',
+    options: [
+      { id: 'a', text: 'Financial' },
+      { id: 'b', text: 'Customer' },
+      { id: 'c', text: 'Internal business processes' },
+      { id: 'd', text: 'Statutory audit compliance'
+      }
+    ],
+    correctOptionId: 'd',
+    trapNote: 'The four perspectives are financial, customer, internal business processes, and learning and growth.',
+    explanation: 'The traditional Balanced Scorecard contains financial, customer, internal business process, and learning and growth perspectives. Statutory audit compliance is not a separate traditional perspective, although compliance measures may be included within relevant objectives.'
+  }
+];
+
+export const PAPER56_EXTRA_DESCRIPTIVES: DescriptiveQuestion[] = [
+  // PAPER 5
+  {
+    id: 'p5x_desc_risk_response_01', subjectId: 'p5_audit', chapterId: 'risk_assessment', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 315 and SA 330 — Identifying Risks and Responses to Assessed Risks',
+    questionText: 'During the audit of Nova Components Ltd., the auditor identifies (i) a high volume of manual journal entries posted by senior management near year-end, (ii) weak segregation between vendor creation and payment approval, and (iii) a significant increase in revenue recorded in the final week of the year. Explain how the auditor should assess these risks and describe appropriate responses under SA 315 and SA 330.',
+    rubrics: [
+      { step: 'Identify and assess risks', marks: 3, expectedKeywords: ['risk of material misstatement', 'fraud risk', 'management override', 'revenue recognition', 'significant risk'], mandatoryCitations: ['SA 315', 'SA 240'], description: 'Identify relevant financial statement and assertion-level risks, including fraud considerations and management override.' },
+      { step: 'Understand and evaluate controls', marks: 2, expectedKeywords: ['understand internal control', 'design and implementation', 'segregation of duties', 'walkthrough'], mandatoryCitations: ['SA 315'], description: 'Explain the need to understand relevant controls and evaluate their design and implementation.' },
+      { step: 'Design audit responses', marks: 3, expectedKeywords: ['substantive procedures', 'test journal entries', 'cut-off testing', 'increase sample size', 'test controls if relying'], mandatoryCitations: ['SA 330', 'SA 240'], description: 'Set out responses that address the assessed risks at assertion level.' }
+    ],
+    suggestedAnswer: '1. Risk assessment: The auditor should obtain an understanding of the entity and its environment, the applicable financial reporting framework and the system of internal control. The unusual concentration of manual journal entries near year-end indicates a possible management-override risk. Weak segregation between vendor creation and payment approval increases the risk of fictitious vendors and unauthorised payments. The year-end revenue spike creates a risk of premature or fictitious revenue recognition and cut-off errors. Fraud risk factors and significant risks should be evaluated under SA 240 and SA 315.\n\n2. Controls: The auditor should understand the design and implementation of controls over journal approval, vendor-master changes, payment authorisation and revenue cut-off. Walkthroughs and inspection of system logs and approval trails may be appropriate. A control should not be relied upon merely because it exists on paper.\n\n3. Responses: Under SA 330, the auditor should design further audit procedures responsive to the assessed risks. These may include testing journal entries and other adjustments, examining the business rationale for unusual transactions, testing sales cut-off around year-end, matching dispatch records with invoices and subsequent credit notes, testing vendor changes and payment approvals, and performing additional substantive procedures. Where the auditor intends to rely on controls, their operating effectiveness must be tested. The nature, timing and extent of procedures should reflect the assessed risk.',
+  },
+  {
+    id: 'p5x_desc_documentation_01', subjectId: 'p5_audit', chapterId: 'audit_documentation', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 230 — Audit Documentation',
+    questionText: 'An audit assistant has prepared working papers that do not identify the items tested, the person who performed the work, the date of completion or the reviewer. After the audit report date, the engagement partner asks the assistant to add the missing information. Explain the essential requirements of audit documentation and the treatment of changes made after the date of the auditor’s report.',
+    rubrics: [
+      { step: 'Purpose and sufficient documentation', marks: 2, expectedKeywords: ['basis for auditor’s report', 'evidence of audit performed', 'experienced auditor', 'nature timing extent', 'results'], mandatoryCitations: ['SA 230'], description: 'Explain the purpose and minimum content of audit documentation.' },
+      { step: 'Identification and review trail', marks: 2, expectedKeywords: ['who performed', 'date completed', 'who reviewed', 'date and extent of review'], mandatoryCitations: ['SA 230'], description: 'State the identification details required for procedures and review.' },
+      { step: 'Post-report amendments', marks: 2, expectedKeywords: ['exceptional circumstances', 'reasons', 'when and by whom', 'reviewed'], mandatoryCitations: ['SA 230'], description: 'Explain the documentation required for additions or amendments after the report date.' }
+    ],
+    suggestedAnswer: 'SA 230 requires audit documentation sufficient to enable an experienced auditor, having no previous connection with the audit, to understand the nature, timing and extent of procedures performed, the results and evidence obtained, and significant matters, conclusions and professional judgments.\n\nThe auditor should record the identifying characteristics of specific items or matters tested, who performed the work and the date it was completed, and who reviewed the work, the date and extent of that review. The working papers should demonstrate appropriate direction, supervision and review.\n\nAfter the date of the auditor’s report, the auditor may add or amend documentation only in appropriate circumstances. The auditor must document the specific reasons for the change and when and by whom it was made and reviewed. The change must not imply that the procedure was performed earlier than it actually was, and no new audit procedure or conclusion may be disguised as a mere administrative amendment.',
+  },
+  {
+    id: 'p5x_desc_completion_01', subjectId: 'p5_audit', chapterId: 'audit_completion', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 560 and SA 570 — Subsequent Events and Going Concern',
+    questionText: 'The auditor of Meridian Textiles Ltd. learns before the financial statements are approved that a major customer has entered insolvency proceedings after the reporting date. The customer had been experiencing severe financial difficulty before year-end. The company also plans to close a major production unit and has not prepared a cash-flow forecast for the next twelve months. Explain the audit considerations relating to subsequent events and going concern.',
+    rubrics: [
+      { step: 'Subsequent event analysis', marks: 3, expectedKeywords: ['condition existed at reporting date', 'adjusting event', 'evidence of impairment', 'adjustment to receivable'], mandatoryCitations: ['SA 560', 'AS 4'], description: 'Distinguish an adjusting event from a non-adjusting event based on conditions at the reporting date.' },
+      { step: 'Going concern assessment', marks: 3, expectedKeywords: ['management assessment', 'cash flow forecast', 'material uncertainty', 'plans to mitigate'], mandatoryCitations: ['SA 570'], description: 'Evaluate management’s assessment, relevant forecasts and mitigating plans.' },
+      { step: 'Reporting implications', marks: 2, expectedKeywords: ['adequate disclosure', 'material uncertainty related to going concern', 'modified opinion if inadequate'], mandatoryCitations: ['SA 570'], description: 'Explain the reporting outcome depending on the basis used and adequacy of disclosure.' }
+    ],
+    suggestedAnswer: '1. Subsequent event: The customer’s insolvency after the reporting date is evidence of a condition that existed at the reporting date because serious financial difficulty was already present. It is therefore an adjusting event under the applicable financial reporting framework. The auditor should examine subsequent information, assess recoverability and verify whether the receivable impairment or allowance has been appropriately adjusted. SA 560 requires procedures to identify events requiring adjustment or disclosure up to the auditor’s report date.\n\n2. Going concern: Under SA 570, the auditor evaluates management’s assessment of the entity’s ability to continue as a going concern. The planned closure of a major unit and absence of a cash-flow forecast are indicators requiring further work. The auditor should request management’s assessment, examine cash-flow forecasts for at least the period required by the applicable framework and auditing standard, test key assumptions, consider financing arrangements and assess management’s plans.\n\n3. Reporting: If a material uncertainty exists and is adequately disclosed, the auditor includes the required separate section referring to the material uncertainty related to going concern, while expressing an unmodified opinion. If disclosure is inadequate, a qualified or adverse opinion is required depending on pervasiveness. If the going-concern basis itself is inappropriate, an adverse opinion is required.',
+  },
+  {
+    id: 'p5x_desc_ethics_01', subjectId: 'p5_audit', chapterId: 'audit_ethics', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Examiner Favorite',
+    icaiReference: 'Code of Ethics — Fundamental Principles and Independence',
+    questionText: 'A partner of an audit firm has a close family member serving as finance director of an audit client. The client also offers the engagement team expensive hospitality during the audit. Identify the ethical and independence concerns and explain the action the firm should take.',
+    rubrics: [
+      { step: 'Fundamental principles and threats', marks: 2, expectedKeywords: ['integrity', 'objectivity', 'professional competence', 'confidentiality', 'professional behaviour', 'familiarity threat', 'self-interest threat'], mandatoryCitations: ['Code of Ethics'], description: 'Identify the relevant fundamental principles and threats to independence.' },
+      { step: 'Evaluate safeguards and prohibitions', marks: 2, expectedKeywords: ['close family relationship', 'financial or management influence', 'hospitality', 'more than trivial and inconsequential'], mandatoryCitations: ['Code of Ethics'], description: 'Explain why the relationship and hospitality must be evaluated under the independence requirements.' },
+      { step: 'Appropriate action', marks: 2, expectedKeywords: ['decline or eliminate threat', 'remove individual', 'refuse gift', 'document assessment'], mandatoryCitations: ['Code of Ethics'], description: 'State practical actions and documentation expected from the firm.' }
+    ],
+    suggestedAnswer: 'The fundamental principles are integrity, objectivity, professional competence and due care, confidentiality and professional behaviour. A close family relationship with a person able to exert significant influence over the accounting records or financial statements may create a familiarity or self-interest threat, depending on the facts and the role of the partner. The firm must evaluate the applicable independence provisions and whether the partner is part of the engagement team or can influence the engagement.\n\nExpensive hospitality may create a self-interest or familiarity threat and may be prohibited where its value is more than trivial and inconsequential. The engagement team should not accept hospitality that could influence, or be perceived to influence, professional judgment.\n\nThe firm should assess the relationship and hospitality under the Code, refuse or return inappropriate benefits, remove the affected individual where required, apply safeguards only where permitted and effective, and document the assessment and action taken. If the threat cannot be eliminated or reduced to an acceptable level, the firm should not continue the engagement in the circumstances.',
+  },
+  {
+    id: 'p5x_desc_company_audit_01', subjectId: 'p5_audit', chapterId: 'company_audit', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Standard ICAI',
+    icaiReference: 'Sections 139, 140, 143 and 144, Companies Act, 2013',
+    questionText: 'A statutory auditor of a listed company resigns during the financial year. Before resignation, the auditor also identifies suspected fraud by an employee involving ₹ 80 lakh. Explain the auditor’s obligations relating to resignation, reporting of fraud and prohibited non-audit services.',
+    rubrics: [
+      { step: 'Resignation requirements', marks: 2, expectedKeywords: ['Section 140(2)', 'ADT-3', '30 days', 'reasons and relevant facts'], mandatoryCitations: ['Section 140(2)'], description: 'State the filing requirement and applicable time period for a resigning auditor.' },
+      { step: 'Fraud reporting', marks: 4, expectedKeywords: ['Section 143(12)', 'less than ₹ 1 crore', 'Board or Audit Committee', '2 days', '45 days', 'ADT-4'], mandatoryCitations: ['Section 143(12)', 'Rule 13'], description: 'Apply the reporting route for fraud below the prescribed ₹1 crore threshold.' },
+      { step: 'Prohibited services', marks: 2, expectedKeywords: ['Section 144', 'accounting and bookkeeping', 'internal audit', 'management services'], mandatoryCitations: ['Section 144'], description: 'Identify the prohibition on specified non-audit services by the statutory auditor.' }
+    ],
+    suggestedAnswer: '1. Resignation: Under Section 140(2) of the Companies Act, 2013, an auditor who resigns must file a statement in the prescribed form ADT-3 with the company and the Registrar, and in the case of a Government company with the CAG, within 30 days of resignation, stating the reasons and other relevant facts.\n\n2. Fraud reporting: Since the suspected fraud is ₹80 lakh, i.e. below ₹1 crore, the auditor follows the reporting procedure prescribed for frauds below the threshold under Section 143(12) read with Rule 13. The auditor reports the matter to the Audit Committee or Board within the prescribed period, seeking observations or comments within 45 days, and the auditor’s report is dealt with in the manner prescribed by Rule 13. The auditor must also consider the effect on the audit and reporting.\n\n3. Prohibited services: Section 144 prohibits the statutory auditor from directly or indirectly rendering specified services to the company, including accounting and bookkeeping, internal audit, design and implementation of financial information systems, actuarial services, investment advisory and investment banking services, outsourced financial services and management services. The auditor must ensure independence and comply with the Act.',
+  },
+  {
+    id: 'p5x_desc_bank_01', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'Audit of Banks — Advances, Asset Classification and Provisioning',
+    questionText: 'During a bank branch audit, the auditor finds (i) a term-loan instalment overdue for 110 days, (ii) a cash-credit account where outstanding balance continuously exceeds drawing power, and (iii) stock statements not submitted for several months. Explain the audit procedures and the principal classification concerns.',
+    rubrics: [
+      { step: 'Term loan classification', marks: 2, expectedKeywords: ['more than 90 days', 'non-performing asset', 'subject to applicable RBI directions'], mandatoryCitations: ['RBI prudential norms'], description: 'Apply the general NPA overdue test for a non-agricultural term loan.' },
+      { step: 'Cash-credit / overdraft review', marks: 3, expectedKeywords: ['out of order', 'drawing power', 'sanctioned limit', 'stock statements', 'regularisation'], mandatoryCitations: ['RBI prudential norms'], description: 'Explain how the auditor assesses whether the account is out of order and whether drawing power is supportable.' },
+      { step: 'Audit evidence and provisioning', marks: 3, expectedKeywords: ['sanction documents', 'renewal', 'security inspection', 'classification', 'provisioning', 'income recognition'], mandatoryCitations: ['RBI prudential norms'], description: 'Set out the supporting audit work and consequences for income recognition and provisioning.' }
+    ],
+    suggestedAnswer: '1. Term loan: For a non-agricultural term loan, where principal or interest remains overdue for more than 90 days, the account is generally classified as an NPA under RBI prudential norms, subject to applicable directions and exceptions. An instalment overdue for 110 days therefore requires NPA classification assessment.\n\n2. Cash-credit account: The auditor should examine whether the account is out of order under the applicable RBI criteria, including whether the outstanding balance has continuously exceeded the sanctioned limit or drawing power, whether credits are sufficient and regular, and whether stock/book-debt statements are current. Where drawing power is based on stale statements, the auditor should not accept it without further evidence.\n\n3. Audit procedures: Inspect sanction and renewal documents, verify drawing power calculations and margins, examine stock and book-debt statements, inspect security and insurance, review account operations and credits, verify classification and income recognition, and recalculate the required provision under the applicable RBI norms. The auditor should evaluate the effect of incorrect classification or provisioning on the branch financial information.',
+  },
+
+  // PAPER 6
+  {
+    id: 'p6x_desc_wacc_01', subjectId: 'p6_fm_sm', chapterId: 'fm_cost_capital', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'Cost of Capital — Cost of Equity, Cost of Debt and WACC',
+    questionText: 'A company has the following long-term financing at market value: equity ₹60 lakh and 10% debentures ₹40 lakh. The risk-free rate is 6%, expected market return is 14%, and the company’s equity beta is 1.25. The corporate tax rate is 25%. Debentures are redeemable at par and may be treated at their stated rate for this question. Calculate (i) cost of equity using CAPM, (ii) after-tax cost of debt and (iii) WACC.',
+    rubrics: [
+      { step: 'Cost of equity', marks: 2, expectedKeywords: ['CAPM', '6% + 1.25 × 8%', '16%'], mandatoryCitations: ['CAPM'], description: 'Calculate cost of equity using the market risk premium.' },
+      { step: 'After-tax cost of debt', marks: 2, expectedKeywords: ['10%', '1 − 25%', '7.5%'], description: 'Calculate the after-tax cost of debt.' },
+      { step: 'WACC', marks: 4, expectedKeywords: ['equity weight 60%', 'debt weight 40%', '9.6%', '3.0%', '12.6%'], description: 'Apply market value weights to the respective costs.' }
+    ],
+    suggestedAnswer: '1. Cost of equity using CAPM: Ke = Rf + β(Rm − Rf) = 6% + 1.25(14% − 6%) = 6% + 10% = 16%.\n\n2. After-tax cost of debt: Kd(1 − t) = 10%(1 − 0.25) = 7.5%.\n\n3. Market value weights: Equity = 60/100 = 60%; Debt = 40/100 = 40%. WACC = (16% × 0.60) + (7.5% × 0.40) = 9.6% + 3.0% = 12.6%.',
+  },
+  {
+    id: 'p6x_desc_capbudget_01', subjectId: 'p6_fm_sm', chapterId: 'fm_cap_budgeting', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 10, difficulty: 'Examiner Favorite',
+    icaiReference: 'Investment Decisions — NPV and Profitability Index',
+    questionText: 'A project requires machinery costing ₹8,00,000 and installation of ₹40,000. Initial working capital of ₹1,00,000 is required and will be fully recovered at the end of Year 4. Annual cash inflows before tax and depreciation are ₹3,00,000, ₹3,40,000, ₹3,60,000 and ₹3,20,000 respectively. Depreciation is straight-line over four years with nil residual value. Tax rate is 25%, cost of capital is 10%, and discount factors are 0.909, 0.826, 0.751 and 0.683. Ignore tax on sale proceeds. Calculate initial outflow, annual operating cash flows after tax, NPV and PI.',
+    rubrics: [
+      { step: 'Initial outflow and depreciation', marks: 2, expectedKeywords: ['₹9,40,000', '₹2,10,000', 'depreciation'], description: 'Compute the total initial investment and annual depreciation.' },
+      { step: 'Operating cash flows after tax', marks: 4, expectedKeywords: ['EBIT', 'tax 25%', 'add back depreciation', 'CFAT'], description: 'Calculate annual cash flows after tax for all four years.' },
+      { step: 'Terminal cash flow', marks: 1, expectedKeywords: ['working capital recovery ₹1,00,000'], description: 'Add recovery of working capital to Year 4.' },
+      { step: 'NPV and PI decision', marks: 3, expectedKeywords: ['present value', 'NPV', 'PI', 'accept if positive'], description: 'Discount the cash flows and conclude using NPV and PI.' }
+    ],
+    suggestedAnswer: 'Initial outflow = Machinery ₹8,00,000 + installation ₹40,000 + working capital ₹1,00,000 = ₹9,40,000. Depreciable cost = ₹8,40,000; annual depreciation = ₹8,40,000 / 4 = ₹2,10,000.\n\nCFAT = (cash inflow before tax and depreciation − depreciation) × (1 − tax rate) + depreciation.\nYear 1: (₹3,00,000 − ₹2,10,000) × 75% + ₹2,10,000 = ₹2,77,500.\nYear 2: (₹3,40,000 − ₹2,10,000) × 75% + ₹2,10,000 = ₹3,07,500.\nYear 3: (₹3,60,000 − ₹2,10,000) × 75% + ₹2,10,000 = ₹3,22,500.\nYear 4: (₹3,20,000 − ₹2,10,000) × 75% + ₹2,10,000 = ₹2,92,500; add working capital recovery ₹1,00,000 = ₹3,92,500.\n\nPV: Year 1 ₹2,77,500 × 0.909 = ₹2,52,248; Year 2 ₹3,07,500 × 0.826 = ₹2,53,995; Year 3 ₹3,22,500 × 0.751 = ₹2,42,198; Year 4 ₹3,92,500 × 0.683 = ₹2,68,078. Total PV ≈ ₹10,16,519. NPV ≈ ₹10,16,519 − ₹9,40,000 = ₹76,519. PI ≈ ₹10,16,519 / ₹9,40,000 = 1.08. Since NPV is positive and PI exceeds 1, accept the project.',
+  },
+  {
+    id: 'p6x_desc_wc_01', subjectId: 'p6_fm_sm', chapterId: 'fm_working_capital', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Standard ICAI',
+    icaiReference: 'Management of Working Capital — Operating Cycle and Working Capital Requirement',
+    questionText: 'A manufacturing company produces 60,000 units annually. Raw material cost is ₹20 per unit, labour ₹12 per unit and overheads ₹8 per unit. Raw material is held for 30 days, production takes 15 days, finished goods are held for 20 days and customers are allowed 45 days credit. Suppliers allow 30 days credit for raw materials. Assume 360 days in a year and all production is sold. Calculate the net operating cycle and explain two factors that may increase the working capital requirement.',
+    rubrics: [
+      { step: 'Gross operating cycle', marks: 3, expectedKeywords: ['30 days', '15 days', '20 days', '45 days', '110 days'], description: 'Add the raw material, WIP, finished goods and receivables periods.' },
+      { step: 'Net operating cycle', marks: 2, expectedKeywords: ['creditors period 30 days', '80 days'], description: 'Deduct the creditors payment period.' },
+      { step: 'Working capital factors', marks: 3, expectedKeywords: ['longer inventory period', 'longer collection period', 'growth in sales', 'seasonality', 'credit terms'], description: 'Explain relevant drivers of working capital requirement.' }
+    ],
+    suggestedAnswer: 'Gross operating cycle = Raw material holding period 30 days + WIP conversion period 15 days + finished goods storage period 20 days + debtors collection period 45 days = 110 days.\n\nNet operating cycle = Gross operating cycle − Creditors payment period = 110 − 30 = 80 days.\n\nWorking capital requirement may increase where inventory holding or production periods lengthen, customers take longer to pay, sales expand, the business is seasonal, suppliers shorten credit terms, or the entity must maintain higher safety stock. The company should manage inventory, receivables and payables to avoid excessive funds being tied up in operations.',
+  },
+  {
+    id: 'p6x_desc_dividend_01', subjectId: 'p6_fm_sm', chapterId: 'fm_dividend', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'Dividend Decisions — Walter’s Model',
+    questionText: 'A company has earnings per share of ₹20, cost of equity of 15% and an internal rate of return of 18%. Using Walter’s model, explain whether the company should retain earnings or distribute them as dividends. State the theoretical optimum payout ratio and explain the reasoning.',
+    rubrics: [
+      { step: 'Compare r and Ke', marks: 2, expectedKeywords: ['r = 18%', 'Ke = 15%', 'r greater than Ke'], description: 'Compare the internal rate of return with the cost of equity.' },
+      { step: 'Optimal payout', marks: 2, expectedKeywords: ['zero payout', 'retain earnings'], description: 'State the theoretical payout policy under Walter’s model.' },
+      { step: 'Reasoning and assumptions', marks: 2, expectedKeywords: ['reinvestment earns more', 'share value', 'all equity financing', 'constant r and Ke'], description: 'Explain the economic reasoning and assumptions.' }
+    ],
+    suggestedAnswer: 'Under Walter’s model, the dividend policy affects the value of the firm because retained earnings can be reinvested. Here r = 18% and Ke = 15%, so r > Ke. The company earns a return on retained earnings greater than the shareholders’ required return. Therefore, it should retain earnings and reinvest them. The theoretical optimum payout ratio is zero. This conclusion follows under Walter’s assumptions, including all-equity financing, constant internal rate of return and cost of equity, and that investment opportunities are financed through retained earnings.',
+  },
+  {
+    id: 'p6x_desc_sm_analysis_01', subjectId: 'p6_fm_sm', chapterId: 'sm_analysis', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'Strategic Analysis — External Environment and Porter’s Five Forces',
+    questionText: 'A regional electric-vehicle charging company faces rapid technological change, new government incentives, entry by large energy companies, dependence on a small number of equipment suppliers and customers who can compare prices easily. Apply PESTEL and Porter’s Five Forces to identify the most relevant external opportunities and threats.',
+    rubrics: [
+      { step: 'PESTEL analysis', marks: 3, expectedKeywords: ['political', 'economic', 'social', 'technological', 'environmental', 'legal'], description: 'Classify the external developments under relevant PESTEL dimensions.' },
+      { step: 'Porter’s Five Forces', marks: 3, expectedKeywords: ['new entrants', 'supplier bargaining power', 'buyer bargaining power', 'rivalry', 'substitutes'], description: 'Apply the industry forces to the facts.' },
+      { step: 'Strategic implications', marks: 2, expectedKeywords: ['opportunities', 'threats', 'monitor', 'competitive position'], description: 'Draw concise strategic implications from the analysis.' }
+    ],
+    suggestedAnswer: 'PESTEL: Government incentives are a political/legal opportunity; energy prices, financing costs and customer purchasing power are economic factors; growing acceptance of electric mobility is a social factor; rapid battery and charging technology change is a technological factor; emissions reduction and clean-energy policy are environmental factors; and licensing, safety and electricity regulations are legal factors.\n\nPorter’s Five Forces: Entry by large energy companies increases the threat of new entrants and competitive rivalry. Dependence on a small number of equipment suppliers strengthens supplier bargaining power. Customers comparing prices easily increases buyer bargaining power. Alternative charging methods and changes in battery technology may create substitutes. The company should monitor these forces, build supplier alternatives, differentiate through reliability and network coverage, and use incentives and partnerships to strengthen its position.',
+  },
+  {
+    id: 'p6x_desc_sm_internal_01', subjectId: 'p6_fm_sm', chapterId: 'sm_internal', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Analysis — Internal Environment, Resources and Capabilities',
+    questionText: 'A company has a trusted brand, proprietary software, experienced engineers and a wide distribution network, but suffers from slow decision-making and high employee turnover. Explain how an internal analysis can distinguish resources, capabilities, strengths and weaknesses, and how the company may identify a core competence.',
+    rubrics: [
+      { step: 'Resources and capabilities', marks: 2, expectedKeywords: ['tangible resources', 'intangible resources', 'capabilities', 'coordination'], description: 'Classify the internal factors appropriately.' },
+      { step: 'Strengths and weaknesses', marks: 2, expectedKeywords: ['brand', 'software', 'engineers', 'distribution', 'slow decisions', 'employee turnover'], description: 'Identify the likely strengths and weaknesses.' },
+      { step: 'Core competence', marks: 2, expectedKeywords: ['customer value', 'differentiation', 'difficult to imitate', 'multiple markets'], description: 'Explain the criteria for core competence.' }
+    ],
+    suggestedAnswer: 'Resources are assets available to the organisation. The trusted brand and proprietary software are intangible resources; the distribution network is a physical/organisational resource; experienced engineers are human resources. Capabilities are the organisation’s ability to deploy and coordinate these resources effectively.\n\nThe brand, software, engineers and distribution network may be strengths. Slow decision-making and high employee turnover are weaknesses that may reduce responsiveness and erode organisational knowledge.\n\nA core competence is a distinctive capability that contributes significantly to customer value, differentiates the organisation from competitors and is difficult to imitate. Management should test whether the company’s combination of software, engineering expertise and distribution creates such an advantage and can support more than one product or market.',
+  },
+  {
+    id: 'p6x_desc_sm_choices_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Choices — Ansoff Matrix and Diversification',
+    questionText: 'A consumer-electronics company plans (i) to sell its existing smart speakers in a new country and (ii) to launch a new home-security product for a customer segment it has never served. Identify the Ansoff strategies in each case and compare their relative risk.',
+    rubrics: [
+      { step: 'Existing product in new market', marks: 2, expectedKeywords: ['market development', 'existing product', 'new market'], description: 'Identify the first strategy.' },
+      { step: 'New product in new market', marks: 2, expectedKeywords: ['diversification', 'new product', 'new market'], description: 'Identify the second strategy.' },
+      { step: 'Risk comparison', marks: 2, expectedKeywords: ['diversification generally higher risk', 'unfamiliar product', 'unfamiliar market'], description: 'Compare the relative uncertainty.' }
+    ],
+    suggestedAnswer: '(i) Selling existing smart speakers in a new country is market development: existing products are taken to new markets. (ii) Launching a new home-security product for a new customer segment is diversification: both the product and market are new. Diversification generally carries the highest risk in the Ansoff Matrix because the organisation enters unfamiliar product and market areas simultaneously, while market development involves an existing product but a new market.',
+  }
+];
