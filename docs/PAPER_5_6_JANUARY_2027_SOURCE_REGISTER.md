@@ -63,6 +63,18 @@ The following official ICAI question-paper PDFs cover the May 2024 to September 
 The public [CAprep paper index](https://www.caprep.co.in/papers/intermediate) lists PYQ, RTP and MTP material for these attempts and records indexed question counts. It is an independent third-party index, not an ICAI publication. Its counts are useful for navigation only and must not be confused with the official marks or question-paper structure.
 
 
+
+## January 2027 RTP — current-attempt source files
+
+The January 2027 RTP is available for both target papers. The public index identifies these ICAI CDN filenames:
+
+- Paper 5 — [January 2027 RTP PDF](https://resource.cdn.icai.org/94900bos-aps6603-jan2027-p5.pdf)
+- Paper 6 — [January 2027 RTP PDF](https://resource.cdn.icai.org/94901bos-aps6603-jan2027-p6.pdf)
+
+The index reports that Paper 5 contains one case study, 8 MCQs (5 case-based and 3 standalone) and 12 descriptive questions. Paper 6 contains two case studies, 20 MCQs (FM 10 and SM 10) and 19 descriptive questions (FM 9 and SM 10). The same PDFs include suggested answers. These counts are a secondary index of the official ICAI PDFs, not a substitute for checking the PDFs themselves.
+
+**Source-ingestion status:** the links and indexed structure are recorded here, but the PDF contents have not yet been extracted and question-by-question mapped into the repository. Do not claim that the January 2027 RTP has been fully incorporated until that extraction and review is completed. The Paper 5 PDF was reportedly updated on 5 November 2026, so use the latest file rather than an earlier saved copy.
+
 ## Indexed PYQ, RTP and MTP coverage across the eight attempts
 
 The independent CAprep archive lists the following Paper 5 and Paper 6 source sets. The numbers are indexed question counts in that archive, not ICAI-published question totals.
@@ -121,7 +133,7 @@ The January 2027 ICAI MTP schedule is:
 - Series I: Paper 5 on 27 November 2026; Paper 6 on 30 November 2026 (completed).
 - Series II: Paper 5 on 11 December 2026; Paper 6 on 14 December 2026 (upcoming as of 1 December 2026).
 
-The schedule and BoS access instructions are listed through the [ICAI BoS Knowledge Portal](https://boslive.icai.org/). Public guidance states that the question paper is uploaded on the day of the MTP and the answer key within 48 hours. The exact January 2027 Series I Paper 5 and Paper 6 PDFs have not yet been independently retrieved into this repository branch. The CAprep public index currently lists the January 2027 RTP but not those January 2027 MTPs. Do not mark those exact MTP papers as reviewed or incorporated until their files are accessed and checked. Series II should be added after it is administered and the official answer keys are available.
+The schedule and BoS access instructions are listed through the [ICAI BoS Knowledge Portal](https://boslive.icai.org/). Public guidance states that the question paper is uploaded on the day of the MTP and the answer key within 48 hours. The January 2027 Series I Paper 5 and Paper 6 MTPs were scheduled for 27 and 30 November 2026 and have now been administered. The official PDFs and answer keys have not yet been retrieved and checked in this repository branch. The official BoS portal is the primary access point; ICAI's published schedule says papers are uploaded on the test day and answer keys within 48 hours. Series II Paper 5 and Paper 6 are scheduled for 11 and 14 December 2026. Add each MTP and its answer key only after downloading and verifying the exact files. Do not mark those exact MTP papers as reviewed or incorporated until their files are accessed and checked. Series II should be added after it is administered and the official answer keys are available.
 
 ## ICAI Mock Test Papers
 
