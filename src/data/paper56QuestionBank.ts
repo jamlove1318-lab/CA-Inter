@@ -587,5 +587,41 @@ export const PAPER56_EXTRA_DESCRIPTIVES: DescriptiveQuestion[] = [
       { step: 'Risk comparison', marks: 2, expectedKeywords: ['diversification generally higher risk', 'unfamiliar product', 'unfamiliar market'], description: 'Compare the relative uncertainty.' }
     ],
     suggestedAnswer: '(i) Selling existing smart speakers in a new country is market development: existing products are taken to new markets. (ii) Launching a new home-security product for a new customer segment is diversification: both the product and market are new. Diversification generally carries the highest risk in the Ansoff Matrix because the organisation enters unfamiliar product and market areas simultaneously, while market development involves an existing product but a new market.',
+  },
+  {
+    id: 'p6x_desc_sm_intent_01', subjectId: 'p6_fm_sm', chapterId: 'sm_intro', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Management — Vision, Mission and Strategic Intent',
+    questionText: 'A start-up states that its vision is “to become the most trusted provider of affordable digital healthcare in India” and its mission is “to connect patients with qualified doctors through accessible technology”. Distinguish between vision and mission and explain how objectives and strategic intent translate these statements into action.',
+    rubrics: [
+      { step: 'Distinguish vision and mission', marks: 2, expectedKeywords: ['desired future position', 'aspiration', 'present purpose', 'business scope'], description: 'Explain the difference between the future-oriented vision and present purpose expressed by the mission.' },
+      { step: 'Strategic intent and objectives', marks: 2, expectedKeywords: ['long-term direction', 'objectives', 'measurable', 'challenging'], description: 'Explain how strategic intent and objectives make the statements actionable.' },
+      { step: 'Alignment and implementation', marks: 2, expectedKeywords: ['resources', 'plans', 'measures', 'consistent'], description: 'Show how strategies, resource allocation and performance measures should align.' }
+    ],
+    suggestedAnswer: 'A vision statement describes the organisation’s desired future position and aspiration. The stated vision describes what the start-up wants to become over the long term. A mission statement explains the organisation’s present purpose, business and the value it seeks to provide; the stated mission explains what the company does and for whom.\n\nStrategic intent provides a long-term direction and sense of purpose. Management should translate it into specific, measurable and challenging objectives, such as geographic reach, patient access, service quality and financial sustainability.\n\nStrategies, budgets, technology investment, recruitment and performance measures should be aligned with the mission and vision. Progress should be reviewed regularly so that day-to-day decisions support the organisation’s long-term direction.'
+  },
+  {
+    id: 'p6x_desc_sm_bsc_01', subjectId: 'p6_fm_sm', chapterId: 'sm_exec', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'Strategy Implementation — Balanced Scorecard and McKinsey 7S',
+    questionText: 'A retail company has adopted an online expansion strategy but continues to measure performance only through annual profit. Explain how the Balanced Scorecard can help management monitor implementation of the strategy. Also identify the four hard and soft elements under the McKinsey 7S Framework.',
+    rubrics: [
+      { step: 'Purpose of Balanced Scorecard', marks: 2, expectedKeywords: ['translate strategy', 'performance measures', 'financial and non-financial', 'strategy implementation'], description: 'Explain how the Balanced Scorecard links strategy to performance measurement.' },
+      { step: 'Four perspectives', marks: 4, expectedKeywords: ['financial', 'customer', 'internal business processes', 'learning and growth'], description: 'Identify and apply all four perspectives to the online expansion strategy.' },
+      { step: 'McKinsey 7S elements', marks: 2, expectedKeywords: ['strategy', 'structure', 'systems', 'shared values', 'skills', 'staff', 'style'], description: 'Classify the hard and soft elements correctly.' }
+    ],
+    suggestedAnswer: 'The Balanced Scorecard translates strategy into a balanced set of financial and non-financial objectives and performance measures. It prevents management from relying only on short-term profit and helps monitor whether implementation is producing the intended outcomes.\n\nThe four perspectives are: (1) Financial — online revenue, contribution and return on investment; (2) Customer — customer satisfaction, retention and online service ratings; (3) Internal business processes — order fulfilment time, website uptime and delivery accuracy; and (4) Learning and growth — employee digital skills, training and innovation.\n\nUnder McKinsey 7S, the hard elements are Strategy, Structure and Systems. The soft elements are Shared Values, Skills, Staff and Style. Successful implementation requires alignment among all seven elements.'
+  },
+  {
+    id: 'p6x_desc_sm_bcg_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Choices — BCG Growth-Share Matrix',
+    questionText: 'A diversified company has four strategic business units: (A) high market growth and high relative market share; (B) high market growth and low relative market share; (C) low market growth and high relative market share; and (D) low market growth and low relative market share. Classify each unit under the BCG Matrix and explain the broad strategic implications.',
+    rubrics: [
+      { step: 'Classify the four SBUs', marks: 4, expectedKeywords: ['A Star', 'B Question Mark', 'C Cash Cow', 'D Dog'], description: 'Correctly classify each SBU using market growth and relative market share.' },
+      { step: 'Strategic implications', marks: 3, expectedKeywords: ['invest and build', 'selective investment', 'harvest', 'divest or reposition'], description: 'Explain the typical portfolio strategy for each quadrant.' },
+      { step: 'Limitations and judgment', marks: 1, expectedKeywords: ['simplified model', 'cash flow', 'industry context'], description: 'Mention that the matrix is a guide and should be used with wider strategic analysis.' }
+    ],
+    suggestedAnswer: 'A is a Star (high growth, high relative market share); it may require investment to sustain growth and competitive position. B is a Question Mark (high growth, low share); management must decide whether to invest selectively to build share or exit. C is a Cash Cow (low growth, high share); it generally generates surplus cash that can support other businesses, and may be managed to maintain position or harvest. D is a Dog (low growth, low share); management may consider harvest, divestment or repositioning depending on strategic fit.\n\nThe BCG Matrix is a simplified portfolio tool. Decisions should also consider profitability, cash generation, competitive conditions, synergies, industry life cycle and the organisation’s strategic objectives.'
   }
 ];
