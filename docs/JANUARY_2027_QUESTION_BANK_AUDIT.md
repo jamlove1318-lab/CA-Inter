@@ -22,7 +22,9 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 ## Static bank coverage measured during the audit
 - The static bank currently contains 57 MCQs and 7 descriptive questions across 70 listed syllabus chapters (12 / 13 / 14 / 11 / 9 / 11 chapters by paper). Paper-level MCQ counts are 9 / 13 / 11 / 6 / 10 / 8; descriptive counts are 1 / 2 / 1 / 1 / 1 / 1.
 - There are 4 integrated case studies in the current case-study database.
-- This is far too sparse for full-syllabus exam preparation. It explains why users exhaust curated questions quickly and encounter the same small set of generator templates.
+- After correcting mismatched chapter IDs, the static bank plus dynamic generator templates currently map to 55 of the 70 listed chapters. Fifteen chapters still have no mapped static or dynamic template: AS 22/29 (taxes/provisions), Consolidated Financial Statements, preliminary company law, registration of charges, income from other sources/clubbing, Chapter VI-A deductions, GST exemptions, cost sheet, service costing, budgetary control, automated audit environment, audit of financial-statement items, special audits, FM capital structure, and SM introduction.
+- All static and generated MCQ/descriptive chapter IDs are now checked against the canonical syllabus chapter list. Chapter-specific MCQ practice no longer inserts unrelated questions; where no curated question exists, it directs the learner to mixed practice instead.
+- This remains far too sparse for full-syllabus exam preparation. It explains why users exhaust curated questions quickly and encounter the same small set of generator templates.
 
 ## Findings that remain open
 - The app is still a deterministic template-and-variation engine, not an AI question-generation service. It cannot honestly guarantee infinitely many unique, independently validated questions.
