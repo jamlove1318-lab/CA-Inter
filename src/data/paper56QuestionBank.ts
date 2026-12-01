@@ -427,6 +427,248 @@ export const PAPER56_EXTRA_MCQS: McqQuestion[] = [
   }
 ];
 
+  ,
+  {
+    id: 'p5x_mcq_materiality_01', subjectId: 'p5_audit', chapterId: 'audit_strategy', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 320 — Materiality in Planning and Performing an Audit',
+    questionText: 'An auditor sets performance materiality at an amount lower than overall materiality. What is the principal purpose of doing so?',
+    options: [
+      { id: 'a', text: 'To eliminate all audit risk' },
+      { id: 'b', text: 'To reduce to an appropriately low level the probability that aggregate uncorrected and undetected misstatements exceed materiality' },
+      { id: 'c', text: 'To permit the auditor to ignore individually material misstatements' },
+      { id: 'd', text: 'To replace the need to accumulate identified misstatements'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Performance materiality is set below overall materiality to address aggregation risk.',
+    explanation: 'Performance materiality is the amount or amounts set below materiality for the financial statements as a whole to reduce to an appropriately low level the probability that aggregate uncorrected and undetected misstatements exceed materiality.'
+  },
+  {
+    id: 'p5x_mcq_evidence_02', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 500 — Reliability of Audit Evidence',
+    questionText: 'Which item of evidence would ordinarily be considered more reliable, assuming the auditor has no reason to doubt its authenticity?',
+    options: [
+      { id: 'a', text: 'An internally generated report with no relevant controls tested' },
+      { id: 'b', text: 'An oral explanation from the sales manager' },
+      { id: 'c', text: 'A direct confirmation received by the auditor from an independent third party' },
+      { id: 'd', text: 'A spreadsheet prepared by management without supporting records'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'External evidence obtained directly by the auditor is generally more reliable than internally generated or oral evidence.',
+    explanation: 'SA 500 notes that evidence from independent external sources, obtained directly by the auditor, is generally more reliable than internally generated evidence or oral explanations. Reliability still depends on the circumstances and authenticity.'
+  },
+  {
+    id: 'p5x_mcq_sampling_01', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 530 — Audit Sampling and Sampling Risk',
+    questionText: 'Which statement best describes sampling risk?',
+    options: [
+      { id: 'a', text: 'The risk that the auditor selects a sample using an incorrect spreadsheet formula' },
+      { id: 'b', text: 'The risk that the conclusion based on a sample may differ from the conclusion if the entire population were subjected to the same audit procedure' },
+      { id: 'c', text: 'The risk that management refuses to provide a written representation' },
+      { id: 'd', text: 'The risk that the auditor misunderstands an accounting standard'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Sampling risk arises because only a portion of the population is tested; non-sampling risk arises from other reasons.',
+    explanation: 'Sampling risk is the risk that the auditor’s conclusion based on a sample may be different from the conclusion that would be reached if the entire population were subjected to the same audit procedure.'
+  },
+  {
+    id: 'p5x_mcq_completion_02', subjectId: 'p5_audit', chapterId: 'audit_completion', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 450 — Evaluation of Misstatements Identified during the Audit',
+    questionText: 'At the end of the audit, management refuses to correct several misstatements identified by the auditor. What should the auditor do under SA 450?',
+    options: [
+      { id: 'a', text: 'Ignore the misstatements if each is individually below materiality' },
+      { id: 'b', text: 'Accumulate misstatements other than those that are clearly trivial, communicate them to management and evaluate their effect individually and in aggregate' },
+      { id: 'c', text: 'Automatically issue a disclaimer of opinion' },
+      { id: 'd', text: 'Delete the misstatements from the audit file'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Misstatements are evaluated individually and in aggregate; individually small items may collectively be material.',
+    explanation: 'SA 450 requires the auditor to accumulate misstatements identified during the audit other than those that are clearly trivial, communicate them to management, request correction and evaluate whether uncorrected misstatements are material individually or in aggregate.'
+  },
+  {
+    id: 'p5x_mcq_report_02', subjectId: 'p5_audit', chapterId: 'audit_report', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 705 — Qualified Opinion',
+    questionText: 'The auditor has obtained sufficient appropriate audit evidence and concludes that a misstatement is material but not pervasive. Which opinion is appropriate?',
+    options: [
+      { id: 'a', text: 'Adverse opinion' },
+      { id: 'b', text: 'Disclaimer of opinion' },
+      { id: 'c', text: 'Qualified opinion' },
+      { id: 'd', text: 'Unmodified opinion with no explanation'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Material but not pervasive misstatement = qualified opinion; material and pervasive misstatement = adverse opinion.',
+    explanation: 'Under SA 705, when the auditor has obtained sufficient appropriate audit evidence and concludes that misstatements are material but not pervasive, a qualified opinion is expressed.'
+  },
+  {
+    id: 'p5x_mcq_banks_02', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Audit of Banks — NPA Classification',
+    questionText: 'A non-agricultural term loan has an instalment of principal overdue for 95 days. Assuming no specific exception applies, what is the general prudential classification?',
+    options: [
+      { id: 'a', text: 'Standard asset' },
+      { id: 'b', text: 'Sub-standard asset / NPA, subject to the applicable RBI classification rules' },
+      { id: 'c', text: 'Doubtful asset automatically after 90 days' },
+      { id: 'd', text: 'Loss asset automatically after 90 days'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'More than 90 days overdue generally triggers NPA classification; it does not automatically mean doubtful or loss asset.',
+    explanation: 'For a non-agricultural term loan, principal or interest overdue for more than 90 days generally results in NPA classification. The account is ordinarily first classified as sub-standard, subject to applicable RBI prudential norms and exceptions.'
+  },
+  {
+    id: 'p5x_mcq_ethics_03', subjectId: 'p5_audit', chapterId: 'audit_ethics', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Code of Ethics — Advocacy Threat',
+    questionText: 'An audit firm publicly promotes the shares of its audit client and urges investors to purchase them. Which threat to independence is most directly created?',
+    options: [
+      { id: 'a', text: 'Advocacy threat' },
+      { id: 'b', text: 'Self-review threat' },
+      { id: 'c', text: 'Familiarity threat' },
+      { id: 'd', text: 'Management participation threat'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Advocacy arises when the auditor promotes a client’s position or interests to the point that objectivity may be compromised.',
+    explanation: 'An advocacy threat arises when the auditor promotes, or may be perceived as promoting, a client’s position or interests to the point that objectivity may be, or may be perceived to be, compromised.'
+  },
+  {
+    id: 'p5x_mcq_entity_02', subjectId: 'p5_audit', chapterId: 'company_audit', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'CARO 2020 — Clause 3(i)(c)',
+    questionText: 'Under CARO 2020, which matter is specifically reported in relation to title deeds of immovable properties?',
+    options: [
+      { id: 'a', text: 'Whether title deeds of all immovable properties disclosed in the financial statements are held in the name of the company, subject to stated exceptions' },
+      { id: 'b', text: 'Whether every property is insured for replacement value' },
+      { id: 'c', text: 'Whether the company has obtained a property valuation in every quarter' },
+      { id: 'd', text: 'Whether all properties are free from any mortgage'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'CARO clause 3(i)(c) concerns title deeds and whether they are held in the company’s name, with prescribed reporting particulars for exceptions.',
+    explanation: 'Clause 3(i)(c) of CARO 2020 requires reporting whether title deeds of all immovable properties disclosed in the financial statements are held in the name of the company. Where not, prescribed details and reasons are reported, subject to the clause and its exceptions.'
+  },
+  {
+    id: 'p6x_mcq_sm_external_02', subjectId: 'p6_fm_sm', chapterId: 'sm_analysis', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Analysis — PESTEL Framework',
+    questionText: 'A new law requires food manufacturers to display additional nutritional information on product packaging. Under PESTEL analysis, this is primarily a:',
+    options: [
+      { id: 'a', text: 'Legal factor' },
+      { id: 'b', text: 'Technological factor' },
+      { id: 'c', text: 'Social factor' },
+      { id: 'd', text: 'Economic factor'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'A statutory requirement is primarily a legal factor, even if it is introduced through government policy.',
+    explanation: 'PESTEL examines political, economic, social, technological, environmental and legal factors. A mandatory law or regulation is primarily a legal factor.'
+  },
+  {
+    id: 'p6x_mcq_sm_external_03', subjectId: 'p6_fm_sm', chapterId: 'sm_analysis', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Porter’s Five Forces — Threat of Substitutes',
+    questionText: 'A new technology allows customers to satisfy the same need through a different product at a lower total cost. Which competitive force is most directly affected?',
+    options: [
+      { id: 'a', text: 'Bargaining power of suppliers' },
+      { id: 'b', text: 'Threat of substitutes' },
+      { id: 'c', text: 'Bargaining power of buyers only' },
+      { id: 'd', text: 'Threat of new entrants'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'A substitute performs a similar function through a different product or service; it is not simply another brand.',
+    explanation: 'The threat of substitutes increases when customers can meet the same need through an alternative product or service, particularly where the substitute offers an attractive price-performance trade-off.'
+  },
+  {
+    id: 'p6x_mcq_sm_internal_02', subjectId: 'p6_fm_sm', chapterId: 'sm_internal', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Analysis — SWOT Analysis',
+    questionText: 'In a SWOT analysis, which of the following is normally classified as an internal factor?',
+    options: [
+      { id: 'a', text: 'A new competitor entering the market' },
+      { id: 'b', text: 'A change in government regulation' },
+      { id: 'c', text: 'A proprietary production process that gives the company a cost advantage' },
+      { id: 'd', text: 'A recession reducing consumer demand'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Strengths and weaknesses are internal; opportunities and threats are external.',
+    explanation: 'A proprietary production process is an internal resource or capability and may be a strength. Competitor entry, regulation and recession are external factors.'
+  },
+  {
+    id: 'p6x_mcq_sm_choices_02', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Choices — Ansoff Matrix',
+    questionText: 'A company increases sales of its existing products to its existing customers through stronger promotion and wider distribution. Which Ansoff strategy is being followed?',
+    options: [
+      { id: 'a', text: 'Diversification' },
+      { id: 'b', text: 'Product development' },
+      { id: 'c', text: 'Market development' },
+      { id: 'd', text: 'Market penetration'
+      }
+    ],
+    correctOptionId: 'd',
+    trapNote: 'Existing product + existing market = market penetration.',
+    explanation: 'Market penetration seeks to increase sales of existing products in existing markets, for example through promotion, pricing, distribution or increased usage.'
+  },
+  {
+    id: 'p6x_mcq_sm_choices_03', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'BCG Growth-Share Matrix',
+    questionText: 'A strategic business unit has high relative market share in a low-growth market. Which BCG category best describes it?',
+    options: [
+      { id: 'a', text: 'Star' },
+      { id: 'b', text: 'Question Mark' },
+      { id: 'c', text: 'Cash Cow' },
+      { id: 'd', text: 'Dog'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'High relative market share + low market growth = Cash Cow.',
+    explanation: 'A Cash Cow operates in a low-growth market but has high relative market share. It generally generates more cash than it needs for maintaining its position.'
+  },
+  {
+    id: 'p6x_mcq_sm_choices_04', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Porter’s Generic Strategies',
+    questionText: 'A firm offers a unique product with features valued by a broad range of customers and charges a premium price. Which generic strategy is it pursuing?',
+    options: [
+      { id: 'a', text: 'Cost leadership' },
+      { id: 'b', text: 'Differentiation' },
+      { id: 'c', text: 'Cost focus' },
+      { id: 'd', text: 'Retrenchment'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Differentiation is based on uniqueness valued by customers; a focus strategy targets a narrow segment.',
+    explanation: 'A broad differentiation strategy seeks to offer products or services perceived as unique by a wide market and supported by features customers value, allowing a premium price.'
+  },
+  {
+    id: 'p6x_mcq_sm_exec_02', subjectId: 'p6_fm_sm', chapterId: 'sm_exec', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Control — Premise Control',
+    questionText: 'Management periodically reviews whether the assumptions about inflation, customer demand and competitor behaviour on which the strategy was based remain valid. Which type of strategic control is this?',
+    options: [
+      { id: 'a', text: 'Implementation control' },
+      { id: 'b', text: 'Strategic surveillance' },
+      { id: 'c', text: 'Premise control' },
+      { id: 'd', text: 'Special alert control'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Premise control tests the continued validity of the assumptions underlying the strategy.',
+    explanation: 'Premise control systematically checks whether the assumptions and premises on which a strategy was formulated remain valid. Changes in inflation, demand and competitor behaviour may require a strategic reassessment.'
+  }
+
 export const PAPER56_EXTRA_DESCRIPTIVES: DescriptiveQuestion[] = [
   // PAPER 5
   {
