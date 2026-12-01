@@ -50,6 +50,29 @@ export class QuestionGeneratorService {
     return cycle.pop()!;
   }
 
+  /** Persist a shuffled index queue so a refresh does not restart the same template cycle. */
+  private static persistentCycleCache: Record<string, number[]> = {};
+
+  private static drawFromPersistentCycle<T>(cycleKey: string, source: T[]): T {
+    if (source.length === 0) throw new Error('Cannot draw from an empty question cycle: ' + cycleKey);
+    const storageKey = 'ca_inter_question_cycle_v2:' + cycleKey;
+    let remaining: number[] | undefined;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.every((v) => Number.isInteger(v) && v >= 0 && v < source.length) && new Set(parsed).size === parsed.length) remaining = parsed as number[];
+        }
+      } else remaining = this.persistentCycleCache[storageKey];
+    } catch { remaining = this.persistentCycleCache[storageKey]; }
+    if (!remaining || remaining.length === 0) remaining = this.shuffleArray(source.map((_, index) => index));
+    const selectedIndex = remaining.pop()!;
+    this.persistentCycleCache[storageKey] = remaining;
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem(storageKey, JSON.stringify(remaining)); } catch { /* storage is optional */ }
+    return source[selectedIndex];
+  }
+
   /**
    * Generates an infinite stream of brand-new, high-quality ICAI MCQs across the ENTIRE syllabus.
    * Enforces sampling without replacement so topics and subjects never repeat back-to-back.
@@ -61,7 +84,7 @@ export class QuestionGeneratorService {
     const allSubjects = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
     const chosenSubject = subjectId && subjectId !== 'all' 
       ? subjectId 
-      : this.drawFromCycle(this.subjectCycle, allSubjects);
+      : this.drawFromPersistentCycle('mcq:subjects', allSubjects);
 
     if (tier === 'beginner') {
       switch (chosenSubject) {
@@ -114,7 +137,7 @@ export class QuestionGeneratorService {
       this.generateAccountsPieceMealDistribution,
       this.generateAccountsAs10SpareParts
     ];
-    return QuestionGeneratorService.drawFromCycle(this.accountsCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:accounts', generators)();
   }
 
   // AS 16 Borrowing Costs
@@ -600,7 +623,7 @@ At year end, the Recoverable Amount of the CGU is assessed at ₹ ${recAmt} Lakh
       this.generateLawSec90Sbo,
       this.generateLawHeydonMischief
     ];
-    return QuestionGeneratorService.drawFromCycle(this.lawCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:law', generators)();
   }
 
   private static generateLawCsr(): McqQuestion {
@@ -1061,7 +1084,7 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
       this.generateTaxGstTimeOfSupplyContinuous,
       this.generateTaxGstPlaceOfSupply
     ];
-    return QuestionGeneratorService.drawFromCycle(this.taxCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:tax', generators)();
   }
 
   private static generateTax115Bac(): McqQuestion {
@@ -1526,7 +1549,7 @@ Is he eligible for Section 44AD, and what is the minimum statutory presumptive p
       this.generateCostingAbcHierarchy,
       this.generateCostingShutDownPoint
     ];
-    return QuestionGeneratorService.drawFromCycle(this.costingCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:costing', generators)();
   }
 
   private static generateCostingEoq(): McqQuestion {
@@ -2030,7 +2053,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateAuditSection140Resignation,
       this.generateAuditSection144ProhibitedServices
     ];
-    return QuestionGeneratorService.drawFromCycle(this.auditCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:audit', generators)();
   }
 
   private static generateAuditSa705(): McqQuestion {
@@ -2461,7 +2484,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateSmPorterValueChain,
       this.generateSmAnsoffQuadrants
     ];
-    return QuestionGeneratorService.drawFromCycle(this.fmSmCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:fm-sm', generators)();
   }
 
   private static generateFmLeverages(): McqQuestion {
@@ -3037,7 +3060,8 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
 
     if (topicKey && generatorMap[topicKey] && generatorMap[topicKey].length > 0) {
       const list = generatorMap[topicKey];
-      return list[Math.floor(Math.random() * list.length)]();
+      const aliases: Record<string, string> = { accounts: 'p1_adv_acc', law: 'p2_law', tax: 'p3_tax', costing: 'p4_costing', audit: 'p5_audit', fm: 'p6_fm_sm' };
+      return this.drawFromPersistentCycle('descriptive:' + (aliases[topicKey] || topicKey), list)();
     }
 
     // Pick from whole syllabus across all generators
@@ -3067,8 +3091,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateFmWorkingCapitalQuestion,
       this.generateSmStrategicModelQuestion
     ];
-    const randomIndex = Math.floor(Math.random() * allGenerators.length);
-    return allGenerators[randomIndex]();
+    return this.drawFromPersistentCycle('descriptive:all', allGenerators)();
   }
 
   // Costing Variance Generator
@@ -4662,8 +4685,7 @@ Required:
       this.generateCaseStudyAccountsAudit,
       this.generateCaseStudyCostingFm
     ];
-    const pick = caseTemplates[Math.floor(Math.random() * caseTemplates.length)];
-    return pick();
+    return this.drawFromPersistentCycle('case-study:all', caseTemplates)();
   }
 
   // Case Study 1: Corporate Governance, Tax TDS & GST
@@ -5203,7 +5225,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Added to Head Office Gross Profit immediately', 'Debited directly to Cash Account', 'Ignored because unrealized profit is allowed under AS']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begAccountsCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:accounts', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5283,7 +5305,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Remittance for securing medical treatment abroad', 'Remittance for payment of university tuition fees abroad', 'Remittance for hiring foreign legal counsel']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begLawCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:law', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5358,7 +5380,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Up to ₹ 25,000 per financial year', 'Up to ₹ 1,50,000 under Section 80C', 'Unlimited actual expenditure incurred']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begTaxCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:tax', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5433,7 +5455,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['The difference between total assets and total liabilities', 'The maximum profit possible at 100% factory capacity', 'The cash balance kept in bank accounts']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begCostingCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:costing', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5508,7 +5530,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Confidential trade secrets discovered during the audit', 'All accounting entries above ₹ 1 Crore', 'Matters on which the auditor has expressed a disclaimer']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begAuditCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:audit', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5583,7 +5605,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Market Penetration', 'Market Development', 'Product Development']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begFmSmCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:fm-sm', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
