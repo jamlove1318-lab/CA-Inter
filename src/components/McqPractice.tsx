@@ -126,7 +126,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
     
     // Generated templates currently do not support every chapter filter.
     // Keep chapter-specific practice strictly within that chapter's curated bank.
-    if (selectedChapterId === 'all') {
+    if (selectedChapterId === 'all' && (masteryTier === 'all' || masteryTier === 'beginner')) {
       for (let i = 0; i < 20; i++) {
         list.push(QuestionGeneratorService.generateDynamicMcq(
           selectedSubjectId,
@@ -156,7 +156,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
 
   // Ensure queue never runs dry: auto-append fresh questions as user progresses
   const handleNextQuestion = () => {
-    if (selectedChapterId === 'all' && currentIndex >= questionQueue.length - 4) {
+    if (selectedChapterId === 'all' && (masteryTier === 'all' || masteryTier === 'beginner') && currentIndex >= questionQueue.length - 4) {
       const moreQuestions = [
         QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier),
         QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier),
@@ -168,7 +168,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
       setQuestionQueue(prev => [...prev, ...interleaveQuestions(moreQuestions)]);
     }
 
-    if (selectedChapterId !== 'all' && currentIndex >= questionQueue.length - 1) return;
+    if ((selectedChapterId !== 'all' || masteryTier === 'intermediate' || masteryTier === 'hard') && currentIndex >= questionQueue.length - 1) return;
     setCurrentIndex(prev => prev + 1);
     setSelectedOptionId(null);
     setShowExplanation(false);
@@ -325,17 +325,19 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
             {selectedChapterId === 'all' ? 'No unattempted curated questions remain' : 'No unattempted questions remain in this chapter'}
           </h3>
           <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-            {selectedChapterId === 'all'
-              ? 'You can continue with the available rotating practice templates. Their blueprint library is finite.'
-              : 'Generated templates are not yet mapped safely to every chapter, so this chapter view will not show questions from unrelated topics.'}
+            {selectedChapterId !== 'all'
+              ? 'Generated templates are not yet mapped safely to every chapter, so this chapter view will not show questions from unrelated topics.'
+              : masteryTier === 'intermediate' || masteryTier === 'hard'
+                ? 'These difficulty filters currently use curated questions only. Generated templates are not yet reliably tagged for these two levels.'
+                : 'You can continue with the available rotating practice templates. Their blueprint library is finite.'}
           </p>
-          {selectedChapterId === 'all' ? (
+          {selectedChapterId === 'all' && (masteryTier === 'all' || masteryTier === 'beginner') ? (
             <button
               onClick={() => {
                 const freshQs = [
-                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId),
-                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId),
-                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId)
+                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier),
+                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier),
+                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier)
                 ];
                 setQuestionQueue(freshQs);
                 setCurrentIndex(0);
@@ -344,12 +346,19 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
             >
               Load More Practice Questions
             </button>
-          ) : (
+          ) : selectedChapterId !== 'all' ? (
             <button
               onClick={() => setSelectedChapterId('all')}
               className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md shadow-blue-600/30"
             >
               Switch to All Chapters
+            </button>
+          ) : (
+            <button
+              onClick={() => setMasteryTier('all')}
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md shadow-blue-600/30"
+            >
+              Switch to All Levels
             </button>
           )}
         </div>
@@ -493,10 +502,10 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
 
             <button
               onClick={handleNextQuestion}
-              disabled={selectedChapterId !== 'all' && currentIndex >= questionQueue.length - 1}
+              disabled={(selectedChapterId !== 'all' || masteryTier === 'intermediate' || masteryTier === 'hard') && currentIndex >= questionQueue.length - 1}
               className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold rounded-2xl shadow-xl shadow-blue-600/30 transition-all hover:scale-105 disabled:hover:scale-100"
             >
-              <span>{selectedChapterId !== 'all' && currentIndex >= questionQueue.length - 1 ? 'Chapter Queue Complete' : 'Next Question'}</span>
+              <span>{(selectedChapterId !== 'all' || masteryTier === 'intermediate' || masteryTier === 'hard') && currentIndex >= questionQueue.length - 1 ? 'Question Set Complete' : 'Next Question'}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
