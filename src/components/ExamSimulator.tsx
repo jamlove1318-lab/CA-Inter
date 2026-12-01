@@ -295,7 +295,7 @@ export const ExamSimulator: React.FC = () => {
               CA INTERMEDIATE PRACTICE MOCK
             </h1>
             <p className="text-xs text-slate-400 font-mono">
-              Paper 5 / Paper 6 full-format mock • 100 marks • 3 hours
+              Paper 5 / Paper 6 ICAI-structure practice mock • 100 marks • 3 hours
             </p>
           </div>
 
