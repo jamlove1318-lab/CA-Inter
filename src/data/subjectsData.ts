@@ -88,8 +88,8 @@ export const CA_INTER_SUBJECTS: Subject[] = [
     code: 'P-4',
     title: 'Cost & Management Accounting',
     group: 'Group 2',
-    mcqMarks: 0, // In ICAI, Costing has practical/objective problems
-    descriptiveMarks: 100,
+    mcqMarks: 30, // ICAI pattern: 30% case-scenario/case-study MCQs across all six papers
+    descriptiveMarks: 70,
     color: 'from-cyan-600 to-blue-800',
     icon: 'PieChart',
     chapters: [
