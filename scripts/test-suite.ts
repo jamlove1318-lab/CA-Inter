@@ -112,8 +112,25 @@ const aPercentage = (optionDistribution.a / 175) * 100;
 console.log(`Option A occurrence: ${aPercentage.toFixed(1)}% (Balanced expectation: ~25%)`);
 assert(aPercentage < 50, `Option A is not overly dominant (${aPercentage.toFixed(1)}% < 50%)`);
 
-// 6. Audit Dynamic Descriptive Questions Generator
-console.log('\n6. Auditing Dynamic Descriptive Generator...');
+// 6. Audit descriptive template rotation for every paper.
+console.log('\\n6. Auditing descriptive template rotation...');
+const descriptiveTopics = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
+for (const topic of descriptiveTopics) {
+  const cycle = Array.from({ length: 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion(topic));
+  const templateRefs = new Set(cycle.map(q => q.icaiReference || q.source));
+  assert(templateRefs.size === 4, `Descriptive generator rotates four distinct blueprints for ${topic} (found ${templateRefs.size})`);
+  assert(new Set(cycle.map(q => q.id)).size === 4, `Descriptive generator emits unique IDs for ${topic}`);
+}
+const jan2027TaxQuestion = QuestionGeneratorService.generateDynamicDescriptiveQuestion('p3_tax');
+const taxCycle = [jan2027TaxQuestion, ...Array.from({ length: 3 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p3_tax'))];
+const salaryTaxQuestion = taxCycle.find(q => q.icaiReference?.includes('115BAC'));
+assert(Boolean(salaryTaxQuestion?.questionText.includes('AY 2026-27')), 'Section 115BAC generated practice uses AY 2026-27');
+assert(Boolean(salaryTaxQuestion?.suggestedAnswer.includes('₹ 4,00,000')), 'Section 115BAC answer includes January 2027 slab threshold');
+assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Section 115BAC practice does not use obsolete AY 2024-25');
+
+
+// 7. Audit Dynamic Descriptive Questions Generator
+console.log('\n7. Auditing Dynamic Descriptive Generator...');
 for (const sub of subjects) {
   for (let i = 0; i < 5; i++) {
     const desc = QuestionGeneratorService.generateDynamicDescriptiveQuestion(sub);
@@ -122,8 +139,8 @@ for (const sub of subjects) {
   }
 }
 
-// 7. Audit EvaluatorService
-console.log('\n7. Auditing EvaluatorService (ICAI Step Marking Engine)...');
+// 8. Audit EvaluatorService
+console.log('\n8. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
 assert(mockEvalGood.percentage >= 70, `Model answer evaluates to high score (${mockEvalGood.percentage}%)`);

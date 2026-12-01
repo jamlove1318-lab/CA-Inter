@@ -50,6 +50,29 @@ export class QuestionGeneratorService {
     return cycle.pop()!;
   }
 
+  /** Persist a shuffled index queue so a refresh does not restart the same template cycle. */
+  private static persistentCycleCache: Record<string, number[]> = {};
+
+  private static drawFromPersistentCycle<T>(cycleKey: string, source: T[]): T {
+    if (source.length === 0) throw new Error('Cannot draw from an empty question cycle: ' + cycleKey);
+    const storageKey = 'ca_inter_question_cycle_v2:' + cycleKey;
+    let remaining: number[] | undefined;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.every((v) => Number.isInteger(v) && v >= 0 && v < source.length) && new Set(parsed).size === parsed.length) remaining = parsed as number[];
+        }
+      } else remaining = this.persistentCycleCache[storageKey];
+    } catch { remaining = this.persistentCycleCache[storageKey]; }
+    if (!remaining || remaining.length === 0) remaining = this.shuffleArray(source.map((_, index) => index));
+    const selectedIndex = remaining.pop()!;
+    this.persistentCycleCache[storageKey] = remaining;
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem(storageKey, JSON.stringify(remaining)); } catch { /* storage is optional */ }
+    return source[selectedIndex];
+  }
+
   /**
    * Generates an infinite stream of brand-new, high-quality ICAI MCQs across the ENTIRE syllabus.
    * Enforces sampling without replacement so topics and subjects never repeat back-to-back.
@@ -61,7 +84,7 @@ export class QuestionGeneratorService {
     const allSubjects = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
     const chosenSubject = subjectId && subjectId !== 'all' 
       ? subjectId 
-      : this.drawFromCycle(this.subjectCycle, allSubjects);
+      : this.drawFromPersistentCycle('mcq:subjects', allSubjects);
 
     if (tier === 'beginner') {
       switch (chosenSubject) {
@@ -114,7 +137,7 @@ export class QuestionGeneratorService {
       this.generateAccountsPieceMealDistribution,
       this.generateAccountsAs10SpareParts
     ];
-    return QuestionGeneratorService.drawFromCycle(this.accountsCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:accounts', generators)();
   }
 
   // AS 16 Borrowing Costs
@@ -600,7 +623,7 @@ At year end, the Recoverable Amount of the CGU is assessed at ₹ ${recAmt} Lakh
       this.generateLawSec90Sbo,
       this.generateLawHeydonMischief
     ];
-    return QuestionGeneratorService.drawFromCycle(this.lawCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:law', generators)();
   }
 
   private static generateLawCsr(): McqQuestion {
@@ -1054,14 +1077,14 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
       this.generateTaxGstItcBlocked,
       this.generateTaxGstDiscount,
       this.generateTaxGstEway,
-      this.generateTax115BacMarginalRelief,
+      this.generateTax115BACSlabRate,
       this.generateTax44AdPresumptiveDigital,
       this.generateTax194QPriority,
       this.generateTaxLossSetOff,
       this.generateTaxGstTimeOfSupplyContinuous,
       this.generateTaxGstPlaceOfSupply
     ];
-    return QuestionGeneratorService.drawFromCycle(this.taxCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:tax', generators)();
   }
 
   private static generateTax115Bac(): McqQuestion {
@@ -1340,30 +1363,34 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
   }
 
   // Section 115BAC Marginal Relief
-  private static generateTax115BacMarginalRelief(): McqQuestion {
-    const excess = [10000, 15000, 20000][Math.floor(Math.random() * 3)];
-    const totalIncome = 700000 + excess;
+  private static generateTax115BACSlabRate(): McqQuestion {
+    const totalIncome = [1600000, 1700000, 1800000, 1900000, 2000000][Math.floor(Math.random() * 5)];
+    const tax =
+      Math.max(0, Math.min(totalIncome, 800000) - 400000) * 0.05 +
+      Math.max(0, Math.min(totalIncome, 1200000) - 800000) * 0.10 +
+      Math.max(0, Math.min(totalIncome, 1600000) - 1200000) * 0.15 +
+      Math.max(0, Math.min(totalIncome, 2000000) - 1600000) * 0.20;
+    const roundedTax = Math.round(tax);
     return QuestionGeneratorService.buildShuffledMcq(
       {
-        id: `dyn_tax_marginal_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-        subjectId: 'p3_tax',
-        chapterId: 'total_income_comp',
-        type: 'mcq',
-        importance: 'HIGH',
-        source: 'ICAI Exam Style: Section 115BAC Marginal Relief over ₹ 7 Lakhs',
+        id: "dyn_tax_ay2627_slab_" + Date.now() + "_" + Math.floor(Math.random() * 1000000),
+        subjectId: "p3_tax",
+        chapterId: "total_income_comp",
+        type: "mcq",
+        importance: "HIGH",
+        source: "January 2027 Exam-Scope Practice Variant (Finance Act 2025 slab rates)",
         marks: 2,
-        difficulty: 'Examiner Favorite',
-        icaiReference: 'Section 115BAC(1A) Proviso read with Section 87A',
-        questionText: `Mr. Suresh (resident, age 40) has Total Income of ₹ ${totalIncome.toLocaleString('en-IN')} for AY 2024-25 under the default new tax regime under Section 115BAC(1A).
-What is his net tax liability before health and education cess, after providing for statutory Marginal Relief?`,
-        trapNote: 'Under Marginal Relief, the tax payable cannot exceed the amount by which Total Income exceeds ₹ 7,00,000! So if excess is ₹ 15,000, max tax before cess is strictly ₹ 15,000.',
-        explanation: `Under Section 115BAC(1A) Proviso, marginal relief restricts the tax liability so that it does not exceed the income in excess of ₹ 7,00,000 (i.e. ₹ ${excess.toLocaleString('en-IN')}). Hence, tax before cess is capped at ₹ ${excess.toLocaleString('en-IN')}.`
+        difficulty: "Standard ICAI",
+        icaiReference: "Section 115BAC(1A), Finance Act 2025",
+        questionText: "A resident individual has total income of ₹ " + totalIncome.toLocaleString("en-IN") + " for AY 2026-27 and opts for the default new tax regime. Compute income-tax before cess.",
+        trapNote: "For AY 2026-27, the new-regime slabs are nil up to ₹4 lakh, then 5%, 10%, 15%, 20%, 25% and 30% across successive ₹4 lakh bands.",
+        explanation: "Tax = 5% on ₹4,00,000 + 10% on ₹4,00,000 + 15% on ₹4,00,000 + 20% on ₹" + (totalIncome - 1600000).toLocaleString("en-IN") + " = ₹" + roundedTax.toLocaleString("en-IN") + " before cess."
       },
-      `₹ ${excess.toLocaleString('en-IN')} (Capped at income exceeding ₹ 7,00,000 under Marginal Relief)`,
+      "₹ " + roundedTax.toLocaleString("en-IN"),
       [
-        `₹ 26,500 (Standard slab tax without marginal relief)`,
-        `NIL, because income is within 10% of rebate threshold`,
-        `₹ ${(excess * 0.20).toLocaleString('en-IN')}`
+        "₹ " + Math.round(totalIncome * 0.20).toLocaleString("en-IN") + " (flat 20% on total income)",
+        "₹ " + Math.round(roundedTax + 40000).toLocaleString("en-IN") + " (incorrectly applying 25% in the ₹16-20 lakh band)",
+        "₹ " + Math.round(roundedTax - 40000).toLocaleString("en-IN") + " (omitting tax on the ₹16-20 lakh band)"
       ]
     );
   }
@@ -1386,7 +1413,7 @@ What is his net tax liability before health and education cess, after providing 
         marks: 2,
         difficulty: 'Examiner Favorite',
         icaiReference: 'Section 44AD(1) & First Proviso',
-        questionText: `An eligible resident individual business owner has a turnover of ₹ ${turnoverCr} Crores during FY 2023-24, of which 95% is received through account payee cheques and UPI (digital mode) and 5% in cash.
+        questionText: `An eligible resident individual business owner has a turnover of ₹ ${turnoverCr} Crores during FY 2025-26, of which 95% is received through account payee cheques and UPI (digital mode) and 5% in cash.
 Is he eligible for Section 44AD, and what is the minimum statutory presumptive profit under Section 44AD?`,
         trapNote: 'The threshold is enhanced from ₹ 2 Cr to ₹ 3 Cr if aggregate cash receipts <= 5% of turnover. Deemed profit is 6% on digital turnover and 8% on cash turnover!',
         explanation: `Under Section 44AD First Proviso, the threshold limit is ₹ 3 Crores where cash receipts do not exceed 5% of turnover. Deemed profit = 6% on digital turnover (₹ ${(digitalTurnover * 100).toFixed(1)}L × 6% = ₹ ${(digitalTurnover * 100 * 0.06).toFixed(2)}L) + 8% on cash turnover (₹ ${(cashTurnover * 100).toFixed(1)}L × 8% = ₹ ${(cashTurnover * 100 * 0.08).toFixed(2)}L) = ₹ ${deemedProfitLakhs} Lakhs.`
@@ -1526,7 +1553,7 @@ Is he eligible for Section 44AD, and what is the minimum statutory presumptive p
       this.generateCostingAbcHierarchy,
       this.generateCostingShutDownPoint
     ];
-    return QuestionGeneratorService.drawFromCycle(this.costingCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:costing', generators)();
   }
 
   private static generateCostingEoq(): McqQuestion {
@@ -2030,7 +2057,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateAuditSection140Resignation,
       this.generateAuditSection144ProhibitedServices
     ];
-    return QuestionGeneratorService.drawFromCycle(this.auditCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:audit', generators)();
   }
 
   private static generateAuditSa705(): McqQuestion {
@@ -2461,7 +2488,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateSmPorterValueChain,
       this.generateSmAnsoffQuadrants
     ];
-    return QuestionGeneratorService.drawFromCycle(this.fmSmCycle, generators)();
+    return QuestionGeneratorService.drawFromPersistentCycle('mcq:fm-sm', generators)();
   }
 
   private static generateFmLeverages(): McqQuestion {
@@ -3037,7 +3064,8 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
 
     if (topicKey && generatorMap[topicKey] && generatorMap[topicKey].length > 0) {
       const list = generatorMap[topicKey];
-      return list[Math.floor(Math.random() * list.length)]();
+      const aliases: Record<string, string> = { accounts: 'p1_adv_acc', law: 'p2_law', tax: 'p3_tax', costing: 'p4_costing', audit: 'p5_audit', fm: 'p6_fm_sm' };
+      return this.drawFromPersistentCycle('descriptive:' + (aliases[topicKey] || topicKey), list)();
     }
 
     // Pick from whole syllabus across all generators
@@ -3067,8 +3095,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateFmWorkingCapitalQuestion,
       this.generateSmStrategicModelQuestion
     ];
-    const randomIndex = Math.floor(Math.random() * allGenerators.length);
-    return allGenerators[randomIndex]();
+    return this.drawFromPersistentCycle('descriptive:all', allGenerators)();
   }
 
   // Costing Variance Generator
@@ -3161,86 +3188,81 @@ Required:
 
   // Tax 115BAC Generator
   private static generateIncomeTax115BACQuestion(): DescriptiveQuestion {
+    // January 2027 scope: AY 2026-27, Finance Act 2025 new-regime slabs.
     const grossSalary = 1800000 + Math.floor(Math.random() * 6) * 100000;
-    const stdDed = 75000;
-    const netSalary = grossSalary - stdDed;
-    const interestSavings = 30000;
-    const grossTotalIncome = netSalary + interestSavings;
-
-    const incomeAbove15L = Math.max(0, grossTotalIncome - 1500000);
-    const taxAbove15L = incomeAbove15L * 0.30;
-    const baseTax = 150000 + taxAbove15L;
+    const standardDeduction = 75000;
+    const savingsInterest = 30000;
+    const netSalary = grossSalary - standardDeduction;
+    const totalIncome = netSalary + savingsInterest;
+    const baseTax = Math.round(
+      Math.max(0, Math.min(totalIncome, 800000) - 400000) * 0.05 +
+      Math.max(0, Math.min(totalIncome, 1200000) - 800000) * 0.10 +
+      Math.max(0, Math.min(totalIncome, 1600000) - 1200000) * 0.15 +
+      Math.max(0, Math.min(totalIncome, 2000000) - 1600000) * 0.20 +
+      Math.max(0, Math.min(totalIncome, 2400000) - 2000000) * 0.25 +
+      Math.max(0, totalIncome - 2400000) * 0.30
+    );
     const cess = Math.round(baseTax * 0.04);
     const totalTax = baseTax + cess;
 
     return {
-      id: `dyn_desc_tax_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-      subjectId: 'p3_tax',
-      chapterId: 'total_income_comp',
-      type: 'descriptive',
-      importance: 'HIGH',
-      source: `Dynamic ICAI Variant (Section 115BAC Tax Computation)`,
+      id: "dyn_desc_tax_ay2627_" + Date.now() + "_" + Math.floor(Math.random() * 1000000),
+      subjectId: "p3_tax",
+      chapterId: "total_income_comp",
+      type: "descriptive",
+      importance: "HIGH",
+      source: "January 2027 Exam-Scope Practice Variant (Finance Act 2025)",
       marks: 8,
-      difficulty: 'Examiner Favorite',
-      icaiReference: 'Section 115BAC(1A) & Section 16(ia)',
-      questionText: `Mr. Siddharth (aged 42 years, resident) is employed as a Senior Finance Manager. For Assessment Year 2024-25, his particulars are:
-- Gross Salary: ₹ ${grossSalary.toLocaleString('en-IN')}
-- Savings Bank Interest from SBI: ₹ ${interestSavings.toLocaleString('en-IN')}
-- Contribution to PPF: ₹ 1,50,000
-- Mediclaim premium paid by cheque: ₹ 32,000
-
-He opts for the default new tax regime under Section 115BAC(1A).
-Required:
-(i) Compute his Total Taxable Income for AY 2024-25.
-(ii) Compute the Net Tax Liability payable including Health and Education Cess.
-(iii) State which deductions (PPF, Mediclaim) are admissible or inadmissible under Section 115BAC.`,
+      difficulty: "Examiner Favorite",
+      icaiReference: "Section 115BAC(1A), Section 16(ia), Section 87A",
+      questionText: "Mr. Siddharth (aged 42 years, resident) is employed as a Senior Finance Manager. For Assessment Year 2026-27, his particulars are:\n" +
+        "- Gross Salary: ₹ " + grossSalary.toLocaleString("en-IN") + "\n" +
+        "- Savings Bank Interest: ₹ " + savingsInterest.toLocaleString("en-IN") + "\n" +
+        "- Contribution to PPF: ₹ 1,50,000\n- Mediclaim premium paid: ₹ 32,000\n\n" +
+        "He is governed by the default new tax regime under Section 115BAC(1A).\nRequired:\n" +
+        "(i) Compute his Total Income for AY 2026-27.\n" +
+        "(ii) Compute income-tax liability including Health and Education Cess.\n" +
+        "(iii) State the treatment of PPF and mediclaim deductions under the default regime.",
       rubrics: [
         {
-          step: 'Computation of Gross Total Income under Section 115BAC',
-          marks: 3,
-          expectedKeywords: ['Standard Deduction Section 16(ia)', '₹ 75,000', `Net Salary: ₹ ${netSalary.toLocaleString('en-IN')}`, 'Income from Other Sources', `GTI: ₹ ${grossTotalIncome.toLocaleString('en-IN')}`],
-          mandatoryCitations: ['Section 115BAC', 'Section 16(ia)'],
-          description: `Allow standard deduction ₹ 75,000. Add bank interest. Total Income = ₹ ${grossTotalIncome.toLocaleString('en-IN')}.`
-        },
-        {
-          step: 'Disallowance of Chapter VI-A Deductions',
+          step: "Income from Salary and Other Sources",
           marks: 2,
-          expectedKeywords: ['Section 80C disallowed', 'Section 80D disallowed', 'inadmissible under 115BAC'],
-          description: 'Explicitly state that 80C (PPF) and 80D (Mediclaim) are not allowable under default regime.'
+          expectedKeywords: ["Standard deduction", "₹ 75,000", "Net Salary: ₹ " + netSalary.toLocaleString("en-IN"), "Total Income: ₹ " + totalIncome.toLocaleString("en-IN")],
+          mandatoryCitations: ["Section 16(ia)"],
+          description: "Salary after standard deduction is ₹ " + netSalary.toLocaleString("en-IN") + "; add savings interest to arrive at total income of ₹ " + totalIncome.toLocaleString("en-IN") + "."
         },
         {
-          step: 'Calculation of Tax Liability & 4% Cess',
-          marks: 3,
-          expectedKeywords: ['Slab Rates', 'Tax up to ₹ 15 Lakhs = ₹ 1,50,000', `30% on excess: ₹ ${taxAbove15L.toLocaleString('en-IN')}`, 'Health and Education Cess 4%', `Total Tax: ₹ ${totalTax.toLocaleString('en-IN')}`],
-          description: `Calculate slab tax + 4% cess. Total Tax Payable = ₹ ${totalTax.toLocaleString('en-IN')}.`
+          step: "Chapter VI-A Deductions",
+          marks: 2,
+          expectedKeywords: ["80C not allowable", "80D not allowable", "default new tax regime"],
+          mandatoryCitations: ["Section 115BAC"],
+          description: "PPF deduction under section 80C and mediclaim deduction under section 80D are not available under the default new regime on these facts."
+        },
+        {
+          step: "Slab Tax and Cess Computation",
+          marks: 4,
+          expectedKeywords: ["4,00,000", "8,00,000", "12,00,000", "16,00,000", "20,00,000", "24,00,000", "Base tax: ₹ " + baseTax.toLocaleString("en-IN"), "Total tax: ₹ " + totalTax.toLocaleString("en-IN")],
+          mandatoryCitations: ["Section 115BAC(1A)"],
+          description: "Apply AY 2026-27 new-regime slab rates to total income of ₹ " + totalIncome.toLocaleString("en-IN") + "; add 4% Health and Education Cess. Base tax is ₹ " + baseTax.toLocaleString("en-IN") + " and total tax is ₹ " + totalTax.toLocaleString("en-IN") + "."
         }
       ],
-      suggestedAnswer: `COMPUTATION OF TOTAL INCOME & TAX LIABILITY (AY 2024-25)
-[Opting for Default Tax Regime under Section 115BAC(1A)]
-
-1. Income from Salaries:
-   - Gross Salary = ₹ ${grossSalary.toLocaleString('en-IN')}
-   - Less: Standard Deduction u/s 16(ia) = ₹ ${stdDed.toLocaleString('en-IN')}
-   Net Taxable Salary = ₹ ${netSalary.toLocaleString('en-IN')}
-
-2. Income from Other Sources:
-   - Savings Bank Interest = ₹ ${interestSavings.toLocaleString('en-IN')}
-   Gross Total Income = ₹ ${grossTotalIncome.toLocaleString('en-IN')}
-
-3. Deductions under Chapter VI-A:
-   - Section 80C (PPF): NIL (Disallowed under Section 115BAC)
-   - Section 80D (Mediclaim): NIL (Disallowed under Section 115BAC)
-   Total Taxable Income = ₹ ${grossTotalIncome.toLocaleString('en-IN')}
-
-4. Tax on Total Income under Section 115BAC(1A):
-   - Up to ₹ 15,00,000 = ₹ 1,50,000
-   - Balance above ₹ 15,00,000 @ 30% = ₹ ${taxAbove15L.toLocaleString('en-IN')}
-   Base Tax = ₹ ${baseTax.toLocaleString('en-IN')}
-   Add: Health and Education Cess @ 4% = ₹ ${cess.toLocaleString('en-IN')}
-   Total Tax Liability = ₹ ${totalTax.toLocaleString('en-IN')}.`
+      suggestedAnswer: "COMPUTATION OF TOTAL INCOME & TAX LIABILITY (AY 2026-27)\n" +
+        "[Default New Tax Regime under Section 115BAC(1A)]\n\n" +
+        "1. Income from Salaries:\nGross Salary = ₹ " + grossSalary.toLocaleString("en-IN") + "\n" +
+        "Less: Standard Deduction u/s 16(ia) = ₹ 75,000\nNet Taxable Salary = ₹ " + netSalary.toLocaleString("en-IN") + "\n\n" +
+        "2. Income from Other Sources:\nSavings Bank Interest = ₹ " + savingsInterest.toLocaleString("en-IN") + "\n" +
+        "Total Income = ₹ " + totalIncome.toLocaleString("en-IN") + "\n\n" +
+        "3. Chapter VI-A deductions:\nSection 80C (PPF) = NIL under the default new regime\n" +
+        "Section 80D (Mediclaim) = NIL under the default new regime\n\n" +
+        "4. Tax under Section 115BAC(1A):\nUp to ₹ 4,00,000 = NIL\n" +
+        "₹ 4,00,001 to ₹ 8,00,000 @ 5%\n₹ 8,00,001 to ₹ 12,00,000 @ 10%\n" +
+        "₹ 12,00,001 to ₹ 16,00,000 @ 15%\n₹ 16,00,001 to ₹ 20,00,000 @ 20%\n" +
+        "₹ 20,00,001 to ₹ 24,00,000 @ 25%\nAbove ₹ 24,00,000 @ 30%\n" +
+        "Tax before cess = ₹ " + baseTax.toLocaleString("en-IN") + "\n" +
+        "Add: Health and Education Cess @ 4% = ₹ " + cess.toLocaleString("en-IN") + "\n" +
+        "Total Tax Liability = ₹ " + totalTax.toLocaleString("en-IN") + "."
     };
   }
-
   // Law CSR Generator
   private static generateLawCSRQuestion(): DescriptiveQuestion {
     const netProfits = [Math.floor(Math.random() * 4) + 4, Math.floor(Math.random() * 4) + 6, Math.floor(Math.random() * 4) + 8];
@@ -3885,11 +3907,11 @@ Explain the following statutory requirements under Section 42 of the Companies A
       marks: 6,
       difficulty: 'Examiner Favorite',
       icaiReference: 'Section 50C, Income-tax Act, 1961',
-      questionText: `Mr. Rajesh entered into an agreement to sell a commercial plot on 12th August 2023 for a total consideration of ₹ 80,00,000. He received an advance token of ₹ 8,00,000 by an account payee cheque on the date of agreement.
-The sale deed was executed and registered on 15th February 2024.
+      questionText: `Mr. Rajesh entered into an agreement to sell a commercial plot on 12th August 2025 for a total consideration of ₹ 80,00,000. He received an advance token of ₹ 8,00,000 by an account payee cheque on the date of agreement.
+The sale deed was executed and registered on 15th February 2026.
 The Stamp Duty Values (SDV) assessed by the state stamp authority were:
-- SDV as on date of agreement (12th August 2023): ₹ 87,00,000
-- SDV as on date of registration (15th February 2024): ₹ 95,00,000
+- SDV as on date of agreement (12th August 2025): ₹ 87,00,000
+- SDV as on date of registration (15th February 2026): ₹ 95,00,000
 
 Required:
 (i) Which date's Stamp Duty Value should be adopted for the purpose of Section 50C, and why?
@@ -4013,12 +4035,12 @@ Determine the admissibility or inadmissibility of Input Tax Credit (ITC) for eac
       marks: 6,
       difficulty: 'Standard ICAI',
       icaiReference: 'Section 40(a)(ia), Section 194C, Section 194J',
-      questionText: `Kaveri Associates (a partnership firm) debited the following expenses to its Profit and Loss Account for the financial year 2023-24:
+      questionText: `Kaveri Associates (a partnership firm) debited the following expenses to its Profit and Loss Account for the financial year 2025-26:
 1. Contractor charges paid to Mr. Raman (resident individual) of ₹ 8,00,000 without deducting TDS under Section 194C.
-2. Technical consultancy fee of ₹ 5,00,000 paid to a resident software engineer on which TDS under Section 194J was deducted on 15th March 2024, but deposited with the Central Government only on 15th November 2024 (Due date of filing ITR u/s 139(1) was 31st October 2024).
+2. Technical consultancy fee of ₹ 5,00,000 paid to a resident software engineer on which TDS under Section 194J was deducted on 15th March 2026, but deposited with the Central Government only on 15th November 2026 (Due date of filing ITR u/s 139(1) was 31st October 2026).
 
 Required:
-(i) Compute the amount of disallowance to be made under Section 40(a)(ia) in computing profits and gains of business for Assessment Year 2024-25.
+(i) Compute the amount of disallowance to be made under Section 40(a)(ia) in computing profits and gains of business for Assessment Year 2026-27.
 (ii) In which assessment year(s) can the disallowed expenditure be claimed as a deduction?`,
       rubrics: [
         {
@@ -4038,7 +4060,7 @@ Required:
         {
           step: 'Year of Subsequent Claim',
           marks: 1,
-          expectedKeywords: ['Deductible in the previous year in which TDS is paid', 'Claimable in AY 2025-26'],
+          expectedKeywords: ['Deductible in the previous year in which TDS is paid', 'Claimable in AY 2027-28'],
           description: 'Disallowed 30% is allowed in the year in which such tax has been paid.'
         }
       ],
@@ -4047,19 +4069,19 @@ Under Section 40(a)(ia) of the Income-tax Act, 1961, 30% of any sum payable to a
 (a) tax has not been deducted, or
 (b) after deduction, tax has not been paid on or before the due date specified in Section 139(1).
 
-2. Computation of Disallowance for AY 2024-25:
+2. Computation of Disallowance for AY 2026-27:
 (i) Contractor Charges to Mr. Raman (₹ 8,00,000):
 - Tax was not deducted at all.
 - Disallowance u/s 40(a)(ia) = 30% of ₹ 8,00,000 = ₹ 2,40,000.
 
 (ii) Technical Consultancy Fee (₹ 5,00,000):
-- Tax was deducted in FY 2023-24, but deposited on 15th November 2024, which is AFTER the ITR filing due date of 31st October 2024.
+- Tax was deducted in FY 2023-24, but deposited on 15th November 2026, which is AFTER the ITR filing due date of 31st October 2026.
 - Disallowance u/s 40(a)(ia) = 30% of ₹ 5,00,000 = ₹ 1,50,000.
 
-Total Business Expense Disallowed in AY 2024-25 = ₹ 2,40,000 + ₹ 1,50,000 = ₹ 3,90,000.
+Total Business Expense Disallowed in AY 2026-27 = ₹ 2,40,000 + ₹ 1,50,000 = ₹ 3,90,000.
 
 3. Subsequent Deduction:
-Under the Proviso to Section 40(a)(ia), where tax has been deducted in any subsequent year or paid after the due date under Section 139(1), the 30% disallowed sum shall be allowed as a deduction in the previous year in which such tax has been paid (i.e. in AY 2025-26 for the consultancy fee).`
+Under the Proviso to Section 40(a)(ia), where tax has been deducted in any subsequent year or paid after the due date under Section 139(1), the 30% disallowed sum shall be allowed as a deduction in the previous year in which such tax has been paid (i.e. in AY 2027-28 for the consultancy fee).`
     };
   }
 
@@ -4662,8 +4684,7 @@ Required:
       this.generateCaseStudyAccountsAudit,
       this.generateCaseStudyCostingFm
     ];
-    const pick = caseTemplates[Math.floor(Math.random() * caseTemplates.length)];
-    return pick();
+    return this.drawFromPersistentCycle('case-study:all', caseTemplates)();
   }
 
   // Case Study 1: Corporate Governance, Tax TDS & GST
@@ -5203,7 +5224,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Added to Head Office Gross Profit immediately', 'Debited directly to Cash Account', 'Ignored because unrealized profit is allowed under AS']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begAccountsCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:accounts', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5283,7 +5304,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Remittance for securing medical treatment abroad', 'Remittance for payment of university tuition fees abroad', 'Remittance for hiring foreign legal counsel']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begLawCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:law', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5358,7 +5379,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Up to ₹ 25,000 per financial year', 'Up to ₹ 1,50,000 under Section 80C', 'Unlimited actual expenditure incurred']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begTaxCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:tax', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5433,7 +5454,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['The difference between total assets and total liabilities', 'The maximum profit possible at 100% factory capacity', 'The cash balance kept in bank accounts']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begCostingCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:costing', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5508,7 +5529,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Confidential trade secrets discovered during the audit', 'All accounting entries above ₹ 1 Crore', 'Matters on which the auditor has expressed a disclaimer']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begAuditCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:audit', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
@@ -5583,7 +5604,7 @@ Payback Period = Initial Outlay / Annual CFAT
         wrong: ['Market Penetration', 'Market Development', 'Product Development']
       }
     ];
-    const idx = QuestionGeneratorService.drawFromCycle(this.begFmSmCycle, variants.map((_, i) => i));
+    const idx = QuestionGeneratorService.drawFromPersistentCycle('beginner:fm-sm', variants.map((_, i) => i));
     const pick = variants[idx];
     return this.buildShuffledMcq(
       {
