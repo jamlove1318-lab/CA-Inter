@@ -22,7 +22,7 @@ During the Financial Year 2023-24, the following transactions and corporate even
 
 2. Corporate Actions & Meetings:
    - The company held its Annual General Meeting (AGM) on 28th September 2023. Notice of AGM was emailed on 8th September 2023 (19 clear days before meeting). 92% of the members entitled to vote gave consent in writing for calling AGM at shorter notice.
-   - The Board approved a CSR policy and earmarked funds for setting up an organic farming skill center (an ongoing project with a 3-year execution timeline). The amount budgeted was ₹ 15 Lakhs, but by 31st March 2024, only ₹ 6 Lakhs was actually disbursed.
+   - The Board approved a CSR policy and earmarked funds for setting up an organic farming skill center (an ongoing project with a 3-year execution timeline). The statutory CSR obligation of ₹ 12.67 Lakhs was approved for the ongoing project, but by 31st March 2024, only ₹ 6 Lakhs was actually spent.
 
 3. Tax & GST Matters:
    - The company paid ₹ 12 Lakhs as sitting fees and commission to its independent non-executive directors. The company accountant was uncertain whether GST is applicable under Reverse Charge Mechanism (RCM) or Forward Charge.
@@ -84,12 +84,12 @@ During the Financial Year 2023-24, the following transactions and corporate even
         icaiReference: 'Section 135(5) & 135(6) Companies Act, 2013',
         questionText: `With reference to the organic farming ongoing project:
 (i) Compute the exact statutory CSR liability of Apex Agrochem Ltd for FY 2023-24 based on its 3-year net profits.
-(ii) Explain the statutory procedure and timeline the company must follow for the unspent CSR amount of ₹ 9 Lakhs (budgeted ₹ 15 Lakhs minus ₹ 6 Lakhs spent) as of 31st March 2024 under Section 135(6).`,
+(ii) Explain the statutory procedure and timeline the company must follow for the unspent statutory CSR amount of ₹ 6.67 Lakhs (₹ 12.67 Lakhs obligation minus ₹ 6 Lakhs spent) as of 31st March 2024 under Section 135(6).`,
         rubrics: [
           {
             step: 'Computation of Statutory CSR Obligation',
             marks: 2,
-            expectedKeywords: ['Average Net Profit: (8.5 + 6.5 + 4.0)/3 = ₹ 6.33 Crores', '2% of ₹ 6.33 Cr = ₹ 12.67 Lakhs'],
+            expectedKeywords: ['Average Net Profit: (8.5 + 6.5 + 4.0)/3 = ₹ 6.33 Crores', '2% of ₹ 6.33 Cr = ₹ 12.67 Lakhs', 'Unspent statutory obligation = ₹ 6.67 Lakhs'],
             description: 'Average profit = 19.0 / 3 = ₹ 6.333 Crores. 2% = ₹ 12.67 Lakhs.'
           },
           {
@@ -119,7 +119,7 @@ Minimum Statutory CSR Obligation (2% of Average Net Profit) = 2% × ₹ 6.333 Cr
 
 (ii) Statutory Compliance for Unspent Amount [Section 135(6)]:
 As the organic farming skill center is an "ongoing project":
-1. The unspent amount (Statutory unspent = ₹ 12.67L - ₹ 6L = ₹ 6.67 Lakhs, or budgeted unspent ₹ 9 Lakhs) must be transferred to a special bank account opened in any scheduled bank called "Unspent Corporate Social Responsibility Account".
+1. The unspent statutory CSR obligation = ₹ 12.67 Lakhs - ₹ 6 Lakhs spent = ₹ 6.67 Lakhs. This amount must be transferred to a special bank account opened in any scheduled bank called "Unspent Corporate Social Responsibility Account".
 2. Time limit: Within 30 days from the closure of the financial year (i.e., on or before 30th April 2024).
 3. Utilization: The funds in this account must be utilized exclusively for the ongoing project within a period of 3 financial years from the date of transfer (i.e., by 31st March 2027).
 4. Failure to spend: If the company fails to spend the amount within the said 3 financial years, the remaining unspent balance must be transferred to a Fund specified in Schedule VII (such as Prime Minister's National Relief Fund or PM CARES Fund) within 30 days from the date of completion of the third financial year.`
