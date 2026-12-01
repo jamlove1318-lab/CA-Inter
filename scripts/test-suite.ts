@@ -122,7 +122,23 @@ for (const sub of subjects) {
   }
 }
 
-// 7. Audit EvaluatorService
+// 7. Audit descriptive template rotation for every paper.
+console.log('\\n7. Auditing descriptive template rotation...');
+const descriptiveTopics = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
+for (const topic of descriptiveTopics) {
+  const cycle = Array.from({ length: 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion(topic));
+  const templateRefs = new Set(cycle.map(q => q.icaiReference || q.source));
+  assert(templateRefs.size === 4, `Descriptive generator rotates four distinct blueprints for ${topic} (found ${templateRefs.size})`);
+  assert(new Set(cycle.map(q => q.id)).size === 4, `Descriptive generator emits unique IDs for ${topic}`);
+}
+const jan2027TaxQuestion = QuestionGeneratorService.generateDynamicDescriptiveQuestion('p3_tax');
+const taxCycle = [jan2027TaxQuestion, ...Array.from({ length: 3 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p3_tax'))];
+const salaryTaxQuestion = taxCycle.find(q => q.icaiReference?.includes('115BAC'));
+assert(Boolean(salaryTaxQuestion?.questionText.includes('AY 2026-27')), 'Section 115BAC generated practice uses AY 2026-27');
+assert(Boolean(salaryTaxQuestion?.suggestedAnswer.includes('₹ 4,00,000')), 'Section 115BAC answer includes January 2027 slab threshold');
+assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Section 115BAC practice does not use obsolete AY 2024-25');
+
+ // 8. Audit EvaluatorService
 console.log('\n7. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
