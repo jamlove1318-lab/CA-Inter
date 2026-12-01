@@ -85,7 +85,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
     }
   }, [initialMasteryTier]);
 
-  // Infinite Question Queue (Eagerly initialized with diverse interleaved questions)
+  // Rolling practice queue (curated questions plus available generated templates).
   const [questionQueue, setQuestionQueue] = React.useState<McqQuestion[]>(() => {
     const curated = SpacedRepetitionService.filterQuestions(MCQS_DATABASE, {
       subjectId: initialSubjectId || 'all',
@@ -227,7 +227,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
               }}
               className="bg-slate-900 border border-slate-700 text-slate-100 text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-blue-500"
             >
-              <option value="all">All 6 Papers (Infinite Mix)</option>
+              <option value="all">All 6 Papers (Mixed Practice)</option>
               {CA_INTER_SUBJECTS.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.code}: {s.title}
@@ -259,7 +259,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-700/60 text-emerald-300 text-xs font-semibold">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Anti-Repetition Shield: Active</span>
+            <span>Template Rotation: Active</span>
           </div>
 
           <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold font-mono">
@@ -319,7 +319,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
           </div>
           <h3 className="text-xl font-bold text-white">Generating More ICAI Questions...</h3>
           <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-            All previously attempted questions have been filtered out by the Anti-Repetition Shield.
+            There are no unattempted curated questions in this selection. Mixed practice can continue using the available rotating templates.
           </p>
           <button
             onClick={() => {
@@ -333,7 +333,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
             }}
             className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md shadow-blue-600/30"
           >
-            Load 100% Brand New Questions
+            Load More Practice Questions
           </button>
         </div>
       )}
