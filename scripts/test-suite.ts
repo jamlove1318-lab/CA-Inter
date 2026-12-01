@@ -37,6 +37,8 @@ for (const q of MCQS_DATABASE) {
 
   const correctOption = q.options?.find(o => o.id === q.correctOptionId);
   assert(Boolean(correctOption), `MCQ ${q.id} correctOptionId matches an option in options array`);
+  assert(q.options.length === 4, `MCQ ${q.id} has exactly four exam-style options`);
+  assert(new Set(q.options.map(option => option.text.trim())).size === q.options.length, `MCQ ${q.id} has no duplicate option text`);
 
   // Test shuffleMcqOptions on this MCQ
   const shuffled = shuffleMcqOptions(q);
@@ -131,11 +133,15 @@ const paper5Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p5_a
 const paper6Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
 const paper6FmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('fm_'));
 const paper6SmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('sm_'));
-assert(paper5Mcqs.length >= 30, `Paper 5 has at least 30 curated MCQs (found ${paper5Mcqs.length})`);
+assert(paper5Mcqs.length >= 50, `Paper 5 has at least 50 curated MCQs (found ${paper5Mcqs.length})`);
+assert(paper6Mcqs.length >= 50, `Paper 6 has at least 50 curated MCQs across FM and SM (found ${paper6Mcqs.length})`);
 assert(paper6FmMcqs.length >= 8, `Paper 6 has at least 8 FM MCQs (found ${paper6FmMcqs.length})`);
 assert(paper6SmMcqs.length >= 8, `Paper 6 has at least 8 SM MCQs (found ${paper6SmMcqs.length})`);
 assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit').length >= 8, 'Paper 5 has at least 8 curated descriptive questions');
 assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p6_fm_sm').length >= 12, 'Paper 6 has at least 12 curated descriptive questions');
+
+assert(CASE_STUDIES_DATABASE.filter(item => item.subjectId === 'p5_audit').length >= 2, 'Paper 5 has multiple integrated case-study templates');
+assert(CASE_STUDIES_DATABASE.filter(item => item.subjectId === 'p6_fm_sm').length >= 2, 'Paper 6 has multiple integrated case-study templates');
 
 const p5Case = QuestionGeneratorService.generateDynamicCaseStudy('p5_audit');
 const p6Case = QuestionGeneratorService.generateDynamicCaseStudy('p6_fm_sm');
