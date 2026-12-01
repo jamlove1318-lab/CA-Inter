@@ -183,7 +183,36 @@ const aPercentage = (optionDistribution.a / 175) * 100;
 console.log(`Option A occurrence: ${aPercentage.toFixed(1)}% (Balanced expectation: ~25%)`);
 assert(aPercentage < 50, `Option A is not overly dominant (${aPercentage.toFixed(1)}% < 50%)`);
 
-// 8. Audit descriptive template rotation for every paper.
+// 8. Audit browser persistence of question-template queues.
+console.log('\\n8. Auditing persistent question queue storage...');
+const originalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+const mockStorage = new Map<string, string>();
+Object.defineProperty(globalThis, 'localStorage', {
+  configurable: true,
+  value: {
+    getItem: (key: string) => mockStorage.get(key) ?? null,
+    setItem: (key: string, value: string) => { mockStorage.set(key, value); }
+  }
+});
+try {
+  const storageKey = 'ca_inter_question_cycle_v2:mcq:accounts';
+  (QuestionGeneratorService as any).persistentCycleCache = {};
+  QuestionGeneratorService.generateDynamicMcq('p1_adv_acc');
+  const firstSavedQueue = JSON.parse(mockStorage.get(storageKey) || '[]') as number[];
+  assert(firstSavedQueue.length > 0, 'Question generator persists remaining MCQ template indices');
+  assert(new Set(firstSavedQueue).size === firstSavedQueue.length, 'Persisted question queue contains no duplicate template indices');
+
+  // Clear the in-memory cache to simulate a fresh app/module start.
+  (QuestionGeneratorService as any).persistentCycleCache[storageKey] = [];
+  QuestionGeneratorService.generateDynamicMcq('p1_adv_acc');
+  const secondSavedQueue = JSON.parse(mockStorage.get(storageKey) || '[]') as number[];
+  assert(secondSavedQueue.length === firstSavedQueue.length - 1, 'A fresh generator instance resumes the saved queue instead of restarting it');
+} finally {
+  if (originalStorageDescriptor) Object.defineProperty(globalThis, 'localStorage', originalStorageDescriptor);
+  else delete (globalThis as any).localStorage;
+}
+
+// 9. Audit descriptive template rotation for every paper.
 console.log('\\n8. Auditing descriptive template rotation...');
 const descriptiveTopics = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
 for (const topic of descriptiveTopics) {
@@ -200,7 +229,7 @@ assert(Boolean(salaryTaxQuestion?.suggestedAnswer.includes('₹ 4,00,000')), 'Se
 assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Section 115BAC practice does not use obsolete AY 2024-25');
 
 
-// 9. Audit Dynamic Descriptive Questions Generator
+// 10. Audit Dynamic Descriptive Questions Generator
 console.log('\n9. Auditing Dynamic Descriptive Generator...');
 for (const sub of subjects) {
   for (let i = 0; i < 5; i++) {
@@ -210,7 +239,7 @@ for (const sub of subjects) {
   }
 }
 
-// 10. Audit EvaluatorService
+// 11. Audit EvaluatorService
 console.log('\n10. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
