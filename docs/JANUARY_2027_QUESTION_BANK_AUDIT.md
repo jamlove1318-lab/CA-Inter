@@ -38,7 +38,7 @@ All new items are labelled as original practice questions. They are not copied o
 
 - Curated Paper 5 and Paper 6 MCQs are now included in the rotating dynamic MCQ pools.
 - Curated descriptive questions are included in the Paper 5 and Paper 6 descriptive rotation.
-- Paper-specific case-study generation now selects only cases belonging to the requested subject.
+- Paper-specific case-study generation now selects only cases whose scenario, MCQs and descriptive questions all belong to the requested subject. Older mixed-subject integrated case studies are preserved in the library but excluded from single-paper practice pools.
 - Unique practice IDs are assigned to generated copies to avoid overwriting attempts against the source record.
 
 This is a finite curated bank plus dynamic templates and rotation. It is not literally unlimited unique content. Future expansion should add new independently authored blueprints and parameterized numerical variants, rather than promise unlimited questions.
