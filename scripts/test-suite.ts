@@ -71,6 +71,7 @@ assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('budge
 console.log('\\n4. Auditing integrated case-study legal facts...');
 const integratedTaxLawCase = CASE_STUDIES_DATABASE.find(item => item.id === 'case_04_tax_law');
 assert(Boolean(integratedTaxLawCase?.scenarioText.includes('FY 2025-26 (AY 2026-27)')), 'Integrated Tax/Law case uses January 2027 assessment-year context');
+assert(!Boolean(integratedTaxLawCase?.scenarioText.includes('March 2023') || integratedTaxLawCase?.scenarioText.includes('October 2023')), 'Integrated Tax/Law case contains no stale 2023 property dates');
 assert(Boolean(integratedTaxLawCase?.scenarioText.includes('independent director, Ms. Nair')), 'Shorter-notice Board meeting facts identify the independent director present');
 assert(Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('Section 173(3)')), 'Board meeting answer cites Section 173(3)');
 assert(Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('ratification by at least one independent director')), 'Board meeting answer states the statutory ratification condition');
