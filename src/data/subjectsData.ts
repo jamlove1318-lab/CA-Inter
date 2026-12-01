@@ -151,11 +151,11 @@ export const CA_INTER_SUBJECTS: Subject[] = [
       { id: 'fm_cap_budgeting', name: '6A Chapter 7: Investment Decisions', category: 'A', weightageMarks: 'Variable by attempt' },
       { id: 'fm_dividend', name: '6A Chapter 8: Dividend Decision', category: 'B', weightageMarks: 'Variable by attempt' },
       { id: 'fm_working_capital', name: '6A Chapter 9: Management of Working Capital', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Introduction', 'Treasury and cash management', 'Inventory', 'Receivables', 'Payables', 'Financing of working capital'] },
-      { id: 'sm_intro', name: '6B Chapter 1: Introduction to Strategic Management', category: 'B', weightageMarks: 'Variable by attempt' },
+      { id: 'sm_intro', name: '6B Chapter 1: Introduction to Strategic Management', category: 'A', weightageMarks: 'Variable by attempt' },
       { id: 'sm_analysis', name: '6B Chapter 2: Strategic Analysis – External Environment', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['PESTEL', 'Porter five forces', 'Environmental scanning'] },
       { id: 'sm_internal', name: '6B Chapter 3: Strategic Analysis – Internal Environment', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Resources and capabilities', 'Core competencies', 'Value chain', 'SWOT'] },
       { id: 'sm_choices', name: '6B Chapter 4: Strategic Choices', category: 'A', weightageMarks: 'Variable by attempt' },
-      { id: 'sm_exec', name: '6B Chapter 5: Strategy Implementation and Evaluation', category: 'A', weightageMarks: 'Variable by attempt' }
+      { id: 'sm_exec', name: '6B Chapter 5: Strategy Implementation and Evaluation', category: 'B', weightageMarks: 'Variable by attempt' }
     ]
   }
 ];
