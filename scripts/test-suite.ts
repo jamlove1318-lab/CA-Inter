@@ -112,18 +112,8 @@ const aPercentage = (optionDistribution.a / 175) * 100;
 console.log(`Option A occurrence: ${aPercentage.toFixed(1)}% (Balanced expectation: ~25%)`);
 assert(aPercentage < 50, `Option A is not overly dominant (${aPercentage.toFixed(1)}% < 50%)`);
 
-// 6. Audit Dynamic Descriptive Questions Generator
-console.log('\n6. Auditing Dynamic Descriptive Generator...');
-for (const sub of subjects) {
-  for (let i = 0; i < 5; i++) {
-    const desc = QuestionGeneratorService.generateDynamicDescriptiveQuestion(sub);
-    assert(Boolean(desc.id && desc.questionText && desc.suggestedAnswer), `Dynamic descriptive valid for ${sub}`);
-    assert(Boolean(desc.rubrics && desc.rubrics.length > 0), `Dynamic descriptive rubric valid for ${sub}`);
-  }
-}
-
-// 7. Audit descriptive template rotation for every paper.
-console.log('\\n7. Auditing descriptive template rotation...');
+// 6. Audit descriptive template rotation for every paper.
+console.log('\\n6. Auditing descriptive template rotation...');
 const descriptiveTopics = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
 for (const topic of descriptiveTopics) {
   const cycle = Array.from({ length: 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion(topic));
@@ -138,7 +128,18 @@ assert(Boolean(salaryTaxQuestion?.questionText.includes('AY 2026-27')), 'Section
 assert(Boolean(salaryTaxQuestion?.suggestedAnswer.includes('₹ 4,00,000')), 'Section 115BAC answer includes January 2027 slab threshold');
 assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Section 115BAC practice does not use obsolete AY 2024-25');
 
- // 8. Audit EvaluatorService
+
+// 7. Audit Dynamic Descriptive Questions Generator
+console.log('\n6. Auditing Dynamic Descriptive Generator...');
+for (const sub of subjects) {
+  for (let i = 0; i < 5; i++) {
+    const desc = QuestionGeneratorService.generateDynamicDescriptiveQuestion(sub);
+    assert(Boolean(desc.id && desc.questionText && desc.suggestedAnswer), `Dynamic descriptive valid for ${sub}`);
+    assert(Boolean(desc.rubrics && desc.rubrics.length > 0), `Dynamic descriptive rubric valid for ${sub}`);
+  }
+}
+
+// 8. Audit EvaluatorService
 console.log('\n7. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
