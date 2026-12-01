@@ -149,16 +149,16 @@ export const MCQS_DATABASE: McqQuestion[] = [
     marks: 2,
     difficulty: 'Examiner Favorite',
     icaiReference: 'Section 115BAC / Section 16(ia) Income Tax Act',
-    questionText: 'Mr. Raman (age 38 years) is a salaried employee with gross salary income of ₹ 15,00,000 for AY 2024-25. He has opted for the default new tax regime under Section 115BAC(1A). Which of the following deductions is permissible while computing his taxable income?',
+    questionText: 'Mr. Raman (age 38 years) is a salaried employee with gross salary income of ₹ 15,00,000 for AY 2026-27. He has opted for the default new tax regime under Section 115BAC(1A). Which of the following deductions is permissible while computing his taxable income?',
     options: [
-      { id: 'a', text: 'Standard Deduction under Section 16(ia) of ₹ 50,000 (updated to ₹ 75,000 as per latest amendments)' },
+      { id: 'a', text: 'Standard Deduction under Section 16(ia) of ₹ 75,000' },
       { id: 'b', text: 'Deduction for House Rent Allowance (HRA) under Section 10(13A)' },
       { id: 'c', text: 'Deduction for PPF & ELSS under Section 80C up to ₹ 1,50,000' },
       { id: 'd', text: 'Deduction for Mediclaim premium under Section 80D up to ₹ 25,000' }
     ],
     correctOptionId: 'a',
     trapNote: 'Under Section 115BAC, Chapter VI-A deductions like 80C, 80D and exemptions like HRA are disallowed, but Standard Deduction from salary is specifically allowable!',
-    explanation: 'From AY 2024-25 onwards under the default tax regime under Section 115BAC(1A), Standard Deduction under Section 16(ia) is available to salaried employees. Deductions under Chapter VI-A (80C, 80D, 80TTA) and Section 10(13A) HRA are not allowable.'
+    explanation: 'For AY 2026-27 under the default tax regime under Section 115BAC(1A), Standard Deduction under Section 16(ia) is available to salaried employees. Deductions under Chapter VI-A (80C, 80D, 80TTA) and Section 10(13A) HRA are not allowable.'
   },
   {
     id: 'mcq_p3_02',
@@ -680,16 +680,16 @@ At year-end, the Recoverable Amount of the CGU is assessed at ₹ 150 Lakhs. Wha
     marks: 2,
     difficulty: 'Examiner Favorite',
     icaiReference: 'Section 115BAC(1A) Proviso read with Section 87A',
-    questionText: 'Mr. Arvind (resident individual, age 32) has Total Taxable Income of ₹ 7,15,000 for AY 2024-25 under the default tax regime under Section 115BAC(1A). Compute his net tax liability before health & education cess, considering statutory Marginal Relief under Section 87A proviso.',
+    questionText: 'Mr. Arvind (resident individual, age 32) has Total Income of ₹ 12,15,000 for AY 2026-27 under the default new tax regime under Section 115BAC(1A). Compute his net tax liability before health and education cess after applying marginal relief under Section 87A.',
     options: [
-      { id: 'a', text: '₹ 26,500' },
-      { id: 'b', text: '₹ 15,000' },
-      { id: 'c', text: '₹ 11,500' },
-      { id: 'd', text: 'NIL' }
+      { id: 'a', text: '₹ 62,250 (tax under normal slab rates before marginal relief)' },
+      { id: 'b', text: '₹ 15,000 (limited to income exceeding ₹ 12,00,000)' },
+      { id: 'c', text: '₹ 60,000 (maximum rebate under Section 87A)' },
+      { id: 'd', text: 'NIL (rebate threshold applies only where total income does not exceed ₹ 12,00,000)' }
     ],
     correctOptionId: 'b',
-    trapNote: 'Tax on 7,15,000 under slab rates = 15,000 (up to 6L) + 11,500 (10% on 1.15L) = ₹ 26,500. Income exceeding ₹ 7,00,000 is only ₹ 15,000! Under Marginal Relief, tax cannot exceed the amount by which income exceeds ₹ 7 Lakhs (i.e. max tax is ₹ 15,000)!',
-    explanation: 'Under the Proviso to Section 115BAC(1A), where Total Income exceeds ₹ 7,00,000 by a small amount, marginal relief ensures that the tax payable shall not exceed the income in excess of ₹ 7,00,000. Income above ₹ 7L = ₹ 7,15,000 - ₹ 7,00,000 = ₹ 15,000. Slab tax = ₹ 26,500. Marginal Relief = ₹ 26,500 - ₹ 15,000 = ₹ 11,500. Net tax before cess = ₹ 15,000.'
+    trapNote: 'For AY 2026-27, the Section 87A rebate threshold under the default new regime is ₹ 12,00,000. When income marginally exceeds ₹ 12,00,000, marginal relief caps tax before cess at the amount by which total income exceeds ₹ 12,00,000.',
+    explanation: 'Tax on ₹ 12,15,000 under the AY 2026-27 new-regime slabs is ₹ 62,250 before rebate. Since total income exceeds ₹ 12,00,000 by ₹ 15,000, marginal relief restricts tax before cess to ₹ 15,000. The full rebate is not available because total income exceeds ₹ 12,00,000.'
   },
   {
     id: 'mcq_p3_adv_sec194q',
@@ -1553,68 +1553,68 @@ Calculate:
     chapterId: 'capital_gains',
     type: 'descriptive',
     importance: 'HIGH',
-    source: 'ICAI May 2023 Exam (Q2a - 7 Marks)',
-    sourceYear: 'May 2023',
+    source: 'January 2027 Exam-Scope Practice Variant (AY 2026-27)',
+    sourceYear: 'January 2027',
     marks: 7,
     difficulty: 'Examiner Favorite',
-    icaiReference: 'Section 45, Section 48, Section 50C & Section 54',
-    questionText: `Mr. Rajesh (an individual, aged 45 years) sold a residential house property in Delhi on 15th December 2023 for an agreed consideration of ₹ 85,00,000. The Stamp Duty Value (SDV) on the date of registration was ₹ 98,00,000. He had purchased this house on 10th June 2011 for ₹ 25,00,000. Brokerage paid on sale was 1% of the agreed consideration.
+    icaiReference: 'Sections 45, 48, 50C, 54 and 112, Income-tax Act, 1961',
+    questionText: `Mr. Rajesh (resident individual, aged 45 years) sold a residential house property in Delhi on 15th December 2025 for an agreed consideration of ₹ 85,00,000. The Stamp Duty Value (SDV) on the date of registration was ₹ 98,00,000. He had purchased the house on 10th June 2011 for ₹ 25,00,000. Brokerage paid on sale was 1% of the agreed consideration.
 
-On 20th March 2024, Mr. Rajesh purchased a new residential apartment in Noida for ₹ 40,00,000 and deposited ₹ 15,00,000 in the Capital Gains Account Scheme (CGAS) before the due date of filing return under Section 139(1).
-(CII for FY 2011-12 = 184; FY 2023-24 = 348)
+On 20th March 2026, Mr. Rajesh purchased a new residential apartment in Noida for ₹ 40,00,000 and deposited ₹ 15,00,000 in the Capital Gains Account Scheme (CGAS) before the due date of filing his return for AY 2026-27.
+
+Cost Inflation Index: FY 2011-12 = 184; FY 2025-26 = 376. Assume the assessee uses the indexed-cost computation available for a qualifying land/building acquired before 23rd July 2024. The question asks for capital-gain computation, not the final tax comparison under Section 112.
 
 Required:
-Compute the Taxable Capital Gains for Assessment Year 2024-25 assuming Mr. Rajesh opts for the old tax regime to claim Section 54 exemption.`,
+Compute the taxable Long-Term Capital Gain for AY 2026-27 after considering Section 50C and exemption under Section 54.`,
     rubrics: [
       {
-        step: 'Application of Section 50C on Full Value of Consideration',
+        step: 'Full Value of Consideration under Section 50C',
         marks: 2,
-        expectedKeywords: ['Section 50C', 'Stamp Duty Value', '110% of consideration', '98,00,000', '85,00,000 * 110% = 93,50,000'],
+        expectedKeywords: ['110% of ₹ 85,00,000 = ₹ 93,50,000', 'SDV ₹ 98,00,000 exceeds 110%', 'Full Value of Consideration = ₹ 98,00,000'],
         mandatoryCitations: ['Section 50C'],
-        description: 'Verify SDV (98L) > 110% of agreed consideration (93.5L), so full value of consideration is deemed to be ₹ 98,00,000.'
+        description: 'Since SDV exceeds 110% of actual consideration, adopt ₹ 98,00,000 as full value of consideration.'
       },
       {
-        step: 'Computation of Indexed Cost of Acquisition & Transfer Expenses',
-        marks: 2,
-        expectedKeywords: ['Brokerage: 1% of 85,00,000 = 85,000', 'Net consideration', 'Indexed Cost: 25,00,000 * 348 / 184 = ₹ 47,28,261'],
-        description: 'Deduct brokerage ₹ 85,000 and indexed cost of acquisition ₹ 47,28,261 from full value.'
-      },
-      {
-        step: 'Exemption under Section 54 and Net LTCG',
+        step: 'Transfer Expenses and Indexed Cost',
         marks: 3,
-        expectedKeywords: ['Section 54', 'Purchase of new house: ₹ 40,00,000', 'Deposit in CGAS: ₹ 15,00,000', 'Total Exemption: ₹ 55,00,000', 'Taxable LTCG'],
+        expectedKeywords: ['Brokerage = ₹ 85,000', 'CII 376 / 184', 'Indexed Cost = ₹ 51,08,696', 'LTCG before Section 54 = ₹ 46,06,304'],
+        mandatoryCitations: ['Section 48'],
+        description: 'Deduct brokerage of ₹ 85,000 and indexed cost of ₹ 51,08,696 from full value of consideration.'
+      },
+      {
+        step: 'Section 54 Exemption and Taxable LTCG',
+        marks: 2,
+        expectedKeywords: ['Investment = ₹ 40,00,000', 'CGAS = ₹ 15,00,000', 'Exemption restricted to LTCG ₹ 46,06,304', 'Taxable LTCG = NIL'],
         mandatoryCitations: ['Section 54'],
-        description: 'Compute LTCG before exemption. Exemption under Sec 54 = ₹ 40L + ₹ 15L = ₹ 55,00,000. Balance is taxable LTCG.'
+        description: 'Eligible investment totals ₹ 55,00,000, but exemption cannot exceed LTCG of ₹ 46,06,304. Taxable LTCG is NIL.'
       }
     ],
-    suggestedAnswer: `COMPUTATION OF TAXABLE CAPITAL GAINS OF MR. RAJESH FOR AY 2024-25
+    suggestedAnswer: `COMPUTATION OF TAXABLE LONG-TERM CAPITAL GAINS (AY 2026-27)
 
 1. Full Value of Consideration [Section 50C]:
-   - Actual Consideration = ₹ 85,00,000
-   - Stamp Duty Value (SDV) = ₹ 98,00,000
-   - 110% of Actual Consideration = ₹ 85,00,000 × 110% = ₹ 93,50,000
-   Since the Stamp Duty Value (₹ 98 Lakhs) exceeds 110% of the declared consideration (₹ 93.5 Lakhs), the Stamp Duty Value of ₹ 98,00,000 shall be taken as the Full Value of Consideration.
-   Full Value of Consideration = ₹ 98,00,000
+   Actual consideration = ₹ 85,00,000
+   Stamp Duty Value = ₹ 98,00,000
+   110% of actual consideration = ₹ 93,50,000
+   Since SDV of ₹ 98,00,000 exceeds ₹ 93,50,000, full value of consideration = ₹ 98,00,000.
 
-2. Less: Expenses on Transfer [Section 48(i)]:
-   - Brokerage paid (1% of ₹ 85,00,000) = ₹ 85,000
-   Net Sale Consideration = ₹ 97,15,000
+2. Transfer Expenses [Section 48]:
+   Brokerage = 1% of ₹ 85,00,000 = ₹ 85,000
+   Net consideration after transfer expenses = ₹ 97,15,000
 
-3. Less: Indexed Cost of Acquisition [Section 48(ii)]:
-   - Cost of Acquisition = ₹ 25,00,000 (purchased in FY 2011-12)
-   - Indexed Cost = ₹ 25,00,000 × (348 / 184) = ₹ 47,28,261
-   Gross Long Term Capital Gains (LTCG) = ₹ 97,15,000 - ₹ 47,28,261 = ₹ 49,86,739
+3. Indexed Cost of Acquisition [Section 48]:
+   Cost of acquisition = ₹ 25,00,000
+   Indexed cost = ₹ 25,00,000 × 376 / 184 = ₹ 51,08,696
+   LTCG before Section 54 = ₹ 97,15,000 - ₹ 51,08,696 = ₹ 46,06,304
 
-4. Less: Exemption under Section 54:
-   - Investment in new residential apartment in Noida = ₹ 40,00,000
-   - Deposit in Capital Gain Account Scheme (CGAS) before due date = ₹ 15,00,000
-   - Total eligible investment = ₹ 55,00,000
-   Note: Exemption under Section 54 is restricted to the amount of Capital Gains generated (₹ 49,86,739).
-   Exemption under Section 54 allowed = ₹ 49,86,739
+4. Exemption under Section 54:
+   New residential house purchased = ₹ 40,00,000
+   Amount deposited in CGAS = ₹ 15,00,000
+   Total eligible investment = ₹ 55,00,000
+   Exemption is restricted to the amount of LTCG: ₹ 46,06,304.
 
-5. Taxable Long Term Capital Gains:
-   Taxable LTCG = Gross LTCG ₹ 49,86,739 - Exemption ₹ 49,86,739 = NIL.`
-  },
+5. Taxable Long-Term Capital Gain:
+   ₹ 46,06,304 - ₹ 46,06,304 = NIL.`
+  }
 
   // Paper 6: FM - Capital Budgeting (High Importance)
   {
