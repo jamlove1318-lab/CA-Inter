@@ -68,7 +68,7 @@ const costingSample = QuestionGeneratorService.generateDynamicMcq('p4_costing');
 assert(costingSample.subjectId === 'p4_costing', 'Paper 4 dynamic MCQ generator returns Costing questions');
 
  // 4. Audit that every static and generated question maps to a real syllabus chapter.
-console.log('\\n3. Auditing question-to-chapter mapping...');
+console.log('\\n4. Auditing question-to-chapter mapping...');
 const validChapterKeys = new Set(CA_INTER_SUBJECTS.flatMap(subject => subject.chapters.map(chapter => subject.id + ':' + chapter.id)));
 for (const question of [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE]) {
   assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Static question ${question.id} maps to a listed syllabus chapter`);
