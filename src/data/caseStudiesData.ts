@@ -381,7 +381,7 @@ Key events during the financial year 2025-26 (AY 2026-27):
    - The agreement to sell was entered on 1st March 2025 with an advance of ₹ 30 Lakhs received via account payee bank draft.
    - Stamp Duty Value (SDV) on 1st March 2025 was ₹ 3.7 Crores.
    - SDV on registration date (15th October 2025) was ₹ 4.1 Crores.
-   - The company's tax consultant is debating whether SDV of March 2023 or October 2023 applies.
+   - The company's tax consultant is debating whether SDV of March 2025 or October 2025 applies.
 
 2. Director Meetings & Compliance under Companies Act:
    - The company has 4 directors. An urgent Board meeting was convened on 20th November 2025. Notice of meeting was given only 3 days prior. The company has an independent director, Ms. Nair, who attended the meeting in person. 
