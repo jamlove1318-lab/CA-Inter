@@ -19,6 +19,87 @@ import { QuestionGeneratorService } from '../services/questionGeneratorService';
 import { EvaluatorService } from '../services/evaluatorService';
 import { AudioService } from '../services/audioService';
 import { shuffleMcqOptions } from '../utils/mcqUtils';
+import { DescriptiveQuestion, McqQuestion, EvaluationRubric } from '../types/question';
+
+
+const shuffleItems = <T,>(items: T[]): T[] => {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+};
+
+const scaleRubrics = (rubrics: EvaluationRubric[], targetMarks: number): EvaluationRubric[] => {
+  const originalTotal = rubrics.reduce((sum, rubric) => sum + rubric.marks, 0) || 1;
+  let allocated = 0;
+  return rubrics.map((rubric, index) => {
+    const marks = index === rubrics.length - 1
+      ? targetMarks - allocated
+      : Math.max(0.5, Math.round((targetMarks * rubric.marks / originalTotal) * 2) / 2);
+    allocated += marks;
+    return { ...rubric, marks, expectedKeywords: [...rubric.expectedKeywords], mandatoryCitations: rubric.mandatoryCitations ? [...rubric.mandatoryCitations] : undefined };
+  });
+};
+
+const composeExamQuestion = (
+  sources: DescriptiveQuestion[],
+  targetMarks: number,
+  id: string,
+  questionNumber: string
+): DescriptiveQuestion => {
+  const sourceMarks = sources.reduce((sum, question) => sum + question.marks, 0) || sources.length;
+  let allocated = 0;
+  const partMarks = sources.map((question, index) => {
+    const value = index === sources.length - 1
+      ? targetMarks - allocated
+      : Math.max(1, Math.round((targetMarks * question.marks / sourceMarks) * 2) / 2);
+    allocated += value;
+    return value;
+  });
+  const rubrics = sources.flatMap((question, index) =>
+    scaleRubrics(question.rubrics, partMarks[index]).map(rubric => ({
+      ...rubric,
+      step: `Part ${String.fromCharCode(65 + index)} — ${rubric.step}`
+    }))
+  );
+  return {
+    ...sources[0],
+    id,
+    type: 'descriptive',
+    marks: targetMarks,
+    source: 'Original ICAI-pattern mock paper composite; independently authored practice material',
+    questionText: sources.map((question, index) =>
+      `Part ${String.fromCharCode(65 + index)} (${partMarks[index]} marks)\n${question.questionText}`
+    ).join('\n\n'),
+    suggestedAnswer: sources.map((question, index) =>
+      `PART ${String.fromCharCode(65 + index)} — MODEL ANSWER\n${question.suggestedAnswer}`
+    ).join('\n\n'),
+    rubrics,
+    icaiReference: [...new Set(sources.map(question => question.icaiReference).filter(Boolean))].join('; ')
+  };
+};
+
+const collectUniqueDescriptiveSources = (
+  subjectId: string,
+  required: number,
+  chapterPrefix?: 'fm_' | 'sm_'
+): DescriptiveQuestion[] => {
+  const selected: DescriptiveQuestion[] = [];
+  const seen = new Set<string>();
+  let attempts = 0;
+  while (selected.length < required && attempts < required * 12) {
+    const question = QuestionGeneratorService.generateDynamicDescriptiveQuestion(subjectId);
+    attempts++;
+    if (chapterPrefix && !question.chapterId.startsWith(chapterPrefix)) continue;
+    const key = question.questionText.trim();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    selected.push(question);
+  }
+  return selected;
+};
 
 export const ExamSimulator: React.FC = () => {
   const [selectedSubjectId, setSelectedSubjectId] = React.useState<string>(CA_INTER_SUBJECTS[1].id); // Law
@@ -40,19 +121,45 @@ export const ExamSimulator: React.FC = () => {
   // Filter paper questions with guaranteed full sets
   const paperSubject = CA_INTER_SUBJECTS.find(s => s.id === selectedSubjectId) || CA_INTER_SUBJECTS[0];
   const paperMcqs = React.useMemo(() => {
-    // All six CA Intermediate papers include the MCQ component under the new scheme.
-    const list = MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId).map(q => shuffleMcqOptions(q));
-    while (list.length < 5) {
-      list.push(QuestionGeneratorService.generateDynamicMcq(selectedSubjectId));
+    if (selectedSubjectId === 'p5_audit') {
+      return shuffleItems(MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId))
+        .slice(0, 15)
+        .map(question => ({ ...shuffleMcqOptions(question), marks: 2 }));
     }
+    if (selectedSubjectId === 'p6_fm_sm') {
+      const fm = shuffleItems(MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId && q.chapterId.startsWith('fm_'))).slice(0, 8);
+      const sm = shuffleItems(MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId && q.chapterId.startsWith('sm_'))).slice(0, 8);
+      const balanced = [
+        ...fm.map((question, index) => ({ ...shuffleMcqOptions(question), marks: index === 7 ? 1 : 2 })),
+        ...sm.map((question, index) => ({ ...shuffleMcqOptions(question), marks: index === 7 ? 1 : 2 }))
+      ];
+      return balanced;
+    }
+    const list = MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId).map(q => shuffleMcqOptions(q));
+    while (list.length < 5) list.push(QuestionGeneratorService.generateDynamicMcq(selectedSubjectId));
     return list.slice(0, 5);
   }, [selectedSubjectId, paperSeed, paperSubject.mcqMarks]);
 
   const paperDesc = React.useMemo(() => {
-    const list = [...DESCRIPTIVE_DATABASE.filter(q => q.subjectId === selectedSubjectId)];
-    while (list.length < 3) {
-      list.push(QuestionGeneratorService.generateDynamicDescriptiveQuestion(selectedSubjectId));
+    if (selectedSubjectId === 'p5_audit') {
+      const sources = shuffleItems(collectUniqueDescriptiveSources('p5_audit', 12));
+      return Array.from({ length: 6 }, (_, index) =>
+        composeExamQuestion(sources.slice(index * 2, index * 2 + 2), 14, `mock_p5_${paperSeed}_q${index + 1}`, `Q${index + 1}`)
+      );
     }
+    if (selectedSubjectId === 'p6_fm_sm') {
+      const fmSources = shuffleItems(collectUniqueDescriptiveSources('p6_fm_sm', 8, 'fm_'));
+      const smSources = shuffleItems(collectUniqueDescriptiveSources('p6_fm_sm', 8, 'sm_'));
+      const fmQuestions = Array.from({ length: 4 }, (_, index) =>
+        composeExamQuestion(fmSources.slice(index * 2, index * 2 + 2), index === 0 ? 15 : 10, `mock_p6_${paperSeed}_fm_q${index + 1}`, `FM Q${index + 1}`)
+      );
+      const smQuestions = Array.from({ length: 4 }, (_, index) =>
+        composeExamQuestion(smSources.slice(index * 2, index * 2 + 2), index === 0 ? 15 : 10, `mock_p6_${paperSeed}_sm_q${index + 1}`, `SM Q${index + 5}`)
+      );
+      return [...fmQuestions, ...smQuestions];
+    }
+    const list = [...DESCRIPTIVE_DATABASE.filter(q => q.subjectId === selectedSubjectId)];
+    while (list.length < 3) list.push(QuestionGeneratorService.generateDynamicDescriptiveQuestion(selectedSubjectId));
     return list.slice(0, 3);
   }, [selectedSubjectId, paperSeed]);
   const totalQuestions = paperMcqs.length + paperDesc.length;
@@ -126,13 +233,27 @@ export const ExamSimulator: React.FC = () => {
       }
     });
 
-    // Score Descriptive
-    paperDesc.forEach(desc => {
-      max += desc.marks;
+    // Score descriptive answers using the actual Paper 5 / Paper 6 choice rules.
+    const descriptiveScores = paperDesc.map(desc => {
       const text = descAnswers[desc.id] || '';
-      const evalRes = EvaluatorService.evaluateAnswer(desc, text);
-      totalMarksAwarded += evalRes.score;
+      return EvaluatorService.evaluateAnswer(desc, text).score;
     });
+    if (selectedSubjectId === 'p5_audit') {
+      max += 70;
+      totalMarksAwarded += descriptiveScores[0] || 0; // Q1 compulsory
+      totalMarksAwarded += descriptiveScores.slice(1).sort((a, b) => b - a).slice(0, 4).reduce((sum, score) => sum + score, 0);
+    } else if (selectedSubjectId === 'p6_fm_sm') {
+      max += 70;
+      totalMarksAwarded += descriptiveScores[0] || 0; // FM Q1 compulsory
+      totalMarksAwarded += descriptiveScores.slice(1, 4).sort((a, b) => b - a).slice(0, 2).reduce((sum, score) => sum + score, 0);
+      totalMarksAwarded += descriptiveScores[4] || 0; // SM Q5 compulsory
+      totalMarksAwarded += descriptiveScores.slice(5, 8).sort((a, b) => b - a).slice(0, 2).reduce((sum, score) => sum + score, 0);
+    } else {
+      paperDesc.forEach((desc, index) => {
+        max += desc.marks;
+        totalMarksAwarded += descriptiveScores[index] || 0;
+      });
+    }
 
     const passed = (totalMarksAwarded / Math.max(max, 1)) >= 0.40;
     setFinalScore({ totalAwarded: totalMarksAwarded, maxMarks: max, passed });
@@ -199,9 +320,15 @@ export const ExamSimulator: React.FC = () => {
                 Practice Instructions:
               </span>
               <ul className="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
-                <li>Question No. 1 is compulsory. Candidates are required to answer any four questions from the remaining five questions.</li>
-                <li>Working notes must form part of the answer. Citing relevant Sections of the Companies Act / Income Tax Act or Standards on Auditing carries specific step marks.</li>
-                <li>An optional 15-minute ICAI Reading Time is provided before writing starts to analyze the paper without writing.</li>
+                {selectedSubjectId === 'p5_audit' ? (
+                  <li>Paper 5: Part I has 15 compulsory MCQs (30 marks). In Part II, Question 1 is compulsory; answer any four of Questions 2 to 6 (14 marks each).</li>
+                ) : selectedSubjectId === 'p6_fm_sm' ? (
+                  <li>Paper 6: Section A Financial Management (50 marks) and Section B Strategic Management (50 marks). In each section, attempt the compulsory 15-mark descriptive question and any two of the three 10-mark questions. MCQs are split equally between FM and SM.</li>
+                ) : (
+                  <li>Question No. 1 is compulsory. Candidates are required to answer any four questions from the remaining five questions.</li>
+                )}
+                <li>Working notes must form part of the answer. Citing relevant Sections, Accounting Standards or Standards on Auditing carries specific step marks where applicable.</li>
+                <li>An optional 15-minute ICAI Reading Time is provided before writing starts to analyse the paper without writing.</li>
               </ul>
             </div>
           </div>
@@ -280,7 +407,7 @@ export const ExamSimulator: React.FC = () => {
               <div className="flex items-center justify-between pb-3 border-b border-slate-700">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-lg bg-blue-950 text-blue-300 text-xs font-bold border border-blue-800">
-                    Question {currentQIndex + 1} of {totalQuestions}
+                    {isMcq ? `MCQ ${currentQIndex + 1} of ${paperMcqs.length}` : selectedSubjectId === 'p6_fm_sm' ? `Descriptive Q${currentQIndex - paperMcqs.length + 1} of 8` : selectedSubjectId === 'p5_audit' ? `Descriptive Q${currentQIndex - paperMcqs.length + 1} of 6` : `Question ${currentQIndex + 1} of ${totalQuestions}`}
                   </span>
                   <span className="text-xs text-slate-400">
                     ({isMcq ? `Part I: MCQ • ${currentMcq?.marks} Marks` : `Part II: Descriptive • ${currentDesc?.marks} Marks`})
