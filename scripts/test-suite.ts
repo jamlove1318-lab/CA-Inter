@@ -67,8 +67,17 @@ assert(Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('₹ 6.
 assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('or budgeted unspent ₹ 9 Lakhs')), 'CSR model answer contains no conflicting alternative amount');
 assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('budgeted ₹ 15 Lakhs')), 'CSR model answer does not refer to a budget absent from the scenario');
 
-// 4. Audit official CA Intermediate paper mark split.
-console.log('\\n4. Auditing CA Intermediate paper mark split...');
+// 4. Audit current Taxation and Companies Act case-study applicability.
+console.log('\\n4. Auditing integrated case-study legal facts...');
+const integratedTaxLawCase = CASE_STUDIES_DATABASE.find(item => item.id === 'case_04_tax_law');
+assert(Boolean(integratedTaxLawCase?.scenarioText.includes('FY 2025-26 (AY 2026-27)')), 'Integrated Tax/Law case uses January 2027 assessment-year context');
+assert(Boolean(integratedTaxLawCase?.scenarioText.includes('independent director, Ms. Nair')), 'Shorter-notice Board meeting facts identify the independent director present');
+assert(Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('Section 173(3)')), 'Board meeting answer cites Section 173(3)');
+assert(Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('ratification by at least one independent director')), 'Board meeting answer states the statutory ratification condition');
+assert(!Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('ratification by majority of directors')), 'Board meeting answer does not invent majority ratification');
+
+ // 5. Audit official CA Intermediate paper mark split.
+console.log('\\n5. Auditing CA Intermediate paper mark split...');
 for (const subject of CA_INTER_SUBJECTS) {
   assert(subject.mcqMarks === 30, `${subject.code} includes 30 marks of MCQs`);
   assert(subject.descriptiveMarks === 70, `${subject.code} includes 70 descriptive marks`);
@@ -77,8 +86,8 @@ for (const subject of CA_INTER_SUBJECTS) {
 const costingSample = QuestionGeneratorService.generateDynamicMcq('p4_costing');
 assert(costingSample.subjectId === 'p4_costing', 'Paper 4 dynamic MCQ generator returns Costing questions');
 
- // 5. Audit that every static and generated question maps to a real syllabus chapter.
-console.log('\\n5. Auditing question-to-chapter mapping...');
+ // 6. Audit that every static and generated question maps to a real syllabus chapter.
+console.log('\\n6. Auditing question-to-chapter mapping...');
 const validChapterKeys = new Set(CA_INTER_SUBJECTS.flatMap(subject => subject.chapters.map(chapter => subject.id + ':' + chapter.id)));
 for (const question of [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE]) {
   assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Static question ${question.id} maps to a listed syllabus chapter`);
