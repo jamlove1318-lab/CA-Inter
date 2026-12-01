@@ -57,8 +57,17 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
 }
 
-// 3. Audit official CA Intermediate paper mark split.
-console.log('\\n3. Auditing CA Intermediate paper mark split...');
+// 3. Audit case-study arithmetic and internal consistency.
+console.log('\\n3. Auditing case-study computations...');
+const csrCase = CASE_STUDIES_DATABASE.find(item => item.id === 'case_01_law_tax');
+assert(Boolean(csrCase), 'CSR integrated case study exists');
+assert(Boolean(csrCase?.descriptiveQuestions[0].questionText.includes('₹ 6.67 Lakhs')), 'CSR case asks for the correct unspent statutory obligation');
+assert(!Boolean(csrCase?.descriptiveQuestions[0].questionText.includes('₹ 9 Lakhs')), 'CSR case does not confuse voluntary budget with statutory obligation');
+assert(Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('₹ 6.67 Lakhs')), 'CSR model answer computes statutory unspent obligation');
+assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('or budgeted unspent ₹ 9 Lakhs')), 'CSR model answer contains no conflicting alternative amount');
+
+// 4. Audit official CA Intermediate paper mark split.
+console.log('\\n4. Auditing CA Intermediate paper mark split...');
 for (const subject of CA_INTER_SUBJECTS) {
   assert(subject.mcqMarks === 30, `${subject.code} includes 30 marks of MCQs`);
   assert(subject.descriptiveMarks === 70, `${subject.code} includes 70 descriptive marks`);
@@ -67,7 +76,7 @@ for (const subject of CA_INTER_SUBJECTS) {
 const costingSample = QuestionGeneratorService.generateDynamicMcq('p4_costing');
 assert(costingSample.subjectId === 'p4_costing', 'Paper 4 dynamic MCQ generator returns Costing questions');
 
- // 4. Audit that every static and generated question maps to a real syllabus chapter.
+ // 5. Audit that every static and generated question maps to a real syllabus chapter.
 console.log('\\n4. Auditing question-to-chapter mapping...');
 const validChapterKeys = new Set(CA_INTER_SUBJECTS.flatMap(subject => subject.chapters.map(chapter => subject.id + ':' + chapter.id)));
 for (const question of [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE]) {
