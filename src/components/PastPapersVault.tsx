@@ -144,7 +144,7 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                       <span key={ti} className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 text-[11px] border border-slate-700/80">
                         {topic}
                       </span>
-                    ))}
+                    )) : <span className="text-[11px] text-slate-400">{paper.sourceStatus ? 'Source linked — question extraction pending.' : 'No topic map recorded for this entry.'}</span>}
                   </div>
                 </div>
 
