@@ -39,7 +39,7 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
     initialSubjectId || 'all'
   );
 
-  // History stack for infinite questions navigation
+  // History stack for generated practice questions.
   const [history, setHistory] = React.useState<DescriptiveQuestion[]>(() => {
     if (initialQuestion) return [initialQuestion];
     const firstQ = SpacedRepetitionService.getNextInfiniteDescriptive(
@@ -91,7 +91,7 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
     setShowModelAnswer(false);
   }, [currentQuestion?.id]);
 
-  // When subject changes, fetch fresh infinite question for that subject
+  // When subject changes, fetch the next question from the selected paper's templates.
   const handleSubjectChange = (newSubjectId: string) => {
     setSelectedSubjectId(newSubjectId);
     const nextQ = SpacedRepetitionService.getNextInfiniteDescriptive(
@@ -102,13 +102,13 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
     setHistoryIndex(0);
   };
 
-  // Move to next infinite question
+  // Move to the next practice question.
   const handleNextQuestion = () => {
     if (historyIndex < history.length - 1) {
       // Navigate forward in existing history
       setHistoryIndex(prev => prev + 1);
     } else {
-      // Generate/fetch brand new infinite question
+      // Generate/fetch another practice question.
       const nextQ = SpacedRepetitionService.getNextInfiniteDescriptive(
         DESCRIPTIVE_DATABASE,
         selectedSubjectId === 'all' ? undefined : selectedSubjectId
@@ -125,7 +125,7 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
     }
   };
 
-  // Generate a brand new algorithmic problem immediately
+  // Generate another algorithmic practice variant.
   const handleGenerateFreshQuestion = () => {
     const freshQ = QuestionGeneratorService.generateDynamicDescriptiveQuestion(
       selectedSubjectId === 'all' ? undefined : selectedSubjectId
@@ -206,7 +206,7 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
               Question #{historyIndex + 1}
             </span>
             <span className="text-emerald-400 font-semibold text-[11px] hidden sm:inline">
-              ⚡ Unlimited Practice
+              ⚡ Rolling Practice
             </span>
           </div>
 
@@ -523,7 +523,7 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
             </div>
           )}
 
-          {/* Navigation Controls - Truly Unlimited (Never disabled!) */}
+          {/* Navigation Controls */}
           <div className="flex items-center justify-between pt-2">
             <button
               onClick={handlePreviousQuestion}
@@ -538,7 +538,7 @@ export const DescriptiveWriter: React.FC<DescriptiveWriterProps> = ({
               onClick={handleNextQuestion}
               className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-blue-600/30 transition-all active:scale-95"
             >
-              <span>Next Infinite Question</span>
+              <span>Next Practice Question</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
