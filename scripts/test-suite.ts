@@ -142,9 +142,11 @@ assert(p6Case.subjectId === 'p6_fm_sm' && p6Case.mcqs.every(question => question
 assert(p5Case.totalMarks === 15 && p6Case.totalMarks === 15, 'Paper 5 and Paper 6 integrated cases use 15-mark practice blueprints');
 
 const p5DescriptiveCycle = Array.from({ length: 12 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p5_audit'));
-assert(new Set(p5DescriptiveCycle.map(question => question.questionText)).size === 12, 'Paper 5 rotates all 12 descriptive blueprints without repeating a question in one full cycle');
+const p5UniqueTextCount = new Set(p5DescriptiveCycle.map(question => question.questionText)).size;
+assert(p5UniqueTextCount === 12, `Paper 5 rotates 12 distinct descriptive blueprints without repetition (found ${p5UniqueTextCount})`);
 const p6DescriptiveCycle = Array.from({ length: 16 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p6_fm_sm'));
-assert(new Set(p6DescriptiveCycle.map(question => question.questionText)).size === 16, 'Paper 6 rotates all 16 descriptive blueprints without repeating a question in one full cycle');
+const p6UniqueTextCount = new Set(p6DescriptiveCycle.map(question => question.questionText)).size;
+assert(p6UniqueTextCount === 16, `Paper 6 rotates 16 distinct descriptive blueprints without repetition (found ${p6UniqueTextCount})`);
 
 const p5MockMcqs = shuffleMcqOptions(paper5Mcqs[0]);
 assert(p5MockMcqs.marks === 2 && p5MockMcqs.options.length === 4, 'Paper 5 MCQ blueprint uses four options and two marks');
