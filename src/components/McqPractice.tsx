@@ -493,9 +493,10 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
 
             <button
               onClick={handleNextQuestion}
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-600 text-white text-xs sm:text-sm font-bold rounded-2xl shadow-xl shadow-blue-600/30 transition-all hover:scale-105"
+              disabled={selectedChapterId !== 'all' && currentIndex >= questionQueue.length - 1}
+              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold rounded-2xl shadow-xl shadow-blue-600/30 transition-all hover:scale-105 disabled:hover:scale-100"
             >
-              <span>Next Question</span>
+              <span>{selectedChapterId !== 'all' && currentIndex >= questionQueue.length - 1 ? 'Chapter Queue Complete' : 'Next Question'}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
