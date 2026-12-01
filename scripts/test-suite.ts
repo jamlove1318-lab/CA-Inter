@@ -100,14 +100,14 @@ for (const cs of CASE_STUDIES_DATABASE) {
 }
 
 // 6. Audit SECTIONS_AND_STANDARDS
-console.log('\n5. Auditing SECTIONS_AND_STANDARDS...');
+console.log('\n6. Auditing SECTIONS_AND_STANDARDS...');
 assert(SECTIONS_AND_STANDARDS.length >= 20, `SECTIONS_AND_STANDARDS has comprehensive entries (${SECTIONS_AND_STANDARDS.length})`);
 for (const sec of SECTIONS_AND_STANDARDS) {
   assert(Boolean(sec.code && sec.title && sec.keyRule), `Section ${sec.code} has code, title, and keyRule`);
 }
 
 // 7. Audit QuestionGeneratorService across all 6 subjects
-console.log('\n6. Auditing Dynamic Question Generator (Anti-Repetition & Randomization)...');
+console.log('\n7. Auditing Dynamic Question Generator (Anti-Repetition & Randomization)...');
 const subjects = ['all', 'p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
 const optionDistribution: Record<string, number> = { a: 0, b: 0, c: 0, d: 0 };
 const generatedIds = new Set<string>();
@@ -159,7 +159,7 @@ assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Sectio
 
 
 // 9. Audit Dynamic Descriptive Questions Generator
-console.log('\n8. Auditing Dynamic Descriptive Generator...');
+console.log('\n9. Auditing Dynamic Descriptive Generator...');
 for (const sub of subjects) {
   for (let i = 0; i < 5; i++) {
     const desc = QuestionGeneratorService.generateDynamicDescriptiveQuestion(sub);
@@ -169,7 +169,7 @@ for (const sub of subjects) {
 }
 
 // 10. Audit EvaluatorService
-console.log('\n9. Auditing EvaluatorService (ICAI Step Marking Engine)...');
+console.log('\n10. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
 assert(mockEvalGood.percentage >= 70, `Model answer evaluates to high score (${mockEvalGood.percentage}%)`);
