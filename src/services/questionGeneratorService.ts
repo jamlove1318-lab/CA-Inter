@@ -1077,7 +1077,7 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
       this.generateTaxGstItcBlocked,
       this.generateTaxGstDiscount,
       this.generateTaxGstEway,
-      this.generateTax115BacMarginalRelief,
+      this.generateTax115BACSlabRate,
       this.generateTax44AdPresumptiveDigital,
       this.generateTax194QPriority,
       this.generateTaxLossSetOff,
@@ -1363,30 +1363,34 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
   }
 
   // Section 115BAC Marginal Relief
-  private static generateTax115BacMarginalRelief(): McqQuestion {
-    const excess = [10000, 15000, 20000][Math.floor(Math.random() * 3)];
-    const totalIncome = 700000 + excess;
+  private static generateTax115BACSlabRate(): McqQuestion {
+    const totalIncome = [1600000, 1700000, 1800000, 1900000, 2000000][Math.floor(Math.random() * 5)];
+    const tax =
+      Math.max(0, Math.min(totalIncome, 800000) - 400000) * 0.05 +
+      Math.max(0, Math.min(totalIncome, 1200000) - 800000) * 0.10 +
+      Math.max(0, Math.min(totalIncome, 1600000) - 1200000) * 0.15 +
+      Math.max(0, Math.min(totalIncome, 2000000) - 1600000) * 0.20;
+    const roundedTax = Math.round(tax);
     return QuestionGeneratorService.buildShuffledMcq(
       {
-        id: `dyn_tax_marginal_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-        subjectId: 'p3_tax',
-        chapterId: 'total_income_comp',
-        type: 'mcq',
-        importance: 'HIGH',
-        source: 'ICAI Exam Style: Section 115BAC Marginal Relief over ₹ 7 Lakhs',
+        id: "dyn_tax_ay2627_slab_" + Date.now() + "_" + Math.floor(Math.random() * 1000000),
+        subjectId: "p3_tax",
+        chapterId: "total_income_comp",
+        type: "mcq",
+        importance: "HIGH",
+        source: "January 2027 Exam-Scope Practice Variant (Finance Act 2025 slab rates)",
         marks: 2,
-        difficulty: 'Examiner Favorite',
-        icaiReference: 'Section 115BAC(1A) Proviso read with Section 87A',
-        questionText: `Mr. Suresh (resident, age 40) has Total Income of ₹ ${totalIncome.toLocaleString('en-IN')} for AY 2024-25 under the default new tax regime under Section 115BAC(1A).
-What is his net tax liability before health and education cess, after providing for statutory Marginal Relief?`,
-        trapNote: 'Under Marginal Relief, the tax payable cannot exceed the amount by which Total Income exceeds ₹ 7,00,000! So if excess is ₹ 15,000, max tax before cess is strictly ₹ 15,000.',
-        explanation: `Under Section 115BAC(1A) Proviso, marginal relief restricts the tax liability so that it does not exceed the income in excess of ₹ 7,00,000 (i.e. ₹ ${excess.toLocaleString('en-IN')}). Hence, tax before cess is capped at ₹ ${excess.toLocaleString('en-IN')}.`
+        difficulty: "Standard ICAI",
+        icaiReference: "Section 115BAC(1A), Finance Act 2025",
+        questionText: "A resident individual has total income of ₹ " + totalIncome.toLocaleString("en-IN") + " for AY 2026-27 and opts for the default new tax regime. Compute income-tax before cess.",
+        trapNote: "For AY 2026-27, the new-regime slabs are nil up to ₹4 lakh, then 5%, 10%, 15%, 20%, 25% and 30% across successive ₹4 lakh bands.",
+        explanation: "Tax = 5% on ₹4,00,000 + 10% on ₹4,00,000 + 15% on ₹4,00,000 + 20% on ₹" + (totalIncome - 1600000).toLocaleString("en-IN") + " = ₹" + roundedTax.toLocaleString("en-IN") + " before cess."
       },
-      `₹ ${excess.toLocaleString('en-IN')} (Capped at income exceeding ₹ 7,00,000 under Marginal Relief)`,
+      "₹ " + roundedTax.toLocaleString("en-IN"),
       [
-        `₹ 26,500 (Standard slab tax without marginal relief)`,
-        `NIL, because income is within 10% of rebate threshold`,
-        `₹ ${(excess * 0.20).toLocaleString('en-IN')}`
+        "₹ " + Math.round(totalIncome * 0.20).toLocaleString("en-IN") + " (flat 20% on total income)",
+        "₹ " + Math.round(roundedTax + 40000).toLocaleString("en-IN") + " (incorrectly applying 25% in the ₹16-20 lakh band)",
+        "₹ " + Math.round(roundedTax - 40000).toLocaleString("en-IN") + " (omitting tax on the ₹16-20 lakh band)"
       ]
     );
   }
@@ -1409,7 +1413,7 @@ What is his net tax liability before health and education cess, after providing 
         marks: 2,
         difficulty: 'Examiner Favorite',
         icaiReference: 'Section 44AD(1) & First Proviso',
-        questionText: `An eligible resident individual business owner has a turnover of ₹ ${turnoverCr} Crores during FY 2023-24, of which 95% is received through account payee cheques and UPI (digital mode) and 5% in cash.
+        questionText: `An eligible resident individual business owner has a turnover of ₹ ${turnoverCr} Crores during FY 2025-26, of which 95% is received through account payee cheques and UPI (digital mode) and 5% in cash.
 Is he eligible for Section 44AD, and what is the minimum statutory presumptive profit under Section 44AD?`,
         trapNote: 'The threshold is enhanced from ₹ 2 Cr to ₹ 3 Cr if aggregate cash receipts <= 5% of turnover. Deemed profit is 6% on digital turnover and 8% on cash turnover!',
         explanation: `Under Section 44AD First Proviso, the threshold limit is ₹ 3 Crores where cash receipts do not exceed 5% of turnover. Deemed profit = 6% on digital turnover (₹ ${(digitalTurnover * 100).toFixed(1)}L × 6% = ₹ ${(digitalTurnover * 100 * 0.06).toFixed(2)}L) + 8% on cash turnover (₹ ${(cashTurnover * 100).toFixed(1)}L × 8% = ₹ ${(cashTurnover * 100 * 0.08).toFixed(2)}L) = ₹ ${deemedProfitLakhs} Lakhs.`
