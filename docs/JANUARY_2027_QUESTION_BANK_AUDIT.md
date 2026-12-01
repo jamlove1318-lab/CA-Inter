@@ -26,7 +26,7 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 - All static and generated MCQ/descriptive chapter IDs are now checked against the canonical syllabus chapter list. Chapter-specific MCQ practice no longer inserts unrelated questions; where no curated question exists, it directs the learner to mixed practice instead.
 - This remains far too sparse for full-syllabus exam preparation. It explains why users exhaust curated questions quickly and encounter the same small set of generator templates.
 
-## Findings that remain open
+## Additional paper-pattern correction\n- Corrected Paper 4 Costing metadata from 0 MCQ / 100 descriptive to 30 MCQ / 70 descriptive, consistent with ICAI's published new-scheme pattern for all six Intermediate papers. The practice mock sampler now includes MCQs for Paper 4 as well. The sampler still does not reproduce a full 100-mark ICAI paper or guarantee that all its MCQs are case-scenario based.\n\n## Findings that remain open
 - The app is still a deterministic template-and-variation engine, not an AI question-generation service. It cannot honestly guarantee infinitely many unique, independently validated questions.
 - The descriptive engine still has only four base blueprints per paper. Rotation prevents premature repeats; it does not create broad chapter-level coverage.
 - The static question bank and all remaining Taxation MCQ/descriptive templates require a full January 2027 applicability review against ICAI study material, statutory updates, RTPs, and MTPs. Updating an assessment-year label alone is not legal validation.
