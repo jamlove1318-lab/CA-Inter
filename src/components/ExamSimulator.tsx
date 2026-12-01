@@ -19,7 +19,7 @@ import { QuestionGeneratorService } from '../services/questionGeneratorService';
 import { EvaluatorService } from '../services/evaluatorService';
 import { AudioService } from '../services/audioService';
 import { shuffleMcqOptions } from '../utils/mcqUtils';
-import { DescriptiveQuestion, EvaluationRubric } from '../types/question';
+import { DescriptiveQuestion, EvaluationRubric, McqQuestion } from '../types/question';
 
 
 const shuffleItems = <T,>(items: T[]): T[] => {
@@ -122,13 +122,25 @@ export const ExamSimulator: React.FC = () => {
   const paperSubject = CA_INTER_SUBJECTS.find(s => s.id === selectedSubjectId) || CA_INTER_SUBJECTS[0];
   const paperMcqs = React.useMemo(() => {
     if (selectedSubjectId === 'p5_audit') {
-      return shuffleItems(MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId))
-        .slice(0, 15)
-        .map(question => ({ ...shuffleMcqOptions(question), marks: 2 }));
+      // Use the persistent no-replacement generator queue so consecutive mock attempts
+      // draw different curated and parameterised Audit questions until the pool cycles.
+      return Array.from({ length: 15 }, (_, index) => ({
+        ...shuffleMcqOptions(QuestionGeneratorService.generateDynamicMcq('p5_audit')),
+        marks: 2
+      }));
     }
     if (selectedSubjectId === 'p6_fm_sm') {
-      const fm = shuffleItems(MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId && q.chapterId.startsWith('fm_'))).slice(0, 8);
-      const sm = shuffleItems(MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId && q.chapterId.startsWith('sm_'))).slice(0, 8);
+      // Keep the ICAI Section A / Section B balance while drawing from the persistent
+      // combined FM-SM queue. Rejected opposite-section draws remain consumed, not repeated.
+      const fm: McqQuestion[] = [];
+      const sm: McqQuestion[] = [];
+      let attempts = 0;
+      while ((fm.length < 8 || sm.length < 8) && attempts < 100) {
+        const question = QuestionGeneratorService.generateDynamicMcq('p6_fm_sm');
+        attempts++;
+        if (question.chapterId.startsWith('fm_') && fm.length < 8) fm.push(question);
+        else if (question.chapterId.startsWith('sm_') && sm.length < 8) sm.push(question);
+      }
       const balanced = [
         ...fm.map((question, index) => ({ ...shuffleMcqOptions(question), marks: index === 7 ? 1 : 2 })),
         ...sm.map((question, index) => ({ ...shuffleMcqOptions(question), marks: index === 7 ? 1 : 2 }))
