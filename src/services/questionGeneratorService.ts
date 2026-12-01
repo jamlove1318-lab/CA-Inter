@@ -1,5 +1,7 @@
 import { DescriptiveQuestion, McqQuestion, CaseStudyQuestion } from '../types/question';
 import { shuffleMcqOptions } from '../utils/mcqUtils';
+import { MCQS_DATABASE, DESCRIPTIVE_DATABASE } from '../data/questionsData';
+import { CASE_STUDIES_DATABASE } from '../data/caseStudiesData';
 
 export class QuestionGeneratorService {
   /**
@@ -71,6 +73,40 @@ export class QuestionGeneratorService {
     this.persistentCycleCache[storageKey] = remaining;
     try { if (typeof localStorage !== 'undefined') localStorage.setItem(storageKey, JSON.stringify(remaining)); } catch { /* storage is optional */ }
     return source[selectedIndex];
+  }
+
+  private static curatedMcqGenerators(subjectId: string): (() => McqQuestion)[] {
+    return MCQS_DATABASE.filter(q => q.subjectId === subjectId).map((question, index) => () => ({
+      ...question,
+      id: `dyn_bank_${subjectId}_${question.id}_${Date.now()}_${index}`,
+      options: question.options.map(option => ({ ...option }))
+    }));
+  }
+
+  private static curatedDescriptiveGenerators(subjectId: string): (() => DescriptiveQuestion)[] {
+    return DESCRIPTIVE_DATABASE.filter(q => q.subjectId === subjectId).map((question, index) => () => ({
+      ...question,
+      id: `dyn_bank_desc_${subjectId}_${question.id}_${Date.now()}_${index}`,
+      rubrics: question.rubrics.map(rubric => ({ ...rubric, expectedKeywords: [...rubric.expectedKeywords], mandatoryCitations: rubric.mandatoryCitations ? [...rubric.mandatoryCitations] : undefined }))
+    }));
+  }
+
+  private static cloneCaseStudyForPractice(template: CaseStudyQuestion): CaseStudyQuestion {
+    const stamp = `${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+    return {
+      ...template,
+      id: `dyn_case_${template.id}_${stamp}`,
+      mcqs: template.mcqs.map((question, index) => ({
+        ...question,
+        id: `dyn_case_mcq_${template.id}_${stamp}_${index}`,
+        options: question.options.map(option => ({ ...option }))
+      })),
+      descriptiveQuestions: template.descriptiveQuestions.map((question, index) => ({
+        ...question,
+        id: `dyn_case_desc_${template.id}_${stamp}_${index}`,
+        rubrics: question.rubrics.map(rubric => ({ ...rubric, expectedKeywords: [...rubric.expectedKeywords] }))
+      }))
+    };
   }
 
   /**
@@ -2055,7 +2091,8 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateAuditSa315InternalControl,
       this.generateAuditCaro2020WorkingCapital,
       this.generateAuditSection140Resignation,
-      this.generateAuditSection144ProhibitedServices
+      this.generateAuditSection144ProhibitedServices,
+      ...this.curatedMcqGenerators('p5_audit')
     ];
     return QuestionGeneratorService.drawFromPersistentCycle('mcq:audit', generators)();
   }
@@ -2165,7 +2202,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_audit_230_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p5_audit',
-        chapterId: 'audit_nature_sqc',
+        chapterId: 'audit_documentation',
         type: 'mcq',
         importance: 'HIGH',
         source: `ICAI Dynamic Variant (SA 230 Assembly of Audit Documentation)`,
@@ -2316,7 +2353,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_audit_210_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p5_audit',
-        chapterId: 'audit_report',
+        chapterId: 'audit_ethics',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: SA 210 Preconditions for an Audit',
@@ -2368,7 +2405,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_audit_315_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p5_audit',
-        chapterId: 'audit_evidence',
+        chapterId: 'risk_assessment',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: SA 315 Understanding Entity & Internal Controls',
@@ -2486,7 +2523,8 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       this.generateFmWorkingCapitalMpbf,
       this.generateSmBcgGrowthShare,
       this.generateSmPorterValueChain,
-      this.generateSmAnsoffQuadrants
+      this.generateSmAnsoffQuadrants,
+      ...this.curatedMcqGenerators('p6_fm_sm')
     ];
     return QuestionGeneratorService.drawFromPersistentCycle('mcq:fm-sm', generators)();
   }
@@ -2913,7 +2951,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_sm_vchain_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p6_fm_sm',
-        chapterId: 'sm_analysis',
+        chapterId: 'sm_internal',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Michael Porter Value Chain Classification',
@@ -3040,25 +3078,29 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
         this.generateAuditingSA705Question,
         this.generateAuditExternalConfirmationQuestion,
         this.generateAuditPhysicalInventoryQuestion,
-        this.generateAuditFraudRiskQuestion
+        this.generateAuditFraudRiskQuestion,
+        ...this.curatedDescriptiveGenerators('p5_audit')
       ],
       p5_audit: [
         this.generateAuditingSA705Question,
         this.generateAuditExternalConfirmationQuestion,
         this.generateAuditPhysicalInventoryQuestion,
-        this.generateAuditFraudRiskQuestion
+        this.generateAuditFraudRiskQuestion,
+        ...this.curatedDescriptiveGenerators('p5_audit')
       ],
       fm: [
         this.generateFmCapitalBudgetingQuestion,
         this.generateFmLeverageEbitEpsQuestion,
         this.generateFmWorkingCapitalQuestion,
-        this.generateSmStrategicModelQuestion
+        this.generateSmStrategicModelQuestion,
+        ...this.curatedDescriptiveGenerators('p6_fm_sm')
       ],
       p6_fm_sm: [
         this.generateFmCapitalBudgetingQuestion,
         this.generateFmLeverageEbitEpsQuestion,
         this.generateFmWorkingCapitalQuestion,
-        this.generateSmStrategicModelQuestion
+        this.generateSmStrategicModelQuestion,
+        ...this.curatedDescriptiveGenerators('p6_fm_sm')
       ]
     };
 
@@ -4679,6 +4721,12 @@ Required:
   // =========================================================================
 
   public static generateDynamicCaseStudy(subjectId?: string): CaseStudyQuestion {
+    if (subjectId === 'p5_audit' || subjectId === 'p6_fm_sm') {
+      const subjectCases = CASE_STUDIES_DATABASE.filter(item => item.subjectId === subjectId);
+      if (subjectCases.length === 0) throw new Error('No integrated case-study templates configured for ' + subjectId);
+      const selected = this.drawFromPersistentCycle('case-study:' + subjectId, subjectCases);
+      return this.cloneCaseStudyForPractice(selected);
+    }
     const caseTemplates = [
       this.generateCaseStudyCorporateTaxLaw,
       this.generateCaseStudyAccountsAudit,
