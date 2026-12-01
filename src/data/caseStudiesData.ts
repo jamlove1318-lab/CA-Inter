@@ -115,7 +115,7 @@ Total Net Profit = ₹ 19.00 Crores
 Average Net Profit = ₹ 19.00 Cr / 3 = ₹ 6.333 Crores.
 
 Minimum Statutory CSR Obligation (2% of Average Net Profit) = 2% × ₹ 6.333 Crores = ₹ 0.1267 Crores = ₹ 12.67 Lakhs.
-(The company budgeted ₹ 15 Lakhs, which is higher than the statutory minimum of ₹ 12.67 Lakhs).
+The Board approved the statutory obligation of ₹ 12.67 Lakhs for the ongoing project.
 
 (ii) Statutory Compliance for Unspent Amount [Section 135(6)]:
 As the organic farming skill center is an "ongoing project":
