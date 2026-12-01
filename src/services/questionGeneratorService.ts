@@ -63,7 +63,7 @@ export class QuestionGeneratorService {
         if (saved) {
           const parsed: unknown = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.every((v) => Number.isInteger(v) && v >= 0 && v < source.length) && new Set(parsed).size === parsed.length) remaining = parsed as number[];
-        }
+        } else remaining = this.persistentCycleCache[storageKey];
       } else remaining = this.persistentCycleCache[storageKey];
     } catch { remaining = this.persistentCycleCache[storageKey]; }
     if (!remaining || remaining.length === 0) remaining = this.shuffleArray(source.map((_, index) => index));
