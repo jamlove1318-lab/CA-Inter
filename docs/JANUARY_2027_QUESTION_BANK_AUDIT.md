@@ -17,6 +17,11 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 - Removed the modal's false claim that the current template engine supplies an infinite number of verified ICAI questions.
 - Added regression checks for four distinct descriptive blueprints per paper and the AY 2026-27 Section 115BAC template.
 
+## Static bank coverage measured during the audit
+- The static bank currently contains 57 MCQs and 7 descriptive questions across 70 listed syllabus chapters (12 / 13 / 14 / 11 / 9 / 11 chapters by paper). Paper-level MCQ counts are 9 / 13 / 11 / 6 / 10 / 8; descriptive counts are 1 / 2 / 1 / 1 / 1 / 1.
+- There are 4 integrated case studies in the current case-study database.
+- This is far too sparse for full-syllabus exam preparation. It explains why users exhaust curated questions quickly and encounter the same small set of generator templates.
+
 ## Findings that remain open
 - The app is still a deterministic template-and-variation engine, not an AI question-generation service. It cannot honestly guarantee infinitely many unique, independently validated questions.
 - The descriptive engine still has only four base blueprints per paper. Rotation prevents premature repeats; it does not create broad chapter-level coverage.
