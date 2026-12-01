@@ -1265,5 +1265,29 @@ export const PAPER56_EXTRA_DESCRIPTIVES: DescriptiveQuestion[] = [
       { step: 'Engagement and implementation', marks: 2, expectedKeywords: ['manage closely', 'keep satisfied', 'keep informed', 'monitor', 'feedback'], description: 'Recommend appropriate stakeholder engagement.' }
     ],
     suggestedAnswer: 'Strategic leadership involves anticipating and interpreting change, developing a compelling vision, maintaining flexibility, making strategic choices and empowering others to implement change. The leader should communicate the purpose of digital transformation, address employee concerns, provide reskilling, secure resources and monitor progress.\n\nStakeholders include employees, suppliers, customers and regulators. Their power and interest should be assessed, for example through Mendelow’s Matrix. High-power/high-interest stakeholders should be managed closely; high-power/low-interest stakeholders kept satisfied; low-power/high-interest stakeholders kept informed; and low-power/low-interest stakeholders monitored.\n\nThe company should engage employees through consultation and training, suppliers through transition planning, customers through service communication and regulators through compliance assurance. Feedback and performance measures should be used to adjust implementation.'
+  },
+  {
+    id: 'p6x_desc_sm_plc_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Choices — Product Life Cycle',
+    questionText: 'Explain the four stages of the Product Life Cycle and briefly state the broad marketing or strategic emphasis appropriate at each stage.',
+    rubrics: [
+      { step: 'Identify stages', marks: 2, expectedKeywords: ['introduction', 'growth', 'maturity', 'decline'], description: 'Identify the four stages in sequence.' },
+      { step: 'Strategic emphasis', marks: 3, expectedKeywords: ['build awareness', 'expand distribution', 'defend market share', 'harvest or reposition'], description: 'Explain the broad strategic response at each stage.' },
+      { step: 'Limitations', marks: 1, expectedKeywords: ['not every product follows identical pattern', 'external factors'], description: 'Mention that the model is a guide and actual product life cycles vary.' }
+    ],
+    suggestedAnswer: 'The four stages are introduction, growth, maturity and decline.\n\nIntroduction: sales are low, promotion and customer education are important, and the firm builds awareness and distribution. Growth: sales rise rapidly and competitors enter; the firm improves the product, expands distribution and builds market share. Maturity: sales growth slows and competition is intense; the firm defends share, differentiates, improves efficiency and may seek new uses or segments. Decline: sales and demand fall; the firm may harvest, reposition, focus on a niche or withdraw.\n\nThe Product Life Cycle is a useful planning model but actual life cycles may vary because of technology, customer behaviour, innovation and market conditions.'
+  },
+  {
+    id: 'p6x_desc_sm_control_01', subjectId: 'p6_fm_sm', chapterId: 'sm_exec', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Examiner Favorite',
+    icaiReference: 'Strategy Implementation and Evaluation — Strategic Control',
+    questionText: 'Distinguish between premise control, implementation control, strategic surveillance and special alert control. Give one practical example of each.',
+    rubrics: [
+      { step: 'Premise and implementation control', marks: 2, expectedKeywords: ['assumptions underlying strategy', 'milestones', 'projects', 'strategic thrusts'], description: 'Distinguish premise and implementation control.' },
+      { step: 'Surveillance and special alert control', marks: 2, expectedKeywords: ['broad monitoring', 'unexpected events', 'crisis', 'rapid response'], description: 'Distinguish strategic surveillance and special alert control.' },
+      { step: 'Examples', marks: 2, expectedKeywords: ['inflation assumptions', 'project milestone', 'competitor innovation', 'crisis event'], description: 'Provide relevant examples for the control types.' }
+    ],
+    suggestedAnswer: 'Premise control checks whether the assumptions and premises on which a strategy was based remain valid, for example reviewing whether expected inflation and market demand assumptions still hold. Implementation control evaluates whether strategic projects, milestones and initiatives are proceeding as planned, for example monitoring the rollout of a new distribution network.\n\nStrategic surveillance is broad monitoring of internal and external information to identify unexpected developments that may affect strategy, such as a competitor’s disruptive innovation. Special alert control is a rapid reassessment of strategy triggered by a sudden, unexpected event or crisis, such as a major regulatory ban or natural disaster. These controls help management identify deviations and take timely corrective action.'
   }
 ];
