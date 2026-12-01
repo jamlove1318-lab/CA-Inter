@@ -27,7 +27,7 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 The source changes are committed to this dedicated branch for review. A successful GitHub source edit is not proof of a successful build or test run. Run the following in a clean checkout before merging:
 
 ```bash
-npm ci
+npm install --package-lock=false
 npm test
 npm run build
 ```
