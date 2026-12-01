@@ -1123,7 +1123,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_p5_adv_sa230_documentation',
     subjectId: 'p5_audit',
-    chapterId: 'audit_strategy',
+    chapterId: 'audit_documentation',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: SA 230 Audit File Assembly Timeline',
@@ -1356,7 +1356,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_jan27_p5_automated_01',
     subjectId: 'p5_audit',
-    chapterId: 'automated_env',
+    chapterId: 'risk_assessment',
     type: 'mcq',
     importance: 'HIGH',
     source: 'Original January 2027 Practice Question (not an official ICAI question)',
@@ -1377,7 +1377,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_jan27_p5_special_01',
     subjectId: 'p5_audit',
-    chapterId: 'special_audits',
+    chapterId: 'audit_banks',
     type: 'mcq',
     importance: 'HIGH',
     source: 'Original January 2027 Practice Question (not an official ICAI question)',
