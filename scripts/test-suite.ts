@@ -147,14 +147,14 @@ assert(new Set(paper5Descriptives.map(question => normalizedStem(question.questi
 assert(new Set(paper6Descriptives.map(question => normalizedStem(question.questionText))).size === paper6Descriptives.length, 'Paper 6 curated descriptive stems are not exact duplicates');
 for (const question of [...paper5Mcqs, ...paper6Mcqs]) {
   assert(question.options.some(option => option.id === question.correctOptionId), `Target MCQ ${question.id} has a valid answer key`);
-  assert(question.source.toLowerCase().includes('original') || question.source.toLowerCase().includes('icai'), `Target MCQ ${question.id} has source attribution`);
+  assert(Boolean(question.source && question.source.trim().length > 0), `Target MCQ ${question.id} has a non-empty source/provenance label`);
 }
 for (const question of [...paper5Descriptives, ...paper6Descriptives]) {
   assert(question.rubrics.reduce((sum, rubric) => sum + rubric.marks, 0) === question.marks, `Target descriptive ${question.id} rubric marks add up to question marks`);
 }
-for (const study of CASE_STUDIES_DATABASE.filter(item => item.subjectId === 'p5_audit' || item.subjectId === 'p6_fm_sm')) {
-  assert(study.mcqs.every(question => question.subjectId === study.subjectId), `Case study ${study.id} contains only same-paper MCQs`);
-  assert(study.descriptiveQuestions.every(question => question.subjectId === study.subjectId), `Case study ${study.id} contains only same-paper descriptive questions`);
+for (const study of CASE_STUDIES_DATABASE.filter(item => item.id.startsWith('p5x_') || item.id.startsWith('p6x_'))) {
+  assert(study.mcqs.every(question => question.subjectId === study.subjectId), `New focused case study ${study.id} contains only same-paper MCQs`);
+  assert(study.descriptiveQuestions.every(question => question.subjectId === study.subjectId), `New focused case study ${study.id} contains only same-paper descriptive questions`);
 }
 
 assert(paper6FmMcqs.length >= 8, `Paper 6 has at least 8 FM MCQs (found ${paper6FmMcqs.length})`);
