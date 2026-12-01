@@ -564,7 +564,7 @@ At year-end, the Recoverable Amount of the CGU is assessed at ₹ 150 Lakhs. Wha
   {
     id: 'mcq_p1_adv_sched3',
     subjectId: 'p1_adv_acc',
-    chapterId: 'company_accounts_buyback',
+    chapterId: 'company_fs',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: Schedule III Operating Cycle Classification',
@@ -650,7 +650,7 @@ At year-end, the Recoverable Amount of the CGU is assessed at ₹ 150 Lakhs. Wha
   {
     id: 'mcq_p2_adv_gca',
     subjectId: 'p2_law',
-    chapterId: 'general_clauses_interpretation',
+    chapterId: 'general_clauses',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: General Clauses Act 1897 Section 27 Service by Post',
@@ -694,7 +694,7 @@ At year-end, the Recoverable Amount of the CGU is assessed at ₹ 150 Lakhs. Wha
   {
     id: 'mcq_p3_adv_sec194q',
     subjectId: 'p3_tax',
-    chapterId: 'pgbp_deductions',
+    chapterId: 'tds_tcs_advance',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: Section 194Q TDS vs Section 206C(1H) TCS Conflict',
@@ -806,7 +806,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_p5_adv_sec143_12',
     subjectId: 'p5_audit',
-    chapterId: 'fraud_responsibilities',
+    chapterId: 'company_audit',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: Section 143(12) Fraud Reporting to Central Government',
@@ -829,7 +829,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_p6_adv_wacc_capm',
     subjectId: 'p6_fm_sm',
-    chapterId: 'fm_cost_of_capital',
+    chapterId: 'fm_cost_capital',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: Cost of Equity CAPM with Market Risk Premium',
@@ -850,7 +850,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_p6_adv_bcg_matrix',
     subjectId: 'p6_fm_sm',
-    chapterId: 'sm_strategic_mgmt',
+    chapterId: 'sm_choices',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: BCG Growth-Share Matrix Strategic Quadrants',
