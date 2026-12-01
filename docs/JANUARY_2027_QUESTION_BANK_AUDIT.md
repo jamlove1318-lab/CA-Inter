@@ -6,7 +6,7 @@ The current focused improvement branch targets only Paper 5 (Auditing and Ethics
 
 ## Baseline problems found
 
-The previous repository had a very small curated question bank for these papers, a limited number of descriptive templates, and a subject chapter map that did not reflect the full ICAI chapter structure. The exam simulator also generated only five MCQs and three descriptive questions, so it was a short sampler rather than a full ICAI-format mock paper.
+The previous repository had 12 Paper 5 MCQs and 9 Paper 6 MCQs, two descriptive questions for each paper, incomplete chapter mapping and a short mock sampler of five MCQs and three descriptive questions. It also did not route case studies by selected paper.
 
 The dynamic case-study method also ignored the requested Paper 5 or Paper 6 subject and could return a case from another paper.
 
@@ -23,9 +23,11 @@ New independently written January 2027 practice material has been added in:
 - `src/data/paper56QuestionBank.ts`
 - `src/data/paper56CaseStudies.ts`
 
-The additions include:
+The additions and current bank now provide:
+- Paper 5: 40 curated MCQs and 12 curated descriptive questions, plus four additional dynamic descriptive templates.
+- Paper 6: 41 curated MCQs and 18 curated descriptive questions, plus four additional dynamic descriptive templates.
 - Paper 5 questions across audit planning, risk assessment, evidence, financial-statement items, documentation, completion, reporting, company audit, bank audit and ethics.
-- Paper 6 questions across the FM and SM syllabus, including numerical MCQs, numerical descriptive problems, strategic analysis, strategic choices and implementation.
+- Paper 6 questions across the FM and SM syllabus, including cost of capital, ratio analysis, numerical FM problems, strategic analysis, strategic choices and implementation.
 - Integrated Paper 5 audit-risk case study.
 - Integrated Paper 6 financial-management case study.
 - Integrated Paper 6 strategic-management case study.
