@@ -124,6 +124,8 @@ const paper5 = CA_INTER_SUBJECTS.find(subject => subject.id === 'p5_audit')!;
 const paper6 = CA_INTER_SUBJECTS.find(subject => subject.id === 'p6_fm_sm')!;
 assert(paper5.chapters.length === 11, 'Paper 5 maps all 11 ICAI chapters');
 assert(paper6.chapters.length === 14, 'Paper 6 maps all 9 FM and 5 SM ICAI chapters');
+assert(paper5.mcqMarks === 30 && paper5.descriptiveMarks === 70, 'Paper 5 mock blueprint is split into 30 MCQ and 70 descriptive marks');
+assert(paper6.mcqMarks === 30 && paper6.descriptiveMarks === 70, 'Paper 6 mock blueprint is split into 30 MCQ and 70 descriptive marks');
 
 const paper5Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p5_audit');
 const paper6Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
