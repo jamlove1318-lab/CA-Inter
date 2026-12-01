@@ -108,7 +108,7 @@ export const ExamSimulator: React.FC = () => {
   const [readingSecondsLeft, setReadingSecondsLeft] = React.useState<number>(15 * 60); // 15 mins
   const [examSecondsLeft, setExamSecondsLeft] = React.useState<number>(180 * 60); // 3 hours
   const [currentQIndex, setCurrentQIndex] = React.useState<number>(0);
-  const [studentRollNo, setStudentRollNo] = React.useState<string>('482910');
+  const [studentRollNo, setStudentRollNo] = React.useState<string>('');
 
   // Answers state
   const [mcqAnswers, setMcqAnswers] = React.useState<Record<string, string>>({});
