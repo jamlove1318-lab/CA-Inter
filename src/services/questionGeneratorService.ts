@@ -74,8 +74,8 @@ export class QuestionGeneratorService {
   }
 
   /**
-   * Generates an infinite stream of brand-new, high-quality ICAI MCQs across the ENTIRE syllabus.
-   * Enforces sampling without replacement so topics and subjects never repeat back-to-back.
+   * Generates a practice MCQ from the available subject templates.
+   * Template cycles rotate without replacement until the available templates are exhausted.
    */
   public static generateDynamicMcq(
     subjectId?: string,
@@ -4075,7 +4075,7 @@ Under Section 40(a)(ia) of the Income-tax Act, 1961, 30% of any sum payable to a
 - Disallowance u/s 40(a)(ia) = 30% of ₹ 8,00,000 = ₹ 2,40,000.
 
 (ii) Technical Consultancy Fee (₹ 5,00,000):
-- Tax was deducted in FY 2023-24, but deposited on 15th November 2026, which is AFTER the ITR filing due date of 31st October 2026.
+- Tax was deducted in FY 2025-26, but deposited on 15th November 2026, which is AFTER the ITR filing due date of 31st October 2026.
 - Disallowance u/s 40(a)(ia) = 30% of ₹ 5,00,000 = ₹ 1,50,000.
 
 Total Business Expense Disallowed in AY 2026-27 = ₹ 2,40,000 + ₹ 1,50,000 = ₹ 3,90,000.
