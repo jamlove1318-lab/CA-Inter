@@ -54,10 +54,10 @@ export class SpacedRepetitionService {
   }
 
   /**
-   * STRICT USER RULE ENFORCED:
-   * 1. Questions with importance === 'LOW' NEVER repeat once answered (attemptsCount > 0).
-   * 2. Questions with importance === 'HIGH' repeat in revision.
-   * 3. Unanswered questions of any importance are always available.
+   * Question selection rules:
+   * 1. Attempted questions are excluded from normal practice.
+   * 2. Previously attempted HIGH-importance questions remain available in revision mode.
+   * 3. Unanswered questions remain available.
    */
   public static filterQuestions<T extends BaseQuestion>(
     questions: T[],
@@ -100,19 +100,19 @@ export class SpacedRepetitionService {
       const isAttempted = Boolean(userProg && userProg.attemptsCount > 0);
 
       // Revision mode: ONLY previously attempted HIGH importance questions are included.
-      // LOW importance questions are NEVER repeated!
+      // Attempted LOW-importance questions are retired from normal practice.
       if (options?.revisionOnly) {
         return q.importance === 'HIGH' && isAttempted;
       }
 
       // Normal practice mode:
-      // STRICT RULE 1: If answered and LOW importance, NEVER REPEAT (permanently excluded).
+      // Retire attempted LOW-importance questions from normal practice.
       if (isAttempted && q.importance === 'LOW') {
         return false;
       }
 
-      // STRICT RULE 2: If answered and HIGH importance, do not repeat in normal new flow;
-      // reserve them strictly for Revision Mode ("only important ones should revise").
+      // Keep attempted HIGH-importance questions for revision mode rather than normal new practice.
+      
       if (isAttempted) {
         return false;
       }
@@ -123,8 +123,7 @@ export class SpacedRepetitionService {
   }
 
   /**
-   * Retrieves the next MCQ or automatically generates a fresh dynamic ICAI MCQ
-   * so questions NEVER run out!
+   * Retrieves an unattempted MCQ or falls back to an available generated template.
    */
   public static getNextInfiniteMcq(
     existingList: McqQuestion[],
@@ -145,8 +144,7 @@ export class SpacedRepetitionService {
   }
 
   /**
-   * Retrieves the next Descriptive problem or automatically generates a fresh one
-   * so descriptive problems NEVER run out!
+   * Retrieves an unattempted descriptive question or falls back to an available generated template.
    */
   public static getNextInfiniteDescriptive(
     existingList: DescriptiveQuestion[],
