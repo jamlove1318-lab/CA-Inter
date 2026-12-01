@@ -12,8 +12,8 @@ The target attempt is January 2027. The repository chapter map follows the ICAI 
 
 Official syllabus references:
 - [ICAI Paper 5 study material](https://www.icai.org/post/22156) — use the May 2026 onwards edition for January 2027.
-- [ICAI Paper 6A Financial Management study material](https://www.icai.org/post/sm-intermediate-paper6a) — use the May 2026 onwards edition.
-- [ICAI Paper 6B Strategic Management study material](https://www.icai.org/post/sm-intermediate-paper6b) — use the applicable May 2026 onwards edition.
+- [ICAI Paper 6A Financial Management study material](https://www.icai.org/post/sm-inter-p6a-may2026) — use the May 2026 onwards edition.
+- [ICAI Paper 6B Strategic Management study material](https://www.icai.org/post/sm-inter-p6b-may2026) — use the applicable May 2026 onwards edition.
 - [ICAI Intermediate previous question papers archive](https://www.icai.org/post/question-papers-intermediate-course).
 
 ## Official past examination papers reviewed as the pattern baseline
