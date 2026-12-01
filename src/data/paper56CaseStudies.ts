@@ -291,5 +291,101 @@ export const PAPER56_EXTRA_CASE_STUDIES: CaseStudyQuestion[] = [
         suggestedAnswer: 'Selling existing products in a neighbouring state is market development because existing products are being taken to a new market. Launching a new healthy-meal range for existing customers is product development because a new product is offered in an existing market. Entering an unrelated frozen-dessert business in a new region is diversification because both the product and market are new.\n\nDiversification generally carries the highest risk because the organisation moves into unfamiliar products and markets simultaneously. Market development involves a new market but an established product, while product development uses existing customer knowledge but requires successful product innovation. The unrelated frozen-dessert option therefore requires the most extensive feasibility assessment of resources, capabilities, market knowledge, investment and competitive conditions. The final choice should be based on strategic fit and the company’s ability to execute, not on growth potential alone.'
       }
     ]
+  },
+  {
+    id: 'p5x_case_bank_audit_02',
+    subjectId: 'p5_audit',
+    chapterId: 'audit_banks',
+    title: 'Integrated Bank Audit Case — Western Mercantile Bank',
+    source: 'Original January 2027 integrated practice case — ICAI syllabus aligned, not an official ICAI case',
+    importance: 'HIGH',
+    totalMarks: 15,
+    scenarioText: `You are part of the statutory branch audit team of Western Mercantile Bank for the year ended 31 March 2026. The branch has a large advances portfolio. Your review identifies these matters:
+
+1. A non-agricultural term loan has an instalment of principal overdue for 104 days. The branch continues to recognise interest income on accrual basis.
+2. A cash-credit account has remained continuously above the drawing power for 96 days. The latest stock statement is five months old and no recent stock inspection report is available.
+3. The borrower has not submitted updated financial statements, and the account has been renewed without a fresh credit appraisal.
+4. The branch manager states that the accounts should remain standard because the borrowers have valuable collateral security.
+5. The audit team must assess asset classification, income recognition, drawing power, security and provisioning under the applicable RBI prudential norms.`,
+    mcqs: [
+      {
+        id: 'p5x_casebank_mcq1', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'mcq', importance: 'HIGH',
+        source: 'Original integrated case — question 1', marks: 2, difficulty: 'Examiner Favorite',
+        icaiReference: 'RBI Prudential Norms — NPA Classification',
+        questionText: 'How should the non-agricultural term loan with an instalment overdue for 104 days generally be classified, assuming no exception applies?',
+        options: [
+          { id: 'a', text: 'Standard asset because collateral is available' },
+          { id: 'b', text: 'Non-performing asset, ordinarily initially classified as sub-standard subject to applicable norms' },
+          { id: 'c', text: 'Doubtful asset automatically on the 91st day' },
+          { id: 'd', text: 'Loss asset automatically on the 91st day'
+          }
+        ],
+        correctOptionId: 'b',
+        trapNote: 'More than 90 days overdue generally triggers NPA classification; collateral does not prevent NPA classification.',
+        explanation: 'A non-agricultural term loan is generally classified as NPA when principal or interest remains overdue for more than 90 days. It is ordinarily initially classified as sub-standard, subject to the applicable RBI prudential norms.'
+      },
+      {
+        id: 'p5x_casebank_mcq2', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'mcq', importance: 'HIGH',
+        source: 'Original integrated case — question 2', marks: 2, difficulty: 'Standard ICAI',
+        icaiReference: 'RBI Prudential Norms — Cash Credit and Overdraft Accounts',
+        questionText: 'The cash-credit balance has continuously exceeded drawing power for 96 days. What is the principal classification concern?',
+        options: [
+          { id: 'a', text: 'The account may be out of order and require NPA classification under the applicable RBI criteria' },
+          { id: 'b', text: 'The account automatically becomes a loss asset' },
+          { id: 'c', text: 'The account must remain standard if the borrower has inventory' },
+          { id: 'd', text: 'The auditor should ignore drawing power if the account is secured'
+          }
+        ],
+        correctOptionId: 'a',
+        trapNote: 'Continuous excess over sanctioned limit or drawing power for 90 days is a key out-of-order indicator.',
+        explanation: 'A cash-credit or overdraft account may be out of order where the outstanding balance continuously exceeds the sanctioned limit or drawing power for 90 days, or other specified RBI criteria are met. The account therefore requires NPA classification assessment.'
+      },
+      {
+        id: 'p5x_casebank_mcq3', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'mcq', importance: 'HIGH',
+        source: 'Original integrated case — question 3', marks: 2, difficulty: 'Standard ICAI',
+        icaiReference: 'RBI Prudential Norms — Income Recognition',
+        questionText: 'How should interest on an account classified as an NPA generally be recognised?',
+        options: [
+          { id: 'a', text: 'On accrual basis in all cases' },
+          { id: 'b', text: 'Only when realised, subject to the applicable RBI directions; unrealised interest should not remain recognised as income' },
+          { id: 'c', text: 'At the time the loan is sanctioned' },
+          { id: 'd', text: 'Only when collateral is sold'
+          }
+        ],
+        correctOptionId: 'b',
+        trapNote: 'NPA interest is generally recognised on realisation, not merely because it has accrued contractually.',
+        explanation: 'Under RBI prudential norms, income on NPAs is generally recognised on realisation rather than on accrual. Unrealised interest recognised earlier may need reversal or adjustment in accordance with the applicable directions.'
+      },
+      {
+        id: 'p5x_casebank_mcq4', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'mcq', importance: 'HIGH',
+        source: 'Original integrated case — question 4', marks: 2, difficulty: 'Standard ICAI',
+        icaiReference: 'Audit of Bank Advances — Drawing Power',
+        questionText: 'Which audit evidence is most directly relevant to verifying the drawing power of the cash-credit account?',
+        options: [
+          { id: 'a', text: 'Current stock and book-debt statements, eligibility calculations, prescribed margins and supporting inspection evidence' },
+          { id: 'b', text: 'Only the borrower’s marketing brochure' },
+          { id: 'c', text: 'The previous year’s audit report without current records' },
+          { id: 'd', text: 'A management representation without supporting evidence'
+          }
+        ],
+        correctOptionId: 'a',
+        trapNote: 'Drawing power must be supported by current eligible security information and correct margin calculations.',
+        explanation: 'The auditor verifies current stock and book-debt statements, excludes ineligible items, checks prescribed margins and compares the calculated drawing power with the outstanding balance. Inspection reports and other supporting records are also relevant.'
+      }
+    ],
+    descriptiveQuestions: [
+      {
+        id: 'p5x_casebank_desc1', subjectId: 'p5_audit', chapterId: 'audit_banks', type: 'descriptive', importance: 'HIGH',
+        source: 'Original integrated case — application question', marks: 7, difficulty: 'Examiner Favorite',
+        icaiReference: 'Audit of Bank Advances — Classification, Income Recognition and Provisioning',
+        questionText: 'Explain the audit procedures the branch auditor should perform in relation to the term loan and cash-credit account. Include asset classification, income recognition, drawing power and provisioning considerations.',
+        rubrics: [
+          { step: 'Classification and out-of-order assessment', marks: 3, expectedKeywords: ['term loan overdue more than 90 days', 'NPA', 'cash credit out of order', '96 days', 'stale stock statements'], mandatoryCitations: ['RBI prudential norms'], description: 'Apply the NPA and out-of-order criteria to both accounts.' },
+          { step: 'Income recognition and evidence', marks: 2, expectedKeywords: ['interest on NPA on realisation', 'reverse unrealised interest', 'sanction documents', 'account operations'], mandatoryCitations: ['RBI prudential norms'], description: 'Explain income recognition and key audit evidence.' },
+          { step: 'Drawing power and provisioning', marks: 2, expectedKeywords: ['current stock statements', 'margins', 'eligible security', 'classification-based provision'], mandatoryCitations: ['RBI prudential norms'], description: 'Describe verification of drawing power and provision.' }
+        ],
+        suggestedAnswer: 'The term-loan instalment is overdue for 104 days. For a non-agricultural term loan, principal or interest overdue for more than 90 days generally results in NPA classification, subject to applicable RBI directions. The availability of collateral does not prevent NPA classification. The auditor should verify due dates, repayments, overdue status and the date on which the account became NPA.\n\nThe cash-credit account has continuously exceeded drawing power for 96 days. The auditor should assess whether it is out of order under RBI criteria, including continuous excess over sanctioned limit or drawing power for 90 days. Stale stock statements and absence of inspection evidence require further procedures and may make the drawing power calculation unreliable. The auditor should examine current stock and book-debt statements, exclude ineligible items, verify margins and inspect supporting security records.\n\nInterest on NPA accounts is generally recognised on realisation rather than accrual. The auditor should verify that unrealised interest is not recognised as income and that any required reversal is recorded. Finally, the auditor verifies asset classification and recalculates the provision required under the applicable RBI prudential norms.'
+      }
+    ]
   }
 ];
