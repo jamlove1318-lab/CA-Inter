@@ -1245,7 +1245,7 @@ To maximize profitability under constrained capacity, which product should be gi
     correctOptionId: 'a',
     trapNote: 'Hard Elements (Cold/Tangible): Strategy, Structure, Systems. Soft Elements (Warm/Intangible): Shared Values (center), Style, Staff, Skills.',
     explanation: 'In McKinsey 7S, the 3 Hard elements are Strategy, Structure, and Systems because leadership can directly influence them through organization charts, formal processes, and plans. The 4 Soft elements are Shared Values, Skills, Staff, and Style.'
-  }
+  },
 
   // January 2027 syllabus-coverage additions. Original practice questions, not official ICAI questions.
   {
