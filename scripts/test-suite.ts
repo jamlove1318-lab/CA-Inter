@@ -186,7 +186,13 @@ const p5McqCycle = Array.from({ length: paper5Mcqs.length + 16 }, () => Question
 assert(new Set(p5McqCycle.map(question => normalizedStem(question.questionText))).size === p5McqCycle.length, 'Paper 5 MCQ pool does not repeat a stem during a complete no-replacement cycle');
 (QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:mcq:fm-sm'] = [];
 const p6McqCycle = Array.from({ length: paper6Mcqs.length + 16 }, () => QuestionGeneratorService.generateDynamicMcq('p6_fm_sm'));
-assert(new Set(p6McqCycle.map(question => normalizedStem(question.questionText))).size === p6McqCycle.length, 'Paper 6 FM/SM MCQ pool does not repeat a stem during a complete no-replacement cycle');
+const p6McqStemMap = new Map<string, string[]>();
+for (const question of p6McqCycle) {
+  const key = normalizedStem(question.questionText);
+  p6McqStemMap.set(key, [...(p6McqStemMap.get(key) || []), question.id]);
+}
+const p6McqDuplicates = [...p6McqStemMap.entries()].filter(([, ids]) => ids.length > 1).map(([stem, ids]) => ({ stem, ids }));
+assert(p6McqDuplicates.length === 0, `Paper 6 FM/SM MCQ pool does not repeat a stem during a complete no-replacement cycle: ${JSON.stringify(p6McqDuplicates)}`);
 
 const p5MockMcqs = shuffleMcqOptions(paper5Mcqs[0]);
 assert(p5MockMcqs.marks === 2 && p5MockMcqs.options.length === 4, 'Paper 5 MCQ blueprint uses four options and two marks');
