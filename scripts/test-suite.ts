@@ -90,17 +90,29 @@ assert(costingSample.subjectId === 'p4_costing', 'Paper 4 dynamic MCQ generator 
  // 6. Audit that every static and generated question maps to a real syllabus chapter.
 console.log('\\n6. Auditing question-to-chapter mapping...');
 const validChapterKeys = new Set(CA_INTER_SUBJECTS.flatMap(subject => subject.chapters.map(chapter => subject.id + ':' + chapter.id)));
+const coveredChapterKeys = new Set<string>();
+const allCuratedQuestions = [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE, ...CASE_STUDIES_DATABASE.flatMap(item => [item, ...item.mcqs, ...item.descriptiveQuestions])];
+for (const question of allCuratedQuestions) coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
 for (const question of [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE]) {
   assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Static question ${question.id} maps to a listed syllabus chapter`);
+  coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
 }
 for (const subject of CA_INTER_SUBJECTS) {
   for (let i = 0; i < 25; i++) {
     const question = QuestionGeneratorService.generateDynamicMcq(subject.id);
     assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Generated MCQ ${question.id} maps to a listed chapter`);
+    coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
   }
   for (let i = 0; i < 8; i++) {
     const question = QuestionGeneratorService.generateDynamicDescriptiveQuestion(subject.id);
     assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Generated descriptive ${question.id} maps to a listed chapter`);
+    coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
+  }
+}
+for (const subject of CA_INTER_SUBJECTS) {
+  for (const chapter of subject.chapters) {
+    const key = subject.id + ':' + chapter.id;
+    assert(coveredChapterKeys.has(key), `Syllabus chapter has at least one curated, case-study or generated question blueprint: ${key}`);
   }
 }
 
