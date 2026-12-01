@@ -12,7 +12,7 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 ## Changes on this branch
 - Added persistent sampling-without-replacement queues for MCQ, beginner, descriptive, and case-study templates. Browser localStorage keeps the remaining shuffled template sequence across refreshes; in-memory fallback supports environments without browser storage.
 - Descriptive templates now rotate without replacement within each paper/topic before a new cycle begins.
-- Updated the Section 115BAC salary-computation practice template to AY 2026-27 new-regime slab rates (Finance Act 2025), standard deduction, Chapter VI-A treatment, and 4% cess.
+- Updated the Section 115BAC salary-computation descriptive template and added a Section 115BAC slab-rate MCQ using AY 2026-27 new-regime slab rates (Finance Act 2025), standard deduction, Chapter VI-A treatment, and 4% cess.
 - Updated the related Section 50C and Section 40(a)(ia) scenario dates to FY 2025-26 / AY 2026-27.
 - Removed the modal's false claim that the current template engine supplies an infinite number of verified ICAI questions.
 - Added regression checks for four distinct descriptive blueprints per paper and the AY 2026-27 Section 115BAC template.
