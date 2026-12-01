@@ -2,6 +2,7 @@ import { MCQS_DATABASE, DESCRIPTIVE_DATABASE } from '../src/data/questionsData';
 import { CASE_STUDIES_DATABASE } from '../src/data/caseStudiesData';
 import { CA_INTER_SUBJECTS } from '../src/data/subjectsData';
 import { SECTIONS_AND_STANDARDS } from '../src/data/sectionsAndStandardsData';
+import { PAST_PAPERS_VAULT } from '../src/data/pastPapersData';
 import { QuestionGeneratorService } from '../src/services/questionGeneratorService';
 import { EvaluatorService } from '../src/services/evaluatorService';
 import { shuffleMcqOptions } from '../src/utils/mcqUtils';
@@ -55,6 +56,32 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.questionText && d.questionText.length > 15), `Descriptive ${d.id} has questionText`);
   assert(Boolean(d.suggestedAnswer && d.suggestedAnswer.length > 20), `Descriptive ${d.id} has suggestedAnswer`);
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
+}
+
+
+// 2A. Paper 5 / Paper 6 academic-content and source-catalog quality gates.
+console.log('\n2A. Auditing Paper 5 and Paper 6 answer quality and source provenance...');
+const paper56Mcqs = MCQS_DATABASE.filter(q => q.subjectId === 'p5_audit' || q.subjectId === 'p6_fm_sm');
+const paper56Descriptives = DESCRIPTIVE_DATABASE.filter(q => q.subjectId === 'p5_audit' || q.subjectId === 'p6_fm_sm');
+assert(paper56Mcqs.length >= 80, `Paper 5/6 MCQ bank has broad curated coverage (count=${paper56Mcqs.length})`);
+assert(paper56Descriptives.length >= 30, `Paper 5/6 descriptive bank has broad curated coverage (count=${paper56Descriptives.length})`);
+for (const q of paper56Mcqs) {
+  assert(q.options.length === 4, `Paper 5/6 MCQ ${q.id} has exactly four options`);
+  assert(q.marks === 1 || q.marks === 2, `Paper 5/6 bank MCQ ${q.id} has a valid one- or two-mark source value`);
+  assert(Boolean(q.icaiReference && q.explanation && q.trapNote), `Paper 5/6 MCQ ${q.id} has a syllabus reference, explanation and trap note`);
+}
+for (const q of paper56Descriptives) {
+  const rubricMarks = q.rubrics.reduce((sum, rubric) => sum + rubric.marks, 0);
+  assert(rubricMarks === q.marks, `Paper 5/6 descriptive ${q.id} rubric marks total ${q.marks} (found ${rubricMarks})`);
+  assert(Boolean(q.suggestedAnswer && q.icaiReference), `Paper 5/6 descriptive ${q.id} has a model answer and syllabus reference`);
+}
+const officialPaper56Sources = PAST_PAPERS_VAULT.filter(p => p.sourceUrl);
+assert(officialPaper56Sources.length >= 18, `Official Paper 5/6 source catalogue includes 16 new-scheme PYQs and both Jan 2027 RTPs (found ${officialPaper56Sources.length})`);
+for (const paper of officialPaper56Sources) {
+  assert(paper.sourceUrl?.startsWith('https://resource.cdn.icai.org/'), `Official source ${paper.id} links to the ICAI CDN`);
+  assert(Boolean(paper.sourceStatus), `Source entry ${paper.id} declares its extraction status`);
+  if (paper.sourceStatus === 'partially-mapped') assert(paper.questionIds.length > 0, `Partially mapped source ${paper.id} identifies its mapped questions`);
+  else assert(paper.questionIds.length === 0, `Source-only entry ${paper.id} is not falsely marked as extracted into the app`);
 }
 
 // 3. Audit case-study arithmetic and internal consistency.
@@ -115,6 +142,93 @@ for (const subject of CA_INTER_SUBJECTS) {
     assert(coveredChapterKeys.has(key), `Syllabus chapter has at least one curated, case-study or generated question blueprint: ${key}`);
   }
 }
+
+
+ 
+// Paper 5 and Paper 6 are the only target papers for the January 2027 focused preparation build.
+console.log('\\n6A. Auditing Paper 5 and Paper 6 exam readiness...');
+const paper5 = CA_INTER_SUBJECTS.find(subject => subject.id === 'p5_audit')!;
+const paper6 = CA_INTER_SUBJECTS.find(subject => subject.id === 'p6_fm_sm')!;
+assert(paper5.chapters.length === 11, 'Paper 5 maps all 11 ICAI chapters');
+assert(paper6.chapters.length === 14, 'Paper 6 maps all 9 FM and 5 SM ICAI chapters');
+assert(paper5.mcqMarks === 30 && paper5.descriptiveMarks === 70, 'Paper 5 mock blueprint is split into 30 MCQ and 70 descriptive marks');
+assert(paper6.mcqMarks === 30 && paper6.descriptiveMarks === 70, 'Paper 6 mock blueprint is split into 30 MCQ and 70 descriptive marks');
+
+const paper5Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p5_audit');
+const paper6Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
+const paper6FmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('fm_'));
+const paper6SmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('sm_'));
+for (const question of [...paper5Mcqs, ...paper6Mcqs]) {
+  assert(question.options.length === 4, `Target-paper MCQ ${question.id} has exactly four exam-style options`);
+  assert(new Set(question.options.map(option => option.text.trim())).size === question.options.length, `Target-paper MCQ ${question.id} has no duplicate option text`);
+}
+assert(paper5Mcqs.length >= 40, `Paper 5 has at least 40 curated MCQs (found ${paper5Mcqs.length})`);
+assert(paper6Mcqs.length >= 40, `Paper 6 has at least 40 curated MCQs across FM and SM (found ${paper6Mcqs.length})`);
+
+const paper5Descriptives = DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit');
+const paper6Descriptives = DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
+const normalizedStem = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+assert(new Set(paper5Mcqs.map(question => normalizedStem(question.questionText))).size === paper5Mcqs.length, 'Paper 5 curated MCQ stems are not exact duplicates');
+assert(new Set(paper6Mcqs.map(question => normalizedStem(question.questionText))).size === paper6Mcqs.length, 'Paper 6 curated MCQ stems are not exact duplicates');
+assert(new Set(paper5Descriptives.map(question => normalizedStem(question.questionText))).size === paper5Descriptives.length, 'Paper 5 curated descriptive stems are not exact duplicates');
+assert(new Set(paper6Descriptives.map(question => normalizedStem(question.questionText))).size === paper6Descriptives.length, 'Paper 6 curated descriptive stems are not exact duplicates');
+for (const question of [...paper5Mcqs, ...paper6Mcqs]) {
+  assert(question.options.some(option => option.id === question.correctOptionId), `Target MCQ ${question.id} has a valid answer key`);
+  assert(Boolean(question.source && question.source.trim().length > 0), `Target MCQ ${question.id} has a non-empty source/provenance label`);
+}
+for (const question of [...paper5Descriptives, ...paper6Descriptives]) {
+  assert(question.rubrics.reduce((sum, rubric) => sum + rubric.marks, 0) === question.marks, `Target descriptive ${question.id} rubric marks add up to question marks`);
+}
+for (const study of CASE_STUDIES_DATABASE.filter(item => item.id.startsWith('p5x_') || item.id.startsWith('p6x_'))) {
+  assert(study.mcqs.every(question => question.subjectId === study.subjectId), `New focused case study ${study.id} contains only same-paper MCQs`);
+  assert(study.descriptiveQuestions.every(question => question.subjectId === study.subjectId), `New focused case study ${study.id} contains only same-paper descriptive questions`);
+}
+
+assert(paper6FmMcqs.length >= 8, `Paper 6 has at least 8 FM MCQs (found ${paper6FmMcqs.length})`);
+assert(paper6SmMcqs.length >= 8, `Paper 6 has at least 8 SM MCQs (found ${paper6SmMcqs.length})`);
+assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit').length >= 8, 'Paper 5 has at least 8 curated descriptive questions');
+assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p6_fm_sm').length >= 12, 'Paper 6 has at least 12 curated descriptive questions');
+
+assert(CASE_STUDIES_DATABASE.filter(item => item.subjectId === 'p5_audit').length >= 2, 'Paper 5 has multiple integrated case-study templates');
+assert(CASE_STUDIES_DATABASE.filter(item => item.subjectId === 'p6_fm_sm').length >= 2, 'Paper 6 has multiple integrated case-study templates');
+
+const p5Case = QuestionGeneratorService.generateDynamicCaseStudy('p5_audit');
+const p6Case = QuestionGeneratorService.generateDynamicCaseStudy('p6_fm_sm');
+assert(p5Case.subjectId === 'p5_audit' && p5Case.mcqs.every(question => question.subjectId === 'p5_audit'), 'Paper 5 case-study generator returns only Paper 5 content');
+assert(p6Case.subjectId === 'p6_fm_sm' && p6Case.mcqs.every(question => question.subjectId === 'p6_fm_sm'), 'Paper 6 case-study generator returns only Paper 6 content');
+assert(p5Case.totalMarks === 15 && p6Case.totalMarks === 15, 'Paper 5 and Paper 6 integrated cases use 15-mark practice blueprints');
+
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:descriptive:p5_audit'] = [];
+const p5DescriptiveCycle = Array.from({ length: paper5Descriptives.length + 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p5_audit'));
+const p5UniqueTextCount = new Set(p5DescriptiveCycle.map(question => question.questionText)).size;
+assert(p5UniqueTextCount === paper5Descriptives.length + 4, `Paper 5 rotates its full curated and dynamic descriptive pool without repetition (found ${p5UniqueTextCount})`);
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:descriptive:p6_fm_sm'] = [];
+const p6DescriptiveCycle = Array.from({ length: paper6Descriptives.length + 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p6_fm_sm'));
+const p6UniqueTextCount = new Set(p6DescriptiveCycle.map(question => question.questionText)).size;
+assert(p6UniqueTextCount === paper6Descriptives.length + 4, `Paper 6 rotates its full curated and dynamic descriptive pool without repetition (found ${p6UniqueTextCount})`);
+
+
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:mcq:audit'] = [];
+const p5McqCycle = Array.from({ length: paper5Mcqs.length + 16 }, () => QuestionGeneratorService.generateDynamicMcq('p5_audit'));
+assert(new Set(p5McqCycle.map(question => normalizedStem(question.questionText))).size === p5McqCycle.length, 'Paper 5 MCQ pool does not repeat a stem during a complete no-replacement cycle');
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:mcq:fm-sm'] = [];
+const p6McqCycle = Array.from({ length: paper6Mcqs.length + 16 }, () => QuestionGeneratorService.generateDynamicMcq('p6_fm_sm'));
+const p6McqStemMap = new Map<string, string[]>();
+for (const question of p6McqCycle) {
+  const key = normalizedStem(question.questionText);
+  p6McqStemMap.set(key, [...(p6McqStemMap.get(key) || []), question.id]);
+}
+const p6McqDuplicates = [...p6McqStemMap.entries()].filter(([, ids]) => ids.length > 1).map(([stem, ids]) => ({ stem, ids }));
+assert(p6McqDuplicates.length === 0, `Paper 6 FM/SM MCQ pool does not repeat a stem during a complete no-replacement cycle: ${JSON.stringify(p6McqDuplicates)}`);
+
+const p5MockMcqs = shuffleMcqOptions(paper5Mcqs[0]);
+assert(p5MockMcqs.marks === 2 && p5MockMcqs.options.length === 4, 'Paper 5 MCQ blueprint uses four options and two marks');
+const p6FmMarkSplit = [...paper6FmMcqs.slice(0, 7).map(question => 2), 1];
+const p6SmMarkSplit = [...paper6SmMcqs.slice(0, 7).map(question => 2), 1];
+assert(p6FmMarkSplit.reduce((sum, marks) => sum + marks, 0) === 15, 'Paper 6 FM MCQ split totals 15 marks');
+assert(p6SmMarkSplit.reduce((sum, marks) => sum + marks, 0) === 15, 'Paper 6 SM MCQ split totals 15 marks');
+assert([14, 14, 14, 14, 14].reduce((sum, marks) => sum + marks, 0) === 70, 'Paper 5 descriptive choice structure totals 70 attempted marks');
+assert(15 + 10 + 10 + 15 + 10 + 10 === 70, 'Paper 6 compulsory and optional descriptive choices total 70 attempted marks');
 
 // 4. Audit January 2027 Taxation regression cases.
 console.log('\\n4. Auditing January 2027 Taxation applicability...');

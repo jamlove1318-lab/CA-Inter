@@ -1,4 +1,5 @@
 import { McqQuestion, DescriptiveQuestion } from '../types/question';
+import { PAPER56_EXTRA_MCQS, PAPER56_EXTRA_DESCRIPTIVES } from './paper56QuestionBank';
 
 export const MCQS_DATABASE: McqQuestion[] = [
   // Paper 1: Advanced Accounting
@@ -1123,7 +1124,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_p5_adv_sa230_documentation',
     subjectId: 'p5_audit',
-    chapterId: 'audit_strategy',
+    chapterId: 'audit_documentation',
     type: 'mcq',
     importance: 'HIGH',
     source: 'ICAI Exam Style: SA 230 Audit File Assembly Timeline',
@@ -1356,7 +1357,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_jan27_p5_automated_01',
     subjectId: 'p5_audit',
-    chapterId: 'automated_env',
+    chapterId: 'risk_assessment',
     type: 'mcq',
     importance: 'HIGH',
     source: 'Original January 2027 Practice Question (not an official ICAI question)',
@@ -1377,7 +1378,7 @@ To maximize profitability under constrained capacity, which product should be gi
   {
     id: 'mcq_jan27_p5_special_01',
     subjectId: 'p5_audit',
-    chapterId: 'special_audits',
+    chapterId: 'audit_banks',
     type: 'mcq',
     importance: 'HIGH',
     source: 'Original January 2027 Practice Question (not an official ICAI question)',
@@ -1459,6 +1460,7 @@ To maximize profitability under constrained capacity, which product should be gi
     trapNote: 'For an Indian citizen leaving India during the previous year for employment outside India, the relevant basic threshold is 182 days, not the general 60-day alternative.',
     explanation: 'An Indian citizen leaving India during the previous year for employment outside India is covered by the exception in Section 6(1). The relevant basic condition is stay in India for 182 days or more. Ms. Nisha stayed for 183 days and is therefore resident under the basic test for AY 2026-27. The additional ROR/RNOR tests must be considered separately.'
   },
+  ...PAPER56_EXTRA_MCQS,
 ];
 
 export const DESCRIPTIVE_DATABASE: DescriptiveQuestion[] = [
@@ -2191,4 +2193,5 @@ Applying the statutory rule under Section 10, the appeal filed on 16th August is
     ],
     suggestedAnswer: 'Strategic management is the process of determining an organisation\'s long-term direction, analysing its environment and resources, formulating strategies, implementing them and evaluating results.\n\n1. Corporate-level strategy: Determines the overall scope and direction of the organisation, including the businesses or markets in which it should operate.\n2. Business-level strategy: Determines how a particular business unit will compete in its chosen market, for example through cost leadership or differentiation.\n3. Functional-level strategy: Converts the business strategy into action plans for functions such as marketing, finance, operations and human resources.\n\nExample: If the corporate strategy is to expand into a new region, the business strategy may be differentiation through superior service, while marketing, operations and HR prepare regional campaigns, service capacity and staff training respectively. The three levels must be aligned.'
   },
+  ...PAPER56_EXTRA_DESCRIPTIVES,
 ];

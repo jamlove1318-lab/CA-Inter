@@ -118,15 +118,17 @@ export const CA_INTER_SUBJECTS: Subject[] = [
     icon: 'ShieldCheck',
     standardsCount: 26,
     chapters: [
-      { id: 'audit_nature_sqc', name: 'Nature, Objective and Scope of Audit & SQC 1', category: 'B', weightageMarks: '6-8 Marks' },
-      { id: 'audit_strategy', name: 'Audit Strategy, Planning and Execution (SA 300, 320)', category: 'B', weightageMarks: '6-8 Marks' },
-      { id: 'risk_assessment', name: 'Risk Assessment and Internal Control (SA 315, 330)', category: 'A', weightageMarks: '10-12 Marks' },
-      { id: 'audit_evidence', name: 'Audit Evidence (SA 500, 501, 505, 510, 520, 530, 550, 560, 570, 580)', category: 'A', weightageMarks: '14-18 Marks' },
-      { id: 'automated_env', name: 'Audit in an Automated Environment', category: 'B', weightageMarks: '6-8 Marks' },
-      { id: 'audit_fs_items', name: 'Audit of Items of Financial Statements (Assertions & Substantive)', category: 'A', weightageMarks: '12-16 Marks' },
-      { id: 'company_audit', name: 'Company Audit (Sec 139-148 & CARO 2020)', category: 'A', weightageMarks: '14-16 Marks' },
-      { id: 'audit_report', name: 'Audit Report (SA 700, 701, 705, 706)', category: 'A', weightageMarks: '10-12 Marks' },
-      { id: 'special_audits', name: 'Audit of Special Entities (Banks, Co-operatives, Hotels, Trusts)', category: 'B', weightageMarks: '8-10 Marks' }
+      { id: 'audit_nature_sqc', name: 'Chapter 1: Nature, Objective and Scope of Audit', category: 'B', weightageMarks: 'Variable by attempt', subtopics: ['Objective and scope of audit', 'Inherent limitations', 'Reasonable assurance', 'Overview of quality management'] },
+      { id: 'audit_strategy', name: 'Chapter 2: Audit Strategy, Audit Planning and Audit Programme', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['SA 300', 'SA 320', 'Overall audit strategy', 'Audit programme'] },
+      { id: 'risk_assessment', name: 'Chapter 3: Risk Assessment and Internal Control', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['SA 315', 'SA 330', 'SA 240', 'Automated environment and IT controls'] },
+      { id: 'audit_evidence', name: 'Chapter 4: Audit Evidence', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['SA 500', 'SA 501', 'SA 505', 'SA 510', 'SA 520', 'SA 530', 'SA 550', 'SA 560', 'SA 570', 'SA 580'] },
+      { id: 'audit_fs_items', name: 'Chapter 5: Audit of Items of Financial Statements', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Assertions', 'Audit of assets and liabilities', 'Income and expenses', 'Estimates and disclosures'] },
+      { id: 'audit_documentation', name: 'Chapter 6: Audit Documentation', category: 'B', weightageMarks: 'Variable by attempt', subtopics: ['SA 230', 'Ownership and custody', 'Assembly of final audit file'] },
+      { id: 'audit_completion', name: 'Chapter 7: Completion and Review', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['SA 450', 'SA 560', 'SA 570', 'SA 580', 'Overall review'] },
+      { id: 'audit_report', name: 'Chapter 8: Audit Report', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['SA 700', 'SA 701', 'SA 705', 'SA 706', 'SA 710', 'SA 720'] },
+      { id: 'company_audit', name: 'Chapter 9: Special Features of Audit of Different Types of Entities', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Company audit', 'CARO 2020', 'Audit of different entities'] },
+      { id: 'audit_banks', name: 'Chapter 10: Audit of Banks', category: 'B', weightageMarks: 'Variable by attempt', subtopics: ['Advances', 'Income recognition', 'Asset classification and provisioning', 'Bank audit reports'] },
+      { id: 'audit_ethics', name: 'Chapter 11: Ethics and Terms of Audit Engagements', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Fundamental principles', 'Independence and threats', 'Safeguards', 'SA 210', 'Professional misconduct'] }
     ]
   },
   {
@@ -140,17 +142,20 @@ export const CA_INTER_SUBJECTS: Subject[] = [
     color: 'from-rose-600 to-pink-800',
     icon: 'TrendingUp',
     chapters: [
-      { id: 'fm_ratios', name: 'Financial Analysis through Ratios', category: 'A', weightageMarks: '8-10 Marks' },
-      { id: 'fm_cost_capital', name: 'Cost of Capital (Ke, Kd, Kp, WACC)', category: 'A', weightageMarks: '8-12 Marks' },
-      { id: 'fm_capital_struct', name: 'Financing Decisions & Capital Structure Theories (EBIT-EPS, MM)', category: 'A', weightageMarks: '8-10 Marks' },
-      { id: 'fm_leverages', name: 'Leverages (Operating, Financial & Combined Leverage)', category: 'A', weightageMarks: '6-8 Marks' },
-      { id: 'fm_cap_budgeting', name: 'Investment Decisions: Capital Budgeting (NPV, IRR, Payback, PI)', category: 'A', weightageMarks: '10-14 Marks' },
-      { id: 'fm_dividend', name: 'Dividend Decisions (Walter, Gordon & MM Model)', category: 'B', weightageMarks: '6-8 Marks' },
-      { id: 'fm_working_capital', name: 'Management of Working Capital (Operating Cycle & Cash/Debtors)', category: 'A', weightageMarks: '10-12 Marks' },
-      { id: 'sm_intro', name: 'SM: Introduction to Strategic Management & Levels', category: 'B', weightageMarks: '6-8 Marks' },
-      { id: 'sm_analysis', name: 'SM: Strategic Analysis - External (PESTEL, Porter) & Internal', category: 'A', weightageMarks: '10-14 Marks' },
-      { id: 'sm_choices', name: 'SM: Strategic Choices (Ansoff Matrix, BCG, Porter Generic Strategies)', category: 'A', weightageMarks: '12-16 Marks' },
-      { id: 'sm_exec', name: 'SM: Strategy Implementation and Evaluation (BSC, McKinsey 7S)', category: 'A', weightageMarks: '10-14 Marks' }
+      { id: 'fm_scope', name: '6A Chapter 1: Scope and Objectives of Financial Management', category: 'B', weightageMarks: 'Variable by attempt', subtopics: ['Meaning and scope', 'Finance decisions', 'Profit versus wealth maximisation', 'Role of CFO'] },
+      { id: 'fm_financing', name: '6A Chapter 2: Types of Financing', category: 'B', weightageMarks: 'Variable by attempt', subtopics: ['Long-term, medium-term and short-term sources', 'Owner and borrowed funds', 'Lease finance', 'Securitisation', 'International finance'] },
+      { id: 'fm_ratios', name: '6A Chapter 3: Financial Analysis and Planning – Ratio Analysis', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'fm_cost_capital', name: '6A Chapter 4: Cost of Capital', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'fm_capital_struct', name: '6A Chapter 5: Financing Decisions – Capital Structure', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'fm_leverages', name: '6A Chapter 6: Financing Decisions – Leverages', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'fm_cap_budgeting', name: '6A Chapter 7: Investment Decisions', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'fm_dividend', name: '6A Chapter 8: Dividend Decision', category: 'B', weightageMarks: 'Variable by attempt' },
+      { id: 'fm_working_capital', name: '6A Chapter 9: Management of Working Capital', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Introduction', 'Treasury and cash management', 'Inventory', 'Receivables', 'Payables', 'Financing of working capital'] },
+      { id: 'sm_intro', name: '6B Chapter 1: Introduction to Strategic Management', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'sm_analysis', name: '6B Chapter 2: Strategic Analysis – External Environment', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['PESTEL', 'Porter five forces', 'Environmental scanning'] },
+      { id: 'sm_internal', name: '6B Chapter 3: Strategic Analysis – Internal Environment', category: 'A', weightageMarks: 'Variable by attempt', subtopics: ['Resources and capabilities', 'Core competencies', 'Value chain', 'SWOT'] },
+      { id: 'sm_choices', name: '6B Chapter 4: Strategic Choices', category: 'A', weightageMarks: 'Variable by attempt' },
+      { id: 'sm_exec', name: '6B Chapter 5: Strategy Implementation and Evaluation', category: 'B', weightageMarks: 'Variable by attempt' }
     ]
   }
 ];
