@@ -40,12 +40,14 @@ export const ExamSimulator: React.FC = () => {
   // Filter paper questions with guaranteed full sets
   const paperSubject = CA_INTER_SUBJECTS.find(s => s.id === selectedSubjectId) || CA_INTER_SUBJECTS[0];
   const paperMcqs = React.useMemo(() => {
+    // Paper 4 (Costing) is descriptive-only in the CA Intermediate scheme.
+    if (paperSubject.mcqMarks === 0) return [];
     const list = MCQS_DATABASE.filter(q => q.subjectId === selectedSubjectId).map(q => shuffleMcqOptions(q));
     while (list.length < 5) {
       list.push(QuestionGeneratorService.generateDynamicMcq(selectedSubjectId));
     }
     return list.slice(0, 5);
-  }, [selectedSubjectId, paperSeed]);
+  }, [selectedSubjectId, paperSeed, paperSubject.mcqMarks]);
 
   const paperDesc = React.useMemo(() => {
     const list = [...DESCRIPTIVE_DATABASE.filter(q => q.subjectId === selectedSubjectId)];
@@ -158,10 +160,10 @@ export const ExamSimulator: React.FC = () => {
               The Institute of Chartered Accountants of India
             </span>
             <h1 className="text-2xl font-extrabold text-white">
-              ICAI INTERMEDIATE EXAMINATION SIMULATION
+              CA INTERMEDIATE PRACTICE MOCK
             </h1>
             <p className="text-xs text-slate-400 font-mono">
-              Strict ICAI Standard Paper Layout • 100 Marks • 3 Hours
+              Timed practice sampler • 3 hours • not yet a full ICAI-format paper
             </p>
           </div>
 
@@ -195,7 +197,7 @@ export const ExamSimulator: React.FC = () => {
             {/* ICAI Exam Hall Instructions */}
             <div className="p-4 bg-slate-900/90 rounded-xl border border-slate-700/80 space-y-2">
               <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">
-                Official ICAI Instructions for Candidates:
+                Practice Instructions:
               </span>
               <ul className="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
                 <li>Question No. 1 is compulsory. Candidates are required to answer any four questions from the remaining five questions.</li>
