@@ -58,7 +58,6 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
 }
 
-}
 
 // 2A. Paper 5 / Paper 6 academic-content and source-catalog quality gates.
 console.log('\n2A. Auditing Paper 5 and Paper 6 answer quality and source provenance...');
