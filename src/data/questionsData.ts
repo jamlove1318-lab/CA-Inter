@@ -1416,6 +1416,49 @@ To maximize profitability under constrained capacity, which product should be gi
     trapNote: 'At indifference, EBIT / 1,00,000 = (EBIT - ₹1,00,000) / 50,000.',
     explanation: 'Interest under Plan B = ₹ 10,00,000 × 10% = ₹ 1,00,000. Equating EPS: EBIT/1,00,000 = (EBIT - 1,00,000)/50,000. Solving gives EBIT = ₹ 2,00,000.'
   },
+
+  {
+    id: 'mcq_jan27_p1_framework_01',
+    subjectId: 'p1_adv_acc',
+    chapterId: 'as_framework',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Beginner / Foundation',
+    icaiReference: 'Framework for Preparation and Presentation of Financial Statements',
+    questionText: 'Which of the following best describes an important purpose of the Framework for Preparation and Presentation of Financial Statements?',
+    options: [
+      { id: 'a', text: 'To assist in the development of accounting standards and in resolving accounting issues not dealt with by a specific standard' },
+      { id: 'b', text: 'To prescribe a separate detailed accounting treatment for every possible transaction' },
+      { id: 'c', text: 'To replace all Accounting Standards whenever there is a conflict' },
+      { id: 'd', text: 'To determine the income-tax rates applicable to an entity' }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'The Framework guides standard-setting and interpretation; it is not itself a substitute for a specific Accounting Standard.',
+    explanation: 'The Framework assists the standard-setter in developing and revising Accounting Standards, assists preparers in applying standards and dealing with issues not covered by a specific standard, and assists users in interpreting financial statements. It does not override a specific Accounting Standard.'
+  },
+  {
+    id: 'mcq_jan27_p3_resstatus_01',
+    subjectId: 'p3_tax',
+    chapterId: 'res_status',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Section 6(1), Income-tax Act, 1961 - Residential Status of an Individual',
+    questionText: 'Ms. Nisha, an Indian citizen, leaves India on 1 October 2025 to take up employment outside India. She was physically present in India for 183 days during the previous year 2025-26. Based on the basic residence test under Section 6(1), what is her residential status for AY 2026-27?',
+    options: [
+      { id: 'a', text: 'Non-resident, because she left India during the previous year' },
+      { id: 'b', text: 'Resident, because her stay in India is at least 182 days' },
+      { id: 'c', text: 'Resident only if she stayed in India for 365 days in the previous year' },
+      { id: 'd', text: 'Residential status cannot be determined from days of stay' }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'For an Indian citizen leaving India during the previous year for employment outside India, the relevant basic threshold is 182 days, not the general 60-day alternative.',
+    explanation: 'An Indian citizen leaving India during the previous year for employment outside India is covered by the exception in Section 6(1). The relevant basic condition is stay in India for 182 days or more. Ms. Nisha stayed for 183 days and is therefore resident under the basic test for AY 2026-27. The additional ROR/RNOR tests must be considered separately.'
+  },
 ];
 
 export const DESCRIPTIVE_DATABASE: DescriptiveQuestion[] = [
