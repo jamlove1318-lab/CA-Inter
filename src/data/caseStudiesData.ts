@@ -22,7 +22,7 @@ During the Financial Year 2023-24, the following transactions and corporate even
 
 2. Corporate Actions & Meetings:
    - The company held its Annual General Meeting (AGM) on 28th September 2023. Notice of AGM was emailed on 8th September 2023 (19 clear days before meeting). 92% of the members entitled to vote gave consent in writing for calling AGM at shorter notice.
-   - The Board approved a CSR policy and earmarked funds for setting up an organic farming skill center (an ongoing project with a 3-year execution timeline). The amount budgeted was ₹ 15 Lakhs, but by 31st March 2024, only ₹ 6 Lakhs was actually disbursed.
+   - The Board approved a CSR policy and earmarked funds for setting up an organic farming skill center (an ongoing project with a 3-year execution timeline). The statutory CSR obligation of ₹ 12.67 Lakhs was approved for the ongoing project, but by 31st March 2024, only ₹ 6 Lakhs was actually spent.
 
 3. Tax & GST Matters:
    - The company paid ₹ 12 Lakhs as sitting fees and commission to its independent non-executive directors. The company accountant was uncertain whether GST is applicable under Reverse Charge Mechanism (RCM) or Forward Charge.
@@ -84,12 +84,12 @@ During the Financial Year 2023-24, the following transactions and corporate even
         icaiReference: 'Section 135(5) & 135(6) Companies Act, 2013',
         questionText: `With reference to the organic farming ongoing project:
 (i) Compute the exact statutory CSR liability of Apex Agrochem Ltd for FY 2023-24 based on its 3-year net profits.
-(ii) Explain the statutory procedure and timeline the company must follow for the unspent CSR amount of ₹ 9 Lakhs (budgeted ₹ 15 Lakhs minus ₹ 6 Lakhs spent) as of 31st March 2024 under Section 135(6).`,
+(ii) Explain the statutory procedure and timeline the company must follow for the unspent statutory CSR amount of ₹ 6.67 Lakhs (₹ 12.67 Lakhs obligation minus ₹ 6 Lakhs spent) as of 31st March 2024 under Section 135(6).`,
         rubrics: [
           {
             step: 'Computation of Statutory CSR Obligation',
             marks: 2,
-            expectedKeywords: ['Average Net Profit: (8.5 + 6.5 + 4.0)/3 = ₹ 6.33 Crores', '2% of ₹ 6.33 Cr = ₹ 12.67 Lakhs'],
+            expectedKeywords: ['Average Net Profit: (8.5 + 6.5 + 4.0)/3 = ₹ 6.33 Crores', '2% of ₹ 6.33 Cr = ₹ 12.67 Lakhs', 'Unspent statutory obligation = ₹ 6.67 Lakhs'],
             description: 'Average profit = 19.0 / 3 = ₹ 6.333 Crores. 2% = ₹ 12.67 Lakhs.'
           },
           {
@@ -115,11 +115,11 @@ Total Net Profit = ₹ 19.00 Crores
 Average Net Profit = ₹ 19.00 Cr / 3 = ₹ 6.333 Crores.
 
 Minimum Statutory CSR Obligation (2% of Average Net Profit) = 2% × ₹ 6.333 Crores = ₹ 0.1267 Crores = ₹ 12.67 Lakhs.
-(The company budgeted ₹ 15 Lakhs, which is higher than the statutory minimum of ₹ 12.67 Lakhs).
+The Board approved the statutory obligation of ₹ 12.67 Lakhs for the ongoing project.
 
 (ii) Statutory Compliance for Unspent Amount [Section 135(6)]:
 As the organic farming skill center is an "ongoing project":
-1. The unspent amount (Statutory unspent = ₹ 12.67L - ₹ 6L = ₹ 6.67 Lakhs, or budgeted unspent ₹ 9 Lakhs) must be transferred to a special bank account opened in any scheduled bank called "Unspent Corporate Social Responsibility Account".
+1. The unspent statutory CSR obligation = ₹ 12.67 Lakhs - ₹ 6 Lakhs spent = ₹ 6.67 Lakhs. This amount must be transferred to a special bank account opened in any scheduled bank called "Unspent Corporate Social Responsibility Account".
 2. Time limit: Within 30 days from the closure of the financial year (i.e., on or before 30th April 2024).
 3. Utilization: The funds in this account must be utilized exclusively for the ongoing project within a period of 3 financial years from the date of transfer (i.e., by 31st March 2027).
 4. Failure to spend: If the company fails to spend the amount within the said 3 financial years, the remaining unspent balance must be transferred to a Fund specified in Schedule VII (such as Prime Minister's National Relief Fund or PM CARES Fund) within 30 days from the date of completion of the third financial year.`
@@ -375,16 +375,16 @@ Revised Operating Profit (EBIT) = Current Domestic EBIT (₹ 3,15,00,000) + Expo
     totalMarks: 15,
     scenarioText: `Zenith Infotech Pvt Ltd is an Indian software consultancy company headquartered in Bengaluru.
 
-Key events during the financial year 2023-24 (AY 2024-25):
+Key events during the financial year 2025-26 (AY 2026-27):
 1. Transfer of Commercial Property & Section 50C:
-   - On 15th October 2023, Zenith Infotech sold an office building in Whitefield for ₹ 3.5 Crores.
-   - The agreement to sell was entered on 1st March 2023 with an advance of ₹ 30 Lakhs received via account payee bank draft.
-   - Stamp Duty Value (SDV) on 1st March 2023 was ₹ 3.7 Crores.
-   - SDV on registration date (15th October 2023) was ₹ 4.1 Crores.
-   - The company's tax consultant is debating whether SDV of March 2023 or October 2023 applies.
+   - On 15th October 2025, Zenith Infotech sold an office building in Whitefield for ₹ 3.5 Crores.
+   - The agreement to sell was entered on 1st March 2025 with an advance of ₹ 30 Lakhs received via account payee bank draft.
+   - Stamp Duty Value (SDV) on 1st March 2025 was ₹ 3.7 Crores.
+   - SDV on registration date (15th October 2025) was ₹ 4.1 Crores.
+   - The company's tax consultant is debating whether SDV of March 2025 or October 2025 applies.
 
 2. Director Meetings & Compliance under Companies Act:
-   - The company has 4 directors. A Board meeting was convened on 20th November 2023. Notice of meeting was given only 3 days prior. 
+   - The company has 4 directors. An urgent Board meeting was convened on 20th November 2025. Notice of meeting was given only 3 days prior. The company has an independent director, Ms. Nair, who attended the meeting in person. 
    - Director Mr. Alok was in the US and attended via video-conferencing.
    - Another director, Mr. Raman, has not filed his annual financial returns and statements for 3 consecutive financial years in another private company where he is also a director.`,
     mcqs: [
@@ -442,16 +442,16 @@ Key events during the financial year 2023-24 (AY 2024-25):
         marks: 6,
         difficulty: 'Examiner Favorite',
         icaiReference: 'Section 173(3) Board Meeting at Shorter Notice & Video Conferencing Rules',
-        questionText: `Examine the legal validity of the Board Meeting of Zenith Infotech Pvt Ltd held on 20th November 2023 with reference to:
+        questionText: `Examine the legal validity of the Board Meeting of Zenith Infotech Pvt Ltd held on 20th November 2025 with reference to:
 (i) Calling the Board meeting with only 3 days notice under Section 173(3).
 (ii) Attendance of Director Mr. Alok via video conferencing and requirements for valid quorum under Section 174 and Rule 3 of Companies (Meetings of Board and its Powers) Rules, 2014.`,
         rubrics: [
           {
             step: 'Provisions regarding Notice of Board Meeting under Section 173(3)',
             marks: 3,
-            expectedKeywords: ['Section 173(3)', 'Not less than 7 days notice in writing', 'Shorter notice valid if at least one Independent Director is present', 'Private company or ratification by majority'],
+            expectedKeywords: ['Section 173(3)', 'Not less than 7 days notice in writing', 'Shorter notice valid if at least one Independent Director is present', 'Urgent business and presence of at least one independent director, if any'],
             mandatoryCitations: ['Section 173(3)'],
-            description: 'State that statutory notice is 7 days. Shorter notice is permissible to transact urgent business if at least 1 independent director is present, or if ratified by majority of directors.'
+            description: 'State that statutory notice is 7 days. Shorter notice is permissible for urgent business if at least one independent director, if any, is present. If no independent director is present, decisions must be circulated to all directors and are final only on ratification by at least one independent director, if any.'
           },
           {
             step: 'Participation via Video Conferencing & Quorum Validity',
@@ -464,8 +464,8 @@ Key events during the financial year 2023-24 (AY 2024-25):
         suggestedAnswer: `(i) Validity of Shorter Notice for Board Meeting [Section 173(3)]:
 1. General Statutory Rule: As per Section 173(3) of the Companies Act, 2013, a meeting of the Board shall be called by giving not less than seven (7) days notice in writing to every director at his registered address by hand delivery, post, or electronic means.
 2. Shorter Notice Exception: A Board meeting may be called at shorter notice to transact urgent business subject to the condition that at least one independent director, if any, shall be present at the meeting.
-3. In the case of a private company (which does not require independent directors), or where no independent director is present, decisions taken at such a shorter notice meeting shall be circulated to all directors and shall be final only on ratification by at least one independent director or majority of directors.
-Hence, the meeting called at 3 days notice is valid subject to ratification by majority of directors.
+3. If no independent director is present at the shorter-notice meeting, the decisions must be circulated to all directors and shall be final only on ratification by at least one independent director, if any. Section 173(3) does not provide for ratification by a majority of directors.
+Here, the meeting was called for urgent business and an independent director was present; therefore, the shorter notice condition under Section 173(3) is satisfied.
 
 (ii) Participation via Video Conferencing and Quorum [Section 173(2) & 174]:
 1. Under Section 173(2) read with Rule 3 of Companies (Meetings of Board and its Powers) Rules, 2014, directors may participate in Board meetings in person or through video conferencing or other audio-visual means capable of recording and recognizing the participation.

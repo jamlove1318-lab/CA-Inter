@@ -16,15 +16,18 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 - Updated the related Section 50C and Section 40(a)(ia) scenario dates to FY 2025-26 / AY 2026-27.
 - Removed the modal's false claim that the current template engine supplies an infinite number of verified ICAI questions.
 - Prevented chapter-filtered practice from injecting questions from unrelated chapters. Intermediate and hard MCQ filters now stay on curated questions until the generated templates have reliable difficulty tags; beginner and mixed practice can use the template generator.
-- Corrected the mock exam label so it no longer claims to be a complete 100-mark ICAI paper, and removed MCQs from Paper 4 (Costing), which is descriptive-only in the current paper configuration.
+- Corrected the mock exam label so it no longer claims to be a complete 100-mark ICAI paper. Paper 4's incorrect zero-MCQ configuration was subsequently corrected in the follow-up Paper 4 patch.
 - Added regression checks for four distinct descriptive blueprints per paper and the AY 2026-27 Section 115BAC template.
 
 ## Static bank coverage measured during the audit
-- The static bank currently contains 57 MCQs and 7 descriptive questions across 70 listed syllabus chapters (12 / 13 / 14 / 11 / 9 / 11 chapters by paper). Paper-level MCQ counts are 9 / 13 / 11 / 6 / 10 / 8; descriptive counts are 1 / 2 / 1 / 1 / 1 / 1.
+- The static bank now contains 67 MCQs and 14 descriptive questions across 70 listed syllabus chapters. Paper-level MCQ counts are 11 / 14 / 13 / 8 / 12 / 9; descriptive counts are 2 / 3 / 2 / 3 / 2 / 2.
 - There are 4 integrated case studies in the current case-study database.
-- After correcting mismatched chapter IDs, the static bank plus dynamic generator templates currently map to 55 of the 70 listed chapters. Fifteen chapters still have no mapped static or dynamic template: AS 22/29 (taxes/provisions), Consolidated Financial Statements, preliminary company law, registration of charges, income from other sources/clubbing, Chapter VI-A deductions, GST exemptions, cost sheet, service costing, budgetary control, automated audit environment, audit of financial-statement items, special audits, FM capital structure, and SM introduction.
+- The question-coverage audit initially identified 15 missing chapters; adding original January 2027 practice questions for those chapters exposed two further gaps that were absent from the earlier manual list: AS framework and residential status. Both are now covered as well. The new additions comprise 10 MCQs and 7 descriptive questions in this phase, and the automated coverage assertion checks every syllabus chapter against static questions, case-study questions and generated blueprints.
 - All static and generated MCQ/descriptive chapter IDs are now checked against the canonical syllabus chapter list. Chapter-specific MCQ practice no longer inserts unrelated questions; where no curated question exists, it directs the learner to mixed practice instead.
 - This remains far too sparse for full-syllabus exam preparation. It explains why users exhaust curated questions quickly and encounter the same small set of generator templates.
+
+## Additional paper-pattern correction\n- Corrected Paper 4 Costing metadata from 0 MCQ / 100 descriptive to 30 MCQ / 70 descriptive, consistent with ICAI's published new-scheme pattern for all six Intermediate papers. The practice mock sampler now includes MCQs for Paper 4 as well. The sampler still does not reproduce a full 100-mark ICAI paper or guarantee that all its MCQs are case-scenario based.\n\n## Additional content-quality correction
+- Fixed an internal contradiction in the integrated CSR case: the statutory obligation is ₹12.67 lakh and ₹6 lakh was spent, so the unspent statutory obligation is ₹6.67 lakh. The prior prompt mixed that statutory amount with a ₹15 lakh voluntary budget and presented both ₹6.67 lakh and ₹9 lakh as possible unspent amounts. A regression test now guards against the contradiction.
 
 ## Findings that remain open
 - The app is still a deterministic template-and-variation engine, not an AI question-generation service. It cannot honestly guarantee infinitely many unique, independently validated questions.

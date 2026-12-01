@@ -57,20 +57,62 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
 }
 
-// 3. Audit that every static and generated question maps to a real syllabus chapter.
-console.log('\\n3. Auditing question-to-chapter mapping...');
+// 3. Audit case-study arithmetic and internal consistency.
+console.log('\\n3. Auditing case-study computations...');
+const csrCase = CASE_STUDIES_DATABASE.find(item => item.id === 'case_01_law_tax');
+assert(Boolean(csrCase), 'CSR integrated case study exists');
+assert(Boolean(csrCase?.descriptiveQuestions[0].questionText.includes('₹ 6.67 Lakhs')), 'CSR case asks for the correct unspent statutory obligation');
+assert(!Boolean(csrCase?.descriptiveQuestions[0].questionText.includes('₹ 9 Lakhs')), 'CSR case does not confuse voluntary budget with statutory obligation');
+assert(Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('₹ 6.67 Lakhs')), 'CSR model answer computes statutory unspent obligation');
+assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('or budgeted unspent ₹ 9 Lakhs')), 'CSR model answer contains no conflicting alternative amount');
+assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('budgeted ₹ 15 Lakhs')), 'CSR model answer does not refer to a budget absent from the scenario');
+
+// 4. Audit current Taxation and Companies Act case-study applicability.
+console.log('\\n4. Auditing integrated case-study legal facts...');
+const integratedTaxLawCase = CASE_STUDIES_DATABASE.find(item => item.id === 'case_04_tax_law');
+assert(Boolean(integratedTaxLawCase?.scenarioText.includes('financial year 2025-26 (AY 2026-27)')), 'Integrated Tax/Law case uses January 2027 assessment-year context');
+assert(!Boolean(integratedTaxLawCase?.scenarioText.includes('March 2023') || integratedTaxLawCase?.scenarioText.includes('October 2023')), 'Integrated Tax/Law case contains no stale 2023 property dates');
+assert(Boolean(integratedTaxLawCase?.scenarioText.includes('independent director, Ms. Nair')), 'Shorter-notice Board meeting facts identify the independent director present');
+assert(Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('Section 173(3)')), 'Board meeting answer cites Section 173(3)');
+assert(Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('ratification by at least one independent director')), 'Board meeting answer states the statutory ratification condition');
+assert(!Boolean(integratedTaxLawCase?.descriptiveQuestions[0].suggestedAnswer.includes('ratification by majority of directors')), 'Board meeting answer does not invent majority ratification');
+
+ // 5. Audit official CA Intermediate paper mark split.
+console.log('\\n5. Auditing CA Intermediate paper mark split...');
+for (const subject of CA_INTER_SUBJECTS) {
+  assert(subject.mcqMarks === 30, `${subject.code} includes 30 marks of MCQs`);
+  assert(subject.descriptiveMarks === 70, `${subject.code} includes 70 descriptive marks`);
+  assert(subject.mcqMarks + subject.descriptiveMarks === 100, `${subject.code} totals 100 marks`);
+}
+const costingSample = QuestionGeneratorService.generateDynamicMcq('p4_costing');
+assert(costingSample.subjectId === 'p4_costing', 'Paper 4 dynamic MCQ generator returns Costing questions');
+
+ // 6. Audit that every static and generated question maps to a real syllabus chapter.
+console.log('\\n6. Auditing question-to-chapter mapping...');
 const validChapterKeys = new Set(CA_INTER_SUBJECTS.flatMap(subject => subject.chapters.map(chapter => subject.id + ':' + chapter.id)));
+const coveredChapterKeys = new Set<string>();
+const allCuratedQuestions = [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE, ...CASE_STUDIES_DATABASE.flatMap(item => [item, ...item.mcqs, ...item.descriptiveQuestions])];
+for (const question of allCuratedQuestions) coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
 for (const question of [...MCQS_DATABASE, ...DESCRIPTIVE_DATABASE]) {
   assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Static question ${question.id} maps to a listed syllabus chapter`);
+  coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
 }
 for (const subject of CA_INTER_SUBJECTS) {
   for (let i = 0; i < 25; i++) {
     const question = QuestionGeneratorService.generateDynamicMcq(subject.id);
     assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Generated MCQ ${question.id} maps to a listed chapter`);
+    coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
   }
   for (let i = 0; i < 8; i++) {
     const question = QuestionGeneratorService.generateDynamicDescriptiveQuestion(subject.id);
     assert(validChapterKeys.has(question.subjectId + ':' + question.chapterId), `Generated descriptive ${question.id} maps to a listed chapter`);
+    coveredChapterKeys.add(question.subjectId + ':' + question.chapterId);
+  }
+}
+for (const subject of CA_INTER_SUBJECTS) {
+  for (const chapter of subject.chapters) {
+    const key = subject.id + ':' + chapter.id;
+    assert(coveredChapterKeys.has(key), `Syllabus chapter has at least one curated, case-study or generated question blueprint: ${key}`);
   }
 }
 
