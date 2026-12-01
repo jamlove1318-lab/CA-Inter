@@ -2,6 +2,7 @@ import { MCQS_DATABASE, DESCRIPTIVE_DATABASE } from '../src/data/questionsData';
 import { CASE_STUDIES_DATABASE } from '../src/data/caseStudiesData';
 import { CA_INTER_SUBJECTS } from '../src/data/subjectsData';
 import { SECTIONS_AND_STANDARDS } from '../src/data/sectionsAndStandardsData';
+import { PAST_PAPERS_VAULT } from '../src/data/pastPapersData';
 import { QuestionGeneratorService } from '../src/services/questionGeneratorService';
 import { EvaluatorService } from '../src/services/evaluatorService';
 import { shuffleMcqOptions } from '../src/utils/mcqUtils';
@@ -55,6 +56,31 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.questionText && d.questionText.length > 15), `Descriptive ${d.id} has questionText`);
   assert(Boolean(d.suggestedAnswer && d.suggestedAnswer.length > 20), `Descriptive ${d.id} has suggestedAnswer`);
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
+}
+
+}
+
+// 2A. Paper 5 / Paper 6 academic-content and source-catalog quality gates.
+console.log('\n2A. Auditing Paper 5 and Paper 6 answer quality and source provenance...');
+const paper56Mcqs = MCQS_DATABASE.filter(q => q.subjectId === 'p5_audit' || q.subjectId === 'p6_fm_sm');
+const paper56Descriptives = DESCRIPTIVE_DATABASE.filter(q => q.subjectId === 'p5_audit' || q.subjectId === 'p6_fm_sm');
+assert(paper56Mcqs.length >= 80, `Paper 5/6 MCQ bank has broad curated coverage (count=${paper56Mcqs.length})`);
+assert(paper56Descriptives.length >= 30, `Paper 5/6 descriptive bank has broad curated coverage (count=${paper56Descriptives.length})`);
+for (const q of paper56Mcqs) {
+  assert(q.options.length === 4, `Paper 5/6 MCQ ${q.id} has exactly four options`);
+  assert(q.marks === 2, `Paper 5/6 bank MCQ ${q.id} has the standard two-mark source value`);
+  assert(Boolean(q.icaiReference && q.explanation && q.trapNote), `Paper 5/6 MCQ ${q.id} has a syllabus reference, explanation and trap note`);
+}
+for (const q of paper56Descriptives) {
+  const rubricMarks = q.rubrics.reduce((sum, rubric) => sum + rubric.marks, 0);
+  assert(rubricMarks === q.marks, `Paper 5/6 descriptive ${q.id} rubric marks total ${q.marks} (found ${rubricMarks})`);
+  assert(Boolean(q.suggestedAnswer && q.icaiReference), `Paper 5/6 descriptive ${q.id} has a model answer and syllabus reference`);
+}
+const officialPaper56Sources = PAST_PAPERS_VAULT.filter(p => p.sourceUrl);
+assert(officialPaper56Sources.length >= 18, `Official Paper 5/6 source catalogue includes 16 new-scheme PYQs and both Jan 2027 RTPs (found ${officialPaper56Sources.length})`);
+for (const paper of officialPaper56Sources) {
+  assert(paper.sourceUrl?.startsWith('https://resource.cdn.icai.org/'), `Official source ${paper.id} links to the ICAI CDN`);
+  assert(paper.questionIds.length === 0 && Boolean(paper.sourceStatus), `Source-only entry ${paper.id} is not falsely marked as extracted into the app`);
 }
 
 // 3. Audit case-study arithmetic and internal consistency.
