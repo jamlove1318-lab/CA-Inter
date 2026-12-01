@@ -102,7 +102,7 @@ const collectUniqueDescriptiveSources = (
 };
 
 export const ExamSimulator: React.FC = () => {
-  const [selectedSubjectId, setSelectedSubjectId] = React.useState<string>(CA_INTER_SUBJECTS[1].id); // Law
+  const [selectedSubjectId, setSelectedSubjectId] = React.useState<string>('p5_audit'); // January 2027 focus: Paper 5
   const [examStarted, setExamStarted] = React.useState<boolean>(false);
   const [isReadingTime, setIsReadingTime] = React.useState<boolean>(false);
   const [readingSecondsLeft, setReadingSecondsLeft] = React.useState<number>(15 * 60); // 15 mins
@@ -283,7 +283,7 @@ export const ExamSimulator: React.FC = () => {
               CA INTERMEDIATE PRACTICE MOCK
             </h1>
             <p className="text-xs text-slate-400 font-mono">
-              Timed practice sampler • 3 hours • not yet a full ICAI-format paper
+              Paper 5 / Paper 6 full-format mock • 100 marks • 3 hours
             </p>
           </div>
 
@@ -295,7 +295,7 @@ export const ExamSimulator: React.FC = () => {
                 onChange={(e) => setSelectedSubjectId(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 text-slate-100 text-sm rounded-xl p-3 focus:outline-none focus:border-blue-500 font-medium"
               >
-                {CA_INTER_SUBJECTS.map((s) => (
+                {CA_INTER_SUBJECTS.filter(s => s.id === 'p5_audit' || s.id === 'p6_fm_sm').map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.code}: {s.title} ({s.group})
                   </option>
