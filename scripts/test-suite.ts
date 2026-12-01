@@ -63,7 +63,7 @@ const taxSalaryMcq = MCQS_DATABASE.find(q => q.id === 'mcq_p3_01');
 assert(Boolean(taxSalaryMcq?.questionText.includes('AY 2026-27')), 'Static Section 115BAC salary MCQ is aligned to AY 2026-27');
 const taxMarginalMcq = MCQS_DATABASE.find(q => q.id === 'mcq_p3_adv_marginal_relief');
 assert(Boolean(taxMarginalMcq?.questionText.includes('₹ 12,15,000') && taxMarginalMcq.questionText.includes('AY 2026-27')), 'Static marginal-relief MCQ uses the AY 2026-27 ₹12 lakh threshold');
-const taxMarginalCorrect = taxMarginalMcq?.options.find(o => o.id === taxMarginalMcq.correctOptionId);
+const taxMarginalCorrect = taxMarginalMcq ? taxMarginalMcq.options.find(o => o.id === taxMarginalMcq.correctOptionId) : undefined;
 assert(Boolean(taxMarginalCorrect?.text.includes('₹ 15,000')), 'Static marginal-relief MCQ answer is capped at income above ₹12 lakh');
 const taxCapitalGains = DESCRIPTIVE_DATABASE.find(q => q.id === 'desc_p3_capgains_01');
 assert(Boolean(taxCapitalGains?.questionText.includes('AY 2026-27') && taxCapitalGains.questionText.includes('FY 2025-26')), 'Static capital-gains descriptive question uses the January 2027 year');
