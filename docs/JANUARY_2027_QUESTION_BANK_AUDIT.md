@@ -15,6 +15,8 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 - Updated the Section 115BAC salary-computation descriptive template and added a Section 115BAC slab-rate MCQ using AY 2026-27 new-regime slab rates (Finance Act 2025), standard deduction, Chapter VI-A treatment, and 4% cess.
 - Updated the related Section 50C and Section 40(a)(ia) scenario dates to FY 2025-26 / AY 2026-27.
 - Removed the modal's false claim that the current template engine supplies an infinite number of verified ICAI questions.
+- Prevented chapter-filtered practice from injecting questions from unrelated chapters. Intermediate and hard MCQ filters now stay on curated questions until the generated templates have reliable difficulty tags; beginner and mixed practice can use the template generator.
+- Corrected the mock exam label so it no longer claims to be a complete 100-mark ICAI paper, and removed MCQs from Paper 4 (Costing), which is descriptive-only in the current paper configuration.
 - Added regression checks for four distinct descriptive blueprints per paper and the AY 2026-27 Section 115BAC template.
 
 ## Static bank coverage measured during the audit
@@ -26,6 +28,7 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 - The app is still a deterministic template-and-variation engine, not an AI question-generation service. It cannot honestly guarantee infinitely many unique, independently validated questions.
 - The descriptive engine still has only four base blueprints per paper. Rotation prevents premature repeats; it does not create broad chapter-level coverage.
 - The static question bank and all remaining Taxation MCQ/descriptive templates require a full January 2027 applicability review against ICAI study material, statutory updates, RTPs, and MTPs. Updating an assessment-year label alone is not legal validation.
+- The mock simulator still assembles only five MCQs and three descriptive questions for most papers (three descriptive questions for Paper 4). It is a timed practice sampler, not a full 100-mark paper. A paper-wise 100-mark blueprint and full question selection logic are still needed.
 - MCQ question formats, assertion-reason, multiple-statement, case-scenario, practical, and full-paper blueprint coverage need to be expanded and independently validated. Existing coverage is not yet complete.
 
 ## Verification status
