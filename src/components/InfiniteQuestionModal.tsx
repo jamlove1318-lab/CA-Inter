@@ -49,8 +49,8 @@ export const InfiniteQuestionModal: React.FC<InfiniteQuestionModalProps> = ({
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-white text-lg">Unlimited Dynamic ICAI Question Generator</h3>
-              <p className="text-xs text-slate-400">Algorithmic question synthesis with unique values, model solutions & rubrics</p>
+              <h3 className="font-extrabold text-white text-lg">ICAI-Style Question Generator</h3>
+              <p className="text-xs text-slate-400">Rotates available question blueprints and varies numerical facts where supported.</p>
             </div>
           </div>
           <button
@@ -95,7 +95,7 @@ export const InfiniteQuestionModal: React.FC<InfiniteQuestionModalProps> = ({
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  <span>Generate Brand New Question</span>
+                  <span>Generate Practice Question</span>
                 </>
               )}
             </button>
@@ -139,7 +139,7 @@ export const InfiniteQuestionModal: React.FC<InfiniteQuestionModalProps> = ({
                 <Sparkles className="w-6 h-6" />
               </div>
               <p className="text-sm font-medium text-slate-300">
-                Click "Generate Brand New Question" to create an infinite supply of fresh ICAI variations!
+                Generate a practice question from the available blueprints. Template coverage is finite; numerical variation does not make each question independently ICAI-verified.
               </p>
             </div>
           )}
