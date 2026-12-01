@@ -529,7 +529,7 @@ At year end, the Recoverable Amount of the CGU is assessed at ₹ ${recAmt} Lakh
       {
         id: `dyn_acc_sch3_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p1_adv_acc',
-        chapterId: 'company_accounts_buyback',
+        chapterId: 'company_fs',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Schedule III Operating Cycle & Current Classification',
@@ -1042,7 +1042,7 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
       {
         id: `dyn_law_heydon_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p2_law',
-        chapterId: 'general_clauses_interpretation',
+        chapterId: 'interpretation',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Heydon’s Case (Mischief Rule of Interpretation)',
@@ -1406,7 +1406,7 @@ Up to what aggregate limit can the Board of Directors advance loans or make inve
       {
         id: `dyn_tax_44ad_dig_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p3_tax',
-        chapterId: 'pgbp_deductions',
+        chapterId: 'pgbp',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Section 44AD Enhanced ₹ 3 Cr Threshold & Deemed Profit',
@@ -1433,7 +1433,7 @@ Is he eligible for Section 44AD, and what is the minimum statutory presumptive p
       {
         id: `dyn_tax_194q_prio_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p3_tax',
-        chapterId: 'pgbp_deductions',
+        chapterId: 'tds_tcs_advance',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Section 194Q TDS vs Section 206C(1H) TCS Precedence',
@@ -1956,7 +1956,7 @@ Is he eligible for Section 44AD, and what is the minimum statutory presumptive p
       {
         id: `dyn_cost_joint_further_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p4_costing',
-        chapterId: 'job_batch_costing',
+        chapterId: 'job_contract',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Joint Products Further Processing Rule',
@@ -1982,7 +1982,7 @@ Is he eligible for Section 44AD, and what is the minimum statutory presumptive p
       {
         id: `dyn_cost_abc_hier_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p4_costing',
-        chapterId: 'activity_based_costing',
+        chapterId: 'abc_costing',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: ABC Cost Hierarchy Categorization',
@@ -2342,7 +2342,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_audit_143_12_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p5_audit',
-        chapterId: 'fraud_responsibilities',
+        chapterId: 'company_audit',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Section 143(12) Reporting of Fraud to Central Govt',
@@ -2775,7 +2775,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_fm_sens_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p6_fm_sm',
-        chapterId: 'fm_capital_budgeting',
+        chapterId: 'fm_cap_budgeting',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Sensitivity Analysis in Capital Budgeting',
@@ -2807,7 +2807,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_fm_wacc_capm_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p6_fm_sm',
-        chapterId: 'fm_cost_of_capital',
+        chapterId: 'fm_cost_capital',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: CAPM Cost of Equity with Market Risk Premium Trap',
@@ -2913,7 +2913,7 @@ Selling price is ₹ 60 and variable cost is ₹ 35 per unit. What is the Shut-D
       {
         id: `dyn_sm_vchain_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
         subjectId: 'p6_fm_sm',
-        chapterId: 'sm_strategic_analysis',
+        chapterId: 'sm_analysis',
         type: 'mcq',
         importance: 'HIGH',
         source: 'ICAI Exam Style: Michael Porter Value Chain Classification',
@@ -3566,7 +3566,7 @@ Required:
     return {
       id: `dyn_desc_buyback_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p1_adv_acc',
-      chapterId: 'company_accounts_buyback',
+      chapterId: 'buyback',
       type: 'descriptive',
       importance: 'HIGH',
       source: 'ICAI Exam Style: Section 68 Buy-Back of Shares Tests',
@@ -3652,7 +3652,7 @@ Nominal value of 1,83,333 shares @ ₹ 10 = ₹ 18,33,330 must be transferred to
     return {
       id: `dyn_desc_as20_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p1_adv_acc',
-      chapterId: 'as_revenue_eps',
+      chapterId: 'as_leases_eps',
       type: 'descriptive',
       importance: 'HIGH',
       source: 'ICAI Exam Style: AS 20 Basic & Diluted EPS with Bonus Issue',
@@ -3835,7 +3835,7 @@ Case 3: If in Case 1, the brother held shares of face value ₹ 1,20,000, state 
     return {
       id: `dyn_desc_sec42_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p2_law',
-      chapterId: 'prospectus_allotment',
+      chapterId: 'prospectus_allot',
       type: 'descriptive',
       importance: 'HIGH',
       source: 'ICAI Exam Style: Section 42 Private Placement Norms',
@@ -3900,7 +3900,7 @@ Explain the following statutory requirements under Section 42 of the Companies A
     return {
       id: `dyn_desc_sec50c_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p3_tax',
-      chapterId: 'cap_gains',
+      chapterId: 'capital_gains',
       type: 'descriptive',
       importance: 'HIGH',
       source: 'ICAI Exam Style: Section 50C Full Value of Consideration & 110% Tolerance Limit',
@@ -4028,7 +4028,7 @@ Determine the admissibility or inadmissibility of Input Tax Credit (ITC) for eac
     return {
       id: `dyn_desc_sec40a_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p3_tax',
-      chapterId: 'pgbp_deductions',
+      chapterId: 'pgbp',
       type: 'descriptive',
       importance: 'HIGH',
       source: 'ICAI Exam Style: Section 40(a)(ia) 30% Disallowance for TDS Default',
@@ -4234,7 +4234,7 @@ Prepare the Statement of Equivalent Production under the FIFO Method, showing eq
     return {
       id: `dyn_desc_abc_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p4_costing',
-      chapterId: 'activity_based_costing',
+      chapterId: 'abc_costing',
       type: 'descriptive',
       importance: 'HIGH',
       source: 'ICAI Exam Style: Activity-Based Costing vs Traditional Costing',
@@ -4418,7 +4418,7 @@ Only if it is not possible to obtain sufficient appropriate audit evidence by pe
     return {
       id: `dyn_desc_sa240_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p5_audit',
-      chapterId: 'fraud_responsibilities',
+      chapterId: 'risk_assessment',
       type: 'descriptive',
       importance: 'HIGH',
       source: "ICAI Exam Style: SA 240 Fraud Triangle & Management Override of Controls",
@@ -4624,7 +4624,7 @@ Net Working Capital = Total Current Assets (A) - Total Current Liabilities (B)
     return {
       id: `dyn_desc_sm_ansoff_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
       subjectId: 'p6_fm_sm',
-      chapterId: 'sm_strategic_mgmt',
+      chapterId: 'sm_choices',
       type: 'descriptive',
       importance: 'HIGH',
       source: "ICAI Exam Style: Ansoff's Product-Market Growth Matrix",
@@ -4813,7 +4813,7 @@ For the financial year 2023-24, the following transactions and corporate events 
         {
           id: `cs_dyn_desc2_${Date.now()}`,
           subjectId: 'p3_tax',
-          chapterId: 'cap_gains',
+          chapterId: 'capital_gains',
           type: 'descriptive',
           importance: 'HIGH',
           source: 'Case Scenario Q4 (5 Marks Descriptive)',
