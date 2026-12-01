@@ -19,7 +19,7 @@ import { QuestionGeneratorService } from '../services/questionGeneratorService';
 import { EvaluatorService } from '../services/evaluatorService';
 import { AudioService } from '../services/audioService';
 import { shuffleMcqOptions } from '../utils/mcqUtils';
-import { DescriptiveQuestion, McqQuestion, EvaluationRubric } from '../types/question';
+import { DescriptiveQuestion, EvaluationRubric } from '../types/question';
 
 
 const shuffleItems = <T,>(items: T[]): T[] => {
@@ -70,9 +70,9 @@ const composeExamQuestion = (
     type: 'descriptive',
     marks: targetMarks,
     source: 'Original ICAI-pattern mock paper composite; independently authored practice material',
-    questionText: sources.map((question, index) =>
+    questionText: `${questionNumber}\n\n${sources.map((question, index) =>
       `Part ${String.fromCharCode(65 + index)} (${partMarks[index]} marks)\n${question.questionText}`
-    ).join('\n\n'),
+    ).join('\n\n')}`,
     suggestedAnswer: sources.map((question, index) =>
       `PART ${String.fromCharCode(65 + index)} — MODEL ANSWER\n${question.suggestedAnswer}`
     ).join('\n\n'),
