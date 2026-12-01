@@ -424,7 +424,6 @@ export const PAPER56_EXTRA_MCQS: McqQuestion[] = [
     correctOptionId: 'd',
     trapNote: 'The four perspectives are financial, customer, internal business processes, and learning and growth.',
     explanation: 'The traditional Balanced Scorecard contains financial, customer, internal business process, and learning and growth perspectives. Statutory audit compliance is not a separate traditional perspective, although compliance measures may be included within relevant objectives.'
-  }
   },
   {
     id: 'p5x_mcq_materiality_01', subjectId: 'p5_audit', chapterId: 'audit_strategy', type: 'mcq', importance: 'HIGH',
