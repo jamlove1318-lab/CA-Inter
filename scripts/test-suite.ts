@@ -137,6 +137,26 @@ for (const question of [...paper5Mcqs, ...paper6Mcqs]) {
 }
 assert(paper5Mcqs.length >= 40, `Paper 5 has at least 40 curated MCQs (found ${paper5Mcqs.length})`);
 assert(paper6Mcqs.length >= 40, `Paper 6 has at least 40 curated MCQs across FM and SM (found ${paper6Mcqs.length})`);
+
+const paper5Descriptives = DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit');
+const paper6Descriptives = DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
+const normalizedStem = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+assert(new Set(paper5Mcqs.map(question => normalizedStem(question.questionText))).size === paper5Mcqs.length, 'Paper 5 curated MCQ stems are not exact duplicates');
+assert(new Set(paper6Mcqs.map(question => normalizedStem(question.questionText))).size === paper6Mcqs.length, 'Paper 6 curated MCQ stems are not exact duplicates');
+assert(new Set(paper5Descriptives.map(question => normalizedStem(question.questionText))).size === paper5Descriptives.length, 'Paper 5 curated descriptive stems are not exact duplicates');
+assert(new Set(paper6Descriptives.map(question => normalizedStem(question.questionText))).size === paper6Descriptives.length, 'Paper 6 curated descriptive stems are not exact duplicates');
+for (const question of [...paper5Mcqs, ...paper6Mcqs]) {
+  assert(question.options.some(option => option.id === question.correctOptionId), `Target MCQ ${question.id} has a valid answer key`);
+  assert(question.source.toLowerCase().includes('original') || question.source.toLowerCase().includes('icai'), `Target MCQ ${question.id} has source attribution`);
+}
+for (const question of [...paper5Descriptives, ...paper6Descriptives]) {
+  assert(question.rubrics.reduce((sum, rubric) => sum + rubric.marks, 0) === question.marks, `Target descriptive ${question.id} rubric marks add up to question marks`);
+}
+for (const study of CASE_STUDIES_DATABASE.filter(item => item.subjectId === 'p5_audit' || item.subjectId === 'p6_fm_sm')) {
+  assert(study.mcqs.every(question => question.subjectId === study.subjectId), `Case study ${study.id} contains only same-paper MCQs`);
+  assert(study.descriptiveQuestions.every(question => question.subjectId === study.subjectId), `Case study ${study.id} contains only same-paper descriptive questions`);
+}
+
 assert(paper6FmMcqs.length >= 8, `Paper 6 has at least 8 FM MCQs (found ${paper6FmMcqs.length})`);
 assert(paper6SmMcqs.length >= 8, `Paper 6 has at least 8 SM MCQs (found ${paper6SmMcqs.length})`);
 assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit').length >= 8, 'Paper 5 has at least 8 curated descriptive questions');
