@@ -124,12 +124,15 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
     // 2. Populate with unattempted curated questions (shuffled options)
     const list: McqQuestion[] = curated.map(q => shuffleMcqOptions(q));
     
-    // 3. Always add 20 fresh algorithmic ICAI questions generated on the fly
-    for (let i = 0; i < 20; i++) {
-      list.push(QuestionGeneratorService.generateDynamicMcq(
-        selectedSubjectId,
-        masteryTier === 'all' ? undefined : masteryTier
-      ));
+    // Generated templates currently do not support every chapter filter.
+    // Keep chapter-specific practice strictly within that chapter's curated bank.
+    if (selectedChapterId === 'all') {
+      for (let i = 0; i < 20; i++) {
+        list.push(QuestionGeneratorService.generateDynamicMcq(
+          selectedSubjectId,
+          masteryTier === 'all' ? undefined : masteryTier
+        ));
+      }
     }
 
     // 4. Interleave questions so no two adjacent questions share same subject or chapter
@@ -153,7 +156,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
 
   // Ensure queue never runs dry: auto-append fresh questions as user progresses
   const handleNextQuestion = () => {
-    if (currentIndex >= questionQueue.length - 4) {
+    if (selectedChapterId === 'all' && currentIndex >= questionQueue.length - 4) {
       const moreQuestions = [
         QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier),
         QuestionGeneratorService.generateDynamicMcq(selectedSubjectId, masteryTier === 'all' ? undefined : masteryTier),
@@ -165,6 +168,7 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
       setQuestionQueue(prev => [...prev, ...interleaveQuestions(moreQuestions)]);
     }
 
+    if (selectedChapterId !== 'all' && currentIndex >= questionQueue.length - 1) return;
     setCurrentIndex(prev => prev + 1);
     setSelectedOptionId(null);
     setShowExplanation(false);
@@ -317,24 +321,37 @@ export const McqPractice: React.FC<McqPracticeProps> = ({
           <div className="w-16 h-16 mx-auto rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-3xl">
             📚
           </div>
-          <h3 className="text-xl font-bold text-white">Generating More ICAI Questions...</h3>
+          <h3 className="text-xl font-bold text-white">
+            {selectedChapterId === 'all' ? 'No unattempted curated questions remain' : 'No unattempted questions remain in this chapter'}
+          </h3>
           <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-            There are no unattempted curated questions in this selection. Mixed practice can continue using the available rotating templates.
+            {selectedChapterId === 'all'
+              ? 'You can continue with the available rotating practice templates. Their blueprint library is finite.'
+              : 'Generated templates are not yet mapped safely to every chapter, so this chapter view will not show questions from unrelated topics.'}
           </p>
-          <button
-            onClick={() => {
-              const freshQs = [
-                QuestionGeneratorService.generateDynamicMcq(selectedSubjectId),
-                QuestionGeneratorService.generateDynamicMcq(selectedSubjectId),
-                QuestionGeneratorService.generateDynamicMcq(selectedSubjectId)
-              ];
-              setQuestionQueue(freshQs);
-              setCurrentIndex(0);
-            }}
-            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md shadow-blue-600/30"
-          >
-            Load More Practice Questions
-          </button>
+          {selectedChapterId === 'all' ? (
+            <button
+              onClick={() => {
+                const freshQs = [
+                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId),
+                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId),
+                  QuestionGeneratorService.generateDynamicMcq(selectedSubjectId)
+                ];
+                setQuestionQueue(freshQs);
+                setCurrentIndex(0);
+              }}
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md shadow-blue-600/30"
+            >
+              Load More Practice Questions
+            </button>
+          ) : (
+            <button
+              onClick={() => setSelectedChapterId('all')}
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-md shadow-blue-600/30"
+            >
+              Switch to All Chapters
+            </button>
+          )}
         </div>
       )}
 
