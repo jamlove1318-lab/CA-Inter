@@ -45,7 +45,7 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
             <span>ICAI Past Papers, RTPs & MTPs Vault</span>
           </div>
           <h1 className="text-2xl font-bold text-white">
-            Evaluated Past Year Exam Papers & Official Revision Test Papers
+            Official ICAI Sources & Paper 5/6 Practice
           </h1>
           <p className="text-xs text-slate-400">
             Official ICAI source papers are linked below. Only questions explicitly present in the practice bank are available for in-app solving; linked PDFs are not falsely presented as extracted question sets.
