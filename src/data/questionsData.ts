@@ -1614,7 +1614,7 @@ Compute the taxable Long-Term Capital Gain for AY 2026-27 after considering Sect
 
 5. Taxable Long-Term Capital Gain:
    ₹ 46,06,304 - ₹ 46,06,304 = NIL.`
-  }
+  },
 
   // Paper 6: FM - Capital Budgeting (High Importance)
   {
