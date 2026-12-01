@@ -57,7 +57,19 @@ for (const d of DESCRIPTIVE_DATABASE) {
   assert(Boolean(d.rubrics && d.rubrics.length > 0), `Descriptive ${d.id} has rubrics`);
 }
 
-// 3. Audit CASE_STUDIES_DATABASE
+// 3. Audit January 2027 Taxation regression cases.
+console.log('\\n3. Auditing January 2027 Taxation applicability...');
+const taxSalaryMcq = MCQS_DATABASE.find(q => q.id === 'mcq_p3_01');
+assert(Boolean(taxSalaryMcq?.questionText.includes('AY 2026-27')), 'Static Section 115BAC salary MCQ is aligned to AY 2026-27');
+const taxMarginalMcq = MCQS_DATABASE.find(q => q.id === 'mcq_p3_adv_marginal_relief');
+assert(Boolean(taxMarginalMcq?.questionText.includes('₹ 12,15,000') && taxMarginalMcq.questionText.includes('AY 2026-27')), 'Static marginal-relief MCQ uses the AY 2026-27 ₹12 lakh threshold');
+const taxMarginalCorrect = taxMarginalMcq?.options.find(o => o.id === taxMarginalMcq.correctOptionId);
+assert(Boolean(taxMarginalCorrect?.text.includes('₹ 15,000')), 'Static marginal-relief MCQ answer is capped at income above ₹12 lakh');
+const taxCapitalGains = DESCRIPTIVE_DATABASE.find(q => q.id === 'desc_p3_capgains_01');
+assert(Boolean(taxCapitalGains?.questionText.includes('AY 2026-27') && taxCapitalGains.questionText.includes('FY 2025-26')), 'Static capital-gains descriptive question uses the January 2027 year');
+assert(Boolean(taxCapitalGains?.suggestedAnswer.includes('₹ 51,08,696') && taxCapitalGains.suggestedAnswer.includes('NIL')), 'Static capital-gains solution uses FY 2025-26 CII and caps Section 54 exemption');
+
+// 4. Audit CASE_STUDIES_DATABASE
 console.log('\n3. Auditing CASE_STUDIES_DATABASE...');
 assert(CASE_STUDIES_DATABASE.length > 0, `CASE_STUDIES_DATABASE has items (count=${CASE_STUDIES_DATABASE.length})`);
 for (const cs of CASE_STUDIES_DATABASE) {
@@ -70,14 +82,14 @@ for (const cs of CASE_STUDIES_DATABASE) {
   }
 }
 
-// 4. Audit SECTIONS_AND_STANDARDS
+// 5. Audit SECTIONS_AND_STANDARDS
 console.log('\n4. Auditing SECTIONS_AND_STANDARDS...');
 assert(SECTIONS_AND_STANDARDS.length >= 20, `SECTIONS_AND_STANDARDS has comprehensive entries (${SECTIONS_AND_STANDARDS.length})`);
 for (const sec of SECTIONS_AND_STANDARDS) {
   assert(Boolean(sec.code && sec.title && sec.keyRule), `Section ${sec.code} has code, title, and keyRule`);
 }
 
-// 5. Audit QuestionGeneratorService across all 6 subjects
+// 6. Audit QuestionGeneratorService across all 6 subjects
 console.log('\n5. Auditing Dynamic Question Generator (Anti-Repetition & Randomization)...');
 const subjects = ['all', 'p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
 const optionDistribution: Record<string, number> = { a: 0, b: 0, c: 0, d: 0 };
@@ -112,8 +124,8 @@ const aPercentage = (optionDistribution.a / 175) * 100;
 console.log(`Option A occurrence: ${aPercentage.toFixed(1)}% (Balanced expectation: ~25%)`);
 assert(aPercentage < 50, `Option A is not overly dominant (${aPercentage.toFixed(1)}% < 50%)`);
 
-// 6. Audit descriptive template rotation for every paper.
-console.log('\\n6. Auditing descriptive template rotation...');
+// 7. Audit descriptive template rotation for every paper.
+console.log('\\n7. Auditing descriptive template rotation...');
 const descriptiveTopics = ['p1_adv_acc', 'p2_law', 'p3_tax', 'p4_costing', 'p5_audit', 'p6_fm_sm'];
 for (const topic of descriptiveTopics) {
   const cycle = Array.from({ length: 4 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion(topic));
@@ -129,7 +141,7 @@ assert(Boolean(salaryTaxQuestion?.suggestedAnswer.includes('₹ 4,00,000')), 'Se
 assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Section 115BAC practice does not use obsolete AY 2024-25');
 
 
-// 7. Audit Dynamic Descriptive Questions Generator
+// 8. Audit Dynamic Descriptive Questions Generator
 console.log('\n7. Auditing Dynamic Descriptive Generator...');
 for (const sub of subjects) {
   for (let i = 0; i < 5; i++) {
@@ -139,7 +151,7 @@ for (const sub of subjects) {
   }
 }
 
-// 8. Audit EvaluatorService
+// 9. Audit EvaluatorService
 console.log('\n8. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
