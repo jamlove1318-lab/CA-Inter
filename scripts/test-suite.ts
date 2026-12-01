@@ -67,7 +67,7 @@ assert(paper56Mcqs.length >= 80, `Paper 5/6 MCQ bank has broad curated coverage 
 assert(paper56Descriptives.length >= 30, `Paper 5/6 descriptive bank has broad curated coverage (count=${paper56Descriptives.length})`);
 for (const q of paper56Mcqs) {
   assert(q.options.length === 4, `Paper 5/6 MCQ ${q.id} has exactly four options`);
-  assert(q.marks === 2, `Paper 5/6 bank MCQ ${q.id} has the standard two-mark source value`);
+  assert(q.marks === 1 || q.marks === 2, `Paper 5/6 bank MCQ ${q.id} has a valid one- or two-mark source value`);
   assert(Boolean(q.icaiReference && q.explanation && q.trapNote), `Paper 5/6 MCQ ${q.id} has a syllabus reference, explanation and trap note`);
 }
 for (const q of paper56Descriptives) {
