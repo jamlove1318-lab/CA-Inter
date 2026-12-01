@@ -180,6 +180,14 @@ const p6DescriptiveCycle = Array.from({ length: 16 }, () => QuestionGeneratorSer
 const p6UniqueTextCount = new Set(p6DescriptiveCycle.map(question => question.questionText)).size;
 assert(p6UniqueTextCount === 16, `Paper 6 rotates 16 distinct descriptive blueprints without repetition (found ${p6UniqueTextCount})`);
 
+
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:mcq:audit'] = [];
+const p5McqCycle = Array.from({ length: paper5Mcqs.length + 16 }, () => QuestionGeneratorService.generateDynamicMcq('p5_audit'));
+assert(new Set(p5McqCycle.map(question => normalizedStem(question.questionText))).size === p5McqCycle.length, 'Paper 5 MCQ pool does not repeat a stem during a complete no-replacement cycle');
+(QuestionGeneratorService as any).persistentCycleCache['ca_inter_question_cycle_v2:mcq:fm-sm'] = [];
+const p6McqCycle = Array.from({ length: paper6Mcqs.length + 16 }, () => QuestionGeneratorService.generateDynamicMcq('p6_fm_sm'));
+assert(new Set(p6McqCycle.map(question => normalizedStem(question.questionText))).size === p6McqCycle.length, 'Paper 6 FM/SM MCQ pool does not repeat a stem during a complete no-replacement cycle');
+
 const p5MockMcqs = shuffleMcqOptions(paper5Mcqs[0]);
 assert(p5MockMcqs.marks === 2 && p5MockMcqs.options.length === 4, 'Paper 5 MCQ blueprint uses four options and two marks');
 const p6FmMarkSplit = [...paper6FmMcqs.slice(0, 7).map(question => 2), 1];
