@@ -1246,6 +1246,176 @@ To maximize profitability under constrained capacity, which product should be gi
     trapNote: 'Hard Elements (Cold/Tangible): Strategy, Structure, Systems. Soft Elements (Warm/Intangible): Shared Values (center), Style, Staff, Skills.',
     explanation: 'In McKinsey 7S, the 3 Hard elements are Strategy, Structure, and Systems because leadership can directly influence them through organization charts, formal processes, and plans. The 4 Soft elements are Shared Values, Skills, Staff, and Style.'
   }
+
+  // January 2027 syllabus-coverage additions. Original practice questions, not official ICAI questions.
+  {
+    id: 'mcq_jan27_p1_as22_01',
+    subjectId: 'p1_adv_acc',
+    chapterId: 'as_taxes_prov',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'AS 22 - Accounting for Taxes on Income',
+    questionText: 'For the year, depreciation charged in the books is ₹ 1,50,000, while depreciation allowable under the Income-tax Act is ₹ 2,00,000. Assuming the difference is a timing difference and the applicable tax rate is 30%, what deferred tax balance arises under AS 22?',
+    options: [
+      { id: 'a', text: 'Deferred Tax Asset of ₹ 15,000' },
+      { id: 'b', text: 'Deferred Tax Liability of ₹ 15,000' },
+      { id: 'c', text: 'Deferred Tax Asset of ₹ 50,000' },
+      { id: 'd', text: 'No deferred tax arises' }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Tax depreciation exceeds book depreciation now, reducing current taxable income. The timing difference reverses in future and creates a deferred tax liability.',
+    explanation: 'Tax depreciation exceeds book depreciation by ₹ 50,000. This reduces taxable income in the current period but will reverse in future periods, creating a taxable timing difference. Deferred tax liability = ₹ 50,000 × 30% = ₹ 15,000.'
+  },
+  {
+    id: 'mcq_jan27_p2_prelim_01',
+    subjectId: 'p2_law',
+    chapterId: 'prelim_incorp',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Beginner / Foundation',
+    icaiReference: 'Section 3(1)(b), Companies Act, 2013',
+    questionText: 'What is the minimum number of persons required to form a private company under Section 3 of the Companies Act, 2013?',
+    options: [
+      { id: 'a', text: 'One person' },
+      { id: 'b', text: 'Two persons' },
+      { id: 'c', text: 'Three persons' },
+      { id: 'd', text: 'Seven persons' }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'One person may form an OPC; two or more persons may form a private company; seven or more persons may form a public company.',
+    explanation: 'Section 3(1)(b) provides that a private company may be formed by two or more persons subscribing their names to the memorandum and complying with the registration requirements.'
+  },
+  {
+    id: 'mcq_jan27_p3_ifos_01',
+    subjectId: 'p3_tax',
+    chapterId: 'ifos_clubbing',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Section 64(1A) read with Section 10(32), Income-tax Act, 1961',
+    questionText: 'A minor child earns bank interest of ₹ 30,000 during the previous year. The parent whose total income (before including the minor child\'s income) is higher is the mother. Assuming no statutory exception applies, what amount is included in the mother\'s total income after the exemption under Section 10(32)?',
+    options: [
+      { id: 'a', text: '₹ 30,000' },
+      { id: 'b', text: '₹ 28,500' },
+      { id: 'c', text: '₹ 1,500' },
+      { id: 'd', text: 'NIL' }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Minor child income is generally clubbed with the parent whose total income is higher, but the exemption under Section 10(32) is ₹ 1,500 per child.',
+    explanation: 'Under Section 64(1A), the minor child\'s income is clubbed with the income of the parent whose total income is higher before clubbing. Section 10(32) allows an exemption of ₹ 1,500. Taxable amount = ₹ 30,000 - ₹ 1,500 = ₹ 28,500.'
+  },
+  {
+    id: 'mcq_jan27_p3_via_01',
+    subjectId: 'p3_tax',
+    chapterId: 'deductions_vi_a',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Section 115BAC read with Section 80CCD(2), Income-tax Act, 1961',
+    questionText: 'For AY 2026-27, an employee opts for the default new tax regime under Section 115BAC. Which of the following deductions is generally available, subject to the applicable statutory limit?',
+    options: [
+      { id: 'a', text: 'Deduction for the employee\'s own PPF contribution under Section 80C' },
+      { id: 'b', text: 'Deduction for mediclaim premium under Section 80D' },
+      { id: 'c', text: 'Deduction for the employer\'s contribution to the employee\'s NPS account under Section 80CCD(2)' },
+      { id: 'd', text: 'Deduction for donations under Section 80G' }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Do not confuse the employee\'s own NPS contribution under Section 80CCD(1B) with the employer\'s contribution under Section 80CCD(2).',
+    explanation: 'Under the default new tax regime in Section 115BAC, the specified deduction for the employer\'s contribution to the employee\'s NPS account under Section 80CCD(2) remains available, subject to the statutory limit. The listed deductions under Sections 80C, 80D and 80G are not generally available under this regime.'
+  },
+  {
+    id: 'mcq_jan27_p4_service_01',
+    subjectId: 'p4_costing',
+    chapterId: 'service_costing',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Service / Operating Costing - Passenger Kilometres',
+    questionText: 'A transport operator runs 5 buses, each having 40 seats. Average occupancy is 75%. Each bus travels 120 km per day for 25 days in a month. What is the total passenger-kilometres for the month?',
+    options: [
+      { id: 'a', text: '300,000 passenger-km' },
+      { id: 'b', text: '450,000 passenger-km' },
+      { id: 'c', text: '600,000 passenger-km' },
+      { id: 'd', text: '750,000 passenger-km' }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Passenger-kilometres use occupied seats, not total seats: buses × seats × occupancy × distance × days.',
+    explanation: 'Passenger-kilometres = 5 buses × 40 seats × 75% occupancy × 120 km × 25 days = 450,000 passenger-km.'
+  },
+  {
+    id: 'mcq_jan27_p5_automated_01',
+    subjectId: 'p5_audit',
+    chapterId: 'automated_env',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Audit in an Automated Environment - Test Data',
+    questionText: 'An auditor wants to test whether an accounting application correctly rejects purchase invoices with invalid vendor codes. Which audit technique is most directly suited to this objective?',
+    options: [
+      { id: 'a', text: 'Test data containing both valid and invalid vendor codes' },
+      { id: 'b', text: 'Only inspect the printed trial balance' },
+      { id: 'c', text: 'Obtain a management representation without testing the application' },
+      { id: 'd', text: 'Recalculate depreciation manually' }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Test data is designed to test programmed controls by processing controlled input through the client\'s application and comparing actual results with expected results.',
+    explanation: 'The auditor can use test data containing valid and invalid vendor codes to determine whether the application accepts valid transactions and rejects invalid ones. The auditor should compare the system\'s actual processing with the expected results and control behaviour.'
+  },
+  {
+    id: 'mcq_jan27_p5_special_01',
+    subjectId: 'p5_audit',
+    chapterId: 'special_audits',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Audit of Banks - Income Recognition and Asset Classification',
+    questionText: 'For a non-agricultural term loan, the principal or interest remains overdue for more than 90 days. Under the RBI prudential norms generally applied in bank audits, how should the account ordinarily be classified?',
+    options: [
+      { id: 'a', text: 'Standard asset' },
+      { id: 'b', text: 'Non-performing asset (NPA)' },
+      { id: 'c', text: 'Fixed asset' },
+      { id: 'd', text: 'Contingent liability only' }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'The 90-day overdue norm is the general rule for non-agricultural term loans; agricultural advances have crop-season based norms.',
+    explanation: 'Under the general RBI prudential norm for non-agricultural term loans, an account becomes an NPA when interest and/or instalment of principal remains overdue for a period of more than 90 days, subject to the applicable RBI directions and exceptions.'
+  },
+  {
+    id: 'mcq_jan27_p6_capstruct_01',
+    subjectId: 'p6_fm_sm',
+    chapterId: 'fm_capital_struct',
+    type: 'mcq',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 2,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Financial Management - EBIT-EPS Indifference Point',
+    questionText: 'A company is considering two financing plans. Plan A has 1,00,000 equity shares and no debt. Plan B has 50,000 equity shares and debt of ₹ 10,00,000 carrying 10% annual interest. Ignore tax and preference dividend. At what level of EBIT will EPS be equal under both plans?',
+    options: [
+      { id: 'a', text: '₹ 1,00,000' },
+      { id: 'b', text: '₹ 1,50,000' },
+      { id: 'c', text: '₹ 2,00,000' },
+      { id: 'd', text: '₹ 2,50,000' }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'At indifference, EBIT / 1,00,000 = (EBIT - ₹1,00,000) / 50,000.',
+    explanation: 'Interest under Plan B = ₹ 10,00,000 × 10% = ₹ 1,00,000. Equating EPS: EBIT/1,00,000 = (EBIT - 1,00,000)/50,000. Solving gives EBIT = ₹ 2,00,000.'
+  },
 ];
 
 export const DESCRIPTIVE_DATABASE: DescriptiveQuestion[] = [
@@ -1669,7 +1839,7 @@ Required:
     suggestedAnswer: `WORKING NOTES:
 1. Initial Cash Outflow (at t = 0):
    Cost of CNC Machine = ₹ 25,00,000
-   Installation Charges = ₹ 1,00,00,00
+   Installation Charges = ₹ 1,00,000
    Total Capitalized Asset Cost = ₹ 26,00,000
    Working Capital Required = ₹ 4,00,000
    Total Initial Outlay (t=0) = ₹ 30,00,000
@@ -1752,5 +1922,230 @@ Under Section 10 of the General Clauses Act, 1897, where by any Central Act or R
 
 3. Conclusion:
 Applying the statutory rule under Section 10, the appeal filed on 16th August is legally valid, effective, and considered filed well within the period of limitation.`
-  }
+  },
+
+  // Original January 2027 practice questions for syllabus chapters previously without mapped questions.
+  {
+    id: 'desc_jan27_p1_cfs_01',
+    subjectId: 'p1_adv_acc',
+    chapterId: 'cfs',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 8,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'AS 21 - Consolidated Financial Statements',
+    questionText: 'P Ltd acquired 80% of the equity shares of S Ltd on 1 April 2025 for ₹ 14,00,000. On that date, S Ltd had equity share capital of ₹ 10,00,000 and reserves of ₹ 2,00,000. On 31 March 2026, S Ltd had reserves of ₹ 5,00,000. Assume there are no fair value adjustments, inter-company balances or unrealised profits. Compute (i) goodwill on consolidation and (ii) minority interest at 31 March 2026.',
+    rubrics: [
+      {
+        step: 'Net assets at acquisition and goodwill',
+        marks: 4,
+        expectedKeywords: ['Net assets at acquisition ₹ 12,00,000', 'Parent share 80% = ₹ 9,60,000', 'Goodwill = ₹ 4,40,000'],
+        mandatoryCitations: ['AS 21'],
+        description: 'Compute net assets at acquisition, parent share, and goodwill arising on consolidation.'
+      },
+      {
+        step: 'Minority interest at reporting date',
+        marks: 4,
+        expectedKeywords: ['Net assets at reporting date ₹ 15,00,000', 'Minority interest 20%', 'Minority interest = ₹ 3,00,000'],
+        mandatoryCitations: ['AS 21'],
+        description: 'Apply the minority shareholders percentage to the subsidiary net assets at the reporting date.'
+      }
+    ],
+    suggestedAnswer: '1. Net assets of S Ltd on acquisition (1 April 2025):\nEquity share capital ₹ 10,00,000 + reserves ₹ 2,00,000 = ₹ 12,00,000.\nParent share = 80% × ₹ 12,00,000 = ₹ 9,60,000.\nGoodwill on consolidation = Cost of investment ₹ 14,00,000 - parent share of net assets ₹ 9,60,000 = ₹ 4,40,000.\n\n2. Net assets of S Ltd on reporting date (31 March 2026):\nEquity share capital ₹ 10,00,000 + closing reserves ₹ 5,00,000 = ₹ 15,00,000.\nMinority interest = 20% × ₹ 15,00,000 = ₹ 3,00,000.'
+  },
+  {
+    id: 'desc_jan27_p2_charges_01',
+    subjectId: 'p2_law',
+    chapterId: 'charges',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 6,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Sections 77 and 78, Companies Act, 2013',
+    questionText: 'A Ltd creates a charge over its plant and machinery in favour of a bank to secure a term loan. The company does not register the charge with the Registrar of Companies. Subsequently, A Ltd enters liquidation. Explain the company\'s statutory duty to register the charge and the effect of non-registration on the rights of the secured creditor, liquidator and other creditors.',
+    rubrics: [
+      {
+        step: 'Company\'s duty and time limit',
+        marks: 2,
+        expectedKeywords: ['Section 77', 'within 30 days of creation', 'particulars and instrument of charge'],
+        mandatoryCitations: ['Section 77'],
+        description: 'State the company\'s obligation to register the charge and file the prescribed particulars and instrument within the statutory period.'
+      },
+      {
+        step: 'Effect of non-registration',
+        marks: 3,
+        expectedKeywords: ['not taken into account by liquidator', 'not taken into account by any other creditor', 'underlying debt remains payable'],
+        mandatoryCitations: ['Section 77(3)'],
+        description: 'Explain that an unregistered charge is not recognised against the liquidator or other creditors, while the underlying debt obligation is not extinguished.'
+      },
+      {
+        step: 'Charge-holder remedy',
+        marks: 1,
+        expectedKeywords: ['Section 78', 'charge-holder may apply for registration'],
+        mandatoryCitations: ['Section 78'],
+        description: 'Mention the charge-holder\'s statutory ability to apply for registration if the company fails to do so, subject to the Act.'
+      }
+    ],
+    suggestedAnswer: '1. Duty to register [Section 77]: A company creating a charge on its property or assets, or any of its undertakings, must register the prescribed particulars of the charge together with the instrument creating or evidencing it with the Registrar of Companies within 30 days of its creation, subject to the statutory provisions permitting delayed registration.\n\n2. Consequence of non-registration [Section 77(3)]: A charge which is not registered shall not be taken into account by the liquidator or any other creditor. Therefore, the bank cannot rely on the unregistered charge to claim secured-creditor priority against the liquidator and other creditors. However, non-registration does not affect the contract or obligation to repay the money secured by the charge; the debt remains payable.\n\n3. Application by charge-holder [Section 78]: If the company fails to register the charge within the prescribed period, the person in whose favour the charge is created may apply to the Registrar for registration, subject to the Act and prescribed procedure.'
+  },
+  {
+    id: 'desc_jan27_p3_gst_exempt_01',
+    subjectId: 'p3_tax',
+    chapterId: 'gst_exemptions',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 6,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Entry 74, Notification No. 12/2017-Central Tax (Rate), as amended',
+    questionText: 'A clinical establishment provides diagnosis, treatment and care to in-patients through qualified medical professionals and paramedics. Explain the general GST exemption available to these healthcare services. Also state the important room-rent exception applicable to rooms other than Intensive Care Unit (ICU), Critical Care Unit (CCU), Intensive Cardiac Care Unit (ICCU) or Neonatal Intensive Care Unit (NICU).',
+    rubrics: [
+      {
+        step: 'General healthcare exemption',
+        marks: 3,
+        expectedKeywords: ['healthcare services', 'clinical establishment', 'authorised medical practitioner', 'paramedics', 'Entry 74'],
+        mandatoryCitations: ['Notification No. 12/2017-Central Tax (Rate)'],
+        description: 'Identify the exemption for qualifying healthcare services supplied by a clinical establishment, authorised medical practitioner or paramedics.'
+      },
+      {
+        step: 'Room-rent exception',
+        marks: 3,
+        expectedKeywords: ['room charges exceeding ₹ 5,000 per day per patient', 'other than ICU/CCU/ICCU/NICU', 'taxable at applicable rate'],
+        mandatoryCitations: ['Notification No. 12/2017-Central Tax (Rate), Entry 74'],
+        description: 'Explain the exclusion for specified non-ICU room accommodation charges exceeding the prescribed daily threshold.'
+      }
+    ],
+    suggestedAnswer: 'Qualifying healthcare services provided by a clinical establishment, an authorised medical practitioner or paramedics are generally exempt under Entry 74 of Notification No. 12/2017-Central Tax (Rate), as amended. Healthcare services include diagnosis, treatment or care for illness, injury, deformity, abnormality or pregnancy in a recognised system of medicine.\n\nImportant exception: the exemption does not cover services by way of providing room accommodation (other than ICU, CCU, ICCU or NICU) where the room charges exceed ₹ 5,000 per day per patient. Such room accommodation is taxable at the applicable GST rate. The facts of each supply and the current wording of the notification must be checked before determining the final tax treatment.'
+  },
+  {
+    id: 'desc_jan27_p4_costsheet_01',
+    subjectId: 'p4_costing',
+    chapterId: 'cost_sheet',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 8,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Cost Accounting - Cost Sheet',
+    questionText: 'The following information relates to the production of a company for a period: Direct materials ₹ 2,40,000; direct wages ₹ 1,20,000; direct expenses ₹ 40,000; factory overheads ₹ 60,000; opening work-in-progress ₹ 20,000; closing work-in-progress ₹ 10,000; office and administration overheads relating to production ₹ 30,000; and selling and distribution overheads ₹ 20,000. There is no opening or closing finished-goods inventory. Prepare a cost sheet showing prime cost, works cost, cost of production and cost of sales.',
+    rubrics: [
+      {
+        step: 'Prime cost',
+        marks: 2,
+        expectedKeywords: ['Direct materials ₹ 2,40,000', 'Direct wages ₹ 1,20,000', 'Direct expenses ₹ 40,000', 'Prime Cost ₹ 4,00,000'],
+        description: 'Add direct materials, direct wages and direct expenses.'
+      },
+      {
+        step: 'Works cost',
+        marks: 2,
+        expectedKeywords: ['Factory overheads ₹ 60,000', 'Opening WIP ₹ 20,000', 'Closing WIP ₹ 10,000', 'Works Cost ₹ 4,70,000'],
+        description: 'Add factory overheads and opening WIP, then deduct closing WIP.'
+      },
+      {
+        step: 'Cost of production and cost of sales',
+        marks: 4,
+        expectedKeywords: ['Administration overheads ₹ 30,000', 'Cost of Production ₹ 5,00,000', 'Selling and distribution overheads ₹ 20,000', 'Cost of Sales ₹ 5,20,000'],
+        description: 'Add production administration overheads to works cost and selling/distribution overheads to cost of production.'
+      }
+    ],
+    suggestedAnswer: 'COST SHEET\n\nPrime Cost:\nDirect materials ₹ 2,40,000\nDirect wages ₹ 1,20,000\nDirect expenses ₹ 40,000\nPrime Cost = ₹ 4,00,000\n\nWorks Cost:\nPrime cost ₹ 4,00,000\nAdd: Factory overheads ₹ 60,000\nAdd: Opening work-in-progress ₹ 20,000\nLess: Closing work-in-progress (₹ 10,000)\nWorks Cost = ₹ 4,70,000\n\nCost of Production:\nWorks cost ₹ 4,70,000\nAdd: Office and administration overheads relating to production ₹ 30,000\nCost of Production = ₹ 5,00,000\n\nCost of Sales:\nCost of production ₹ 5,00,000\nAdd: Selling and distribution overheads ₹ 20,000\nCost of Sales = ₹ 5,20,000. There is no finished-goods stock adjustment.'
+  },
+  {
+    id: 'desc_jan27_p4_budget_01',
+    subjectId: 'p4_costing',
+    chapterId: 'budgetary_control',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 6,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Budgetary Control - Flexible Budget',
+    questionText: 'A company prepares a flexible budget. Fixed costs are ₹ 1,20,000 per period. Variable cost is ₹ 50 per unit. Semi-variable cost is ₹ 30,000 at 2,000 units, comprising a fixed component of ₹ 10,000 and a variable component of ₹ 10 per unit. Prepare the flexible budget for 1,600 units.',
+    rubrics: [
+      {
+        step: 'Separate fixed and variable elements',
+        marks: 2,
+        expectedKeywords: ['Fixed costs ₹ 1,20,000', 'Semi-variable fixed component ₹ 10,000', 'Variable cost ₹ 50 per unit', 'Semi-variable variable cost ₹ 10 per unit'],
+        description: 'Separate the fixed and variable elements of the semi-variable cost.'
+      },
+      {
+        step: 'Flexible budget at 1,600 units',
+        marks: 4,
+        expectedKeywords: ['Variable cost ₹ 80,000', 'Semi-variable variable element ₹ 16,000', 'Total flexible budget ₹ 2,26,000'],
+        description: 'Apply variable rates to 1,600 units and add fixed costs.'
+      }
+    ],
+    suggestedAnswer: 'FLEXIBLE BUDGET FOR 1,600 UNITS\nFixed costs ₹ 1,20,000\nVariable cost: 1,600 units × ₹ 50 = ₹ 80,000\nSemi-variable fixed component ₹ 10,000\nSemi-variable variable component: 1,600 units × ₹ 10 = ₹ 16,000\nTotal flexible budget = ₹ 1,20,000 + ₹ 80,000 + ₹ 10,000 + ₹ 16,000 = ₹ 2,26,000.'
+  },
+  {
+    id: 'desc_jan27_p5_audit_fs_01',
+    subjectId: 'p5_audit',
+    chapterId: 'audit_fs_items',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 8,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'SA 500, SA 501 and SA 540 - Audit Evidence and Inventory Valuation',
+    questionText: 'Inventory is a material item in the financial statements of Delta Ltd. At year-end, the entity reports finished goods at cost even though certain items are slow-moving and may be obsolete. Explain the principal audit procedures the auditor should perform to obtain evidence regarding (i) existence and condition of inventory and (ii) valuation of inventory, including net realisable value.',
+    rubrics: [
+      {
+        step: 'Existence and condition',
+        marks: 3,
+        expectedKeywords: ['attend physical inventory count', 'observe management procedures', 'test counts', 'inspect condition'],
+        mandatoryCitations: ['SA 501'],
+        description: 'Explain attendance at physical count, observation, test counts and inspection for damage or obsolescence.'
+      },
+      {
+        step: 'Valuation and cost',
+        marks: 3,
+        expectedKeywords: ['test costing records', 'purchase invoices', 'cost formula', 'lower of cost and NRV'],
+        mandatoryCitations: ['SA 500'],
+        description: 'Test cost build-up, supporting invoices, cost formula and appropriate allocation of overheads.'
+      },
+      {
+        step: 'Net realisable value and presentation',
+        marks: 2,
+        expectedKeywords: ['selling price after reporting date', 'costs to complete and sell', 'write-down for obsolete inventory'],
+        mandatoryCitations: ['AS 2'],
+        description: 'Assess subsequent selling prices and costs to complete/sell, and evaluate write-downs where NRV is below cost.'
+      }
+    ],
+    suggestedAnswer: '1. Existence and condition: The auditor should attend the physical inventory count where inventory is material, observe management\'s count instructions and procedures, inspect inventory, perform independent test counts and trace test counts to the final inventory records. Damaged, slow-moving and obsolete items should be specifically identified.\n\n2. Valuation and cost: The auditor should test selected inventory costs to supplier invoices and cost records, verify the cost formula is consistently applied, and assess whether production overheads are allocated appropriately.\n\n3. Net realisable value: For slow-moving or obsolete items, inspect post-year-end sales invoices, current selling prices, costs to complete and costs necessary to make the sale. Under AS 2, inventory is measured at the lower of cost and net realisable value. Where NRV is below cost, verify that an appropriate write-down has been recorded and disclosed.'
+  },
+  {
+    id: 'desc_jan27_p6_sm_intro_01',
+    subjectId: 'p6_fm_sm',
+    chapterId: 'sm_intro',
+    type: 'descriptive',
+    importance: 'HIGH',
+    source: 'Original January 2027 Practice Question (not an official ICAI question)',
+    marks: 6,
+    difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Management - Introduction and Levels of Strategy',
+    questionText: 'Define strategic management and explain the three principal levels of strategy in an organisation: corporate-level strategy, business-level strategy and functional-level strategy. Use a brief example to show how the three levels should align.',
+    rubrics: [
+      {
+        step: 'Meaning of strategic management',
+        marks: 2,
+        expectedKeywords: ['long-term direction', 'formulation', 'implementation', 'evaluation'],
+        description: 'Explain strategic management as the process of setting long-term direction and formulating, implementing and evaluating strategies.'
+      },
+      {
+        step: 'Three levels of strategy',
+        marks: 3,
+        expectedKeywords: ['corporate level', 'business level', 'functional level'],
+        description: 'Distinguish organisation-wide scope, competitive approach of a business unit and department-level action plans.'
+      },
+      {
+        step: 'Alignment example',
+        marks: 1,
+        expectedKeywords: ['consistent objectives', 'alignment'],
+        description: 'Show how functional actions support the business strategy and corporate direction.'
+      }
+    ],
+    suggestedAnswer: 'Strategic management is the process of determining an organisation\'s long-term direction, analysing its environment and resources, formulating strategies, implementing them and evaluating results.\n\n1. Corporate-level strategy: Determines the overall scope and direction of the organisation, including the businesses or markets in which it should operate.\n2. Business-level strategy: Determines how a particular business unit will compete in its chosen market, for example through cost leadership or differentiation.\n3. Functional-level strategy: Converts the business strategy into action plans for functions such as marketing, finance, operations and human resources.\n\nExample: If the corporate strategy is to expand into a new region, the business strategy may be differentiation through superior service, while marketing, operations and HR prepare regional campaigns, service capacity and staff training respectively. The three levels must be aligned.'
+  },
 ];
