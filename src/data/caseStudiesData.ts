@@ -475,6 +475,6 @@ Here, the meeting was called for urgent business and an independent director was
 Conclusion: Mr. Alok's participation through video conferencing from the US is legally valid and counts toward the statutory quorum.`
       }
     ]
-  }
+  },
   ...PAPER56_EXTRA_CASE_STUDIES,
 ];
