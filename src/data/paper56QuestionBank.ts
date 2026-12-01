@@ -665,7 +665,311 @@ export const PAPER56_EXTRA_MCQS: McqQuestion[] = [
     trapNote: 'Premise control tests the continued validity of the assumptions underlying the strategy.',
     explanation: 'Premise control systematically checks whether the assumptions and premises on which a strategy was formulated remain valid. Changes in inflation, demand and competitor behaviour may require a strategic reassessment.'
   }
-
+,
+  {
+    id: 'p5x_mcq_sampling_02', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 530 — Audit Sampling',
+    questionText: 'Which factor would ordinarily require the auditor to increase the sample size when testing a population?',
+    options: [
+      { id: 'a', text: 'A lower assessed risk of material misstatement' },
+      { id: 'b', text: 'A higher tolerable misstatement' },
+      { id: 'c', text: 'A higher assessed risk of material misstatement and a lower tolerable misstatement' },
+      { id: 'd', text: 'A lower expected rate of deviation in a test of controls'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Higher risk and lower tolerable misstatement generally require more persuasive evidence and a larger sample.',
+    explanation: 'Under SA 530, sample size is influenced by the auditor’s desired level of assurance, assessed risk, tolerable misstatement or deviation, expected misstatement or deviation and other relevant factors. Higher assessed risk and lower tolerable misstatement generally increase sample size.'
+  },
+  {
+    id: 'p5x_mcq_confirmation_02', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 505 — External Confirmations',
+    questionText: 'A debtor does not respond to a positive confirmation request. Which procedure is most appropriate as an alternative, depending on the assertion being tested?',
+    options: [
+      { id: 'a', text: 'Inspect subsequent cash receipts and match them to the specific invoices and customer account' },
+      { id: 'b', text: 'Assume the balance is correct because the debtor did not dispute it' },
+      { id: 'c', text: 'Remove the balance from the population' },
+      { id: 'd', text: 'Obtain only an oral explanation from the credit manager'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Subsequent receipt testing can support existence and valuation when traced to the specific receivable and invoice.',
+    explanation: 'Where a positive confirmation is not returned, the auditor performs alternative procedures that provide relevant and reliable evidence. Inspecting subsequent cash receipts and tracing them to the specific invoices and balances is a common procedure, although the suitability depends on the assertion and facts.'
+  },
+  {
+    id: 'p5x_mcq_subseq_01', subjectId: 'p5_audit', chapterId: 'audit_completion', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 560 — Subsequent Events',
+    questionText: 'A material fire occurs at the entity’s factory after the reporting date. The fire was caused by an event that arose entirely after year-end. Under the usual subsequent-event distinction, how is this event treated?',
+    options: [
+      { id: 'a', text: 'It is always adjusted in the financial statements' },
+      { id: 'b', text: 'It is generally a non-adjusting event, but disclosure may be required if material' },
+      { id: 'c', text: 'It is ignored in every circumstance' },
+      { id: 'd', text: 'It automatically requires an adverse audit opinion'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'A condition arising after the reporting date is generally non-adjusting; materiality may still require disclosure.',
+    explanation: 'A fire caused by a new event after the reporting date normally does not provide evidence of a condition existing at the reporting date and is therefore a non-adjusting event. If material, its nature and estimated financial effect are disclosed under the applicable financial reporting framework.'
+  },
+  {
+    id: 'p5x_mcq_auditreport_03', subjectId: 'p5_audit', chapterId: 'audit_report', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 700 — Forming an Opinion and Reporting on Financial Statements',
+    questionText: 'Which statement is most appropriate regarding the auditor’s responsibilities section in the auditor’s report?',
+    options: [
+      { id: 'a', text: 'It states that the auditor is responsible for preparing the financial statements' },
+      { id: 'b', text: 'It explains that the auditor’s objective is to obtain reasonable assurance and issue an auditor’s report, and describes the nature of an audit' },
+      { id: 'c', text: 'It guarantees that every fraud will be detected' },
+      { id: 'd', text: 'It transfers management’s responsibility for internal control to the auditor'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Management remains responsible for the financial statements; the auditor is responsible for the audit and opinion.',
+    explanation: 'SA 700 requires the auditor’s report to describe the auditor’s responsibilities, including obtaining reasonable assurance about whether the financial statements as a whole are free from material misstatement and issuing a report that includes the auditor’s opinion.'
+  },
+  {
+    id: 'p5x_mcq_disclaimer_01', subjectId: 'p5_audit', chapterId: 'audit_report', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 705 — Disclaimer of Opinion',
+    questionText: 'The auditor is unable to obtain sufficient appropriate audit evidence. The possible effects of undetected misstatements could be both material and pervasive. What opinion is required?',
+    options: [
+      { id: 'a', text: 'Qualified opinion' },
+      { id: 'b', text: 'Adverse opinion' },
+      { id: 'c', text: 'Disclaimer of opinion' },
+      { id: 'd', text: 'Unmodified opinion'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Inability to obtain evidence with possible material and pervasive effects leads to a disclaimer, not an adverse opinion.',
+    explanation: 'Under SA 705, where the auditor cannot obtain sufficient appropriate audit evidence and concludes that the possible effects of undetected misstatements could be both material and pervasive, the auditor disclaims an opinion.'
+  },
+  {
+    id: 'p5x_mcq_inventory_02', subjectId: 'p5_audit', chapterId: 'audit_fs_items', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 501 — Inventory Held by Third Parties',
+    questionText: 'An entity holds a material amount of inventory with an independent warehouse. Which combination of procedures is most likely to provide appropriate evidence?',
+    options: [
+      { id: 'a', text: 'Only inspect the purchase budget' },
+      { id: 'b', text: 'Obtain direct confirmation of quantities and condition and perform inspection or other appropriate procedures where necessary' },
+      { id: 'c', text: 'Rely solely on management’s inventory schedule' },
+      { id: 'd', text: 'Test only the sales ledger'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Existence, condition and valuation are separate audit assertions; a quantity confirmation alone may not address all of them.',
+    explanation: 'For material inventory held by a third party, the auditor obtains evidence about existence and condition through confirmation of quantities and condition, inspection or other appropriate procedures based on the circumstances and assessed risks.'
+  },
+  {
+    id: 'p5x_mcq_estimates_01', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 540 — Auditing Accounting Estimates',
+    questionText: 'When auditing an accounting estimate, which procedure is specifically relevant to identifying possible management bias?',
+    options: [
+      { id: 'a', text: 'A retrospective review of the outcomes of prior-period accounting estimates' },
+      { id: 'b', text: 'Accepting the estimate because it was approved by the Board' },
+      { id: 'c', text: 'Checking only the arithmetic accuracy of the spreadsheet' },
+      { id: 'd', text: 'Obtaining a representation without evaluating assumptions'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'A retrospective review can reveal patterns of optimistic or pessimistic estimation, although it does not automatically question prior judgments.',
+    explanation: 'SA 540 requires the auditor to review the outcomes of prior-period accounting estimates or their subsequent re-estimation, where relevant, to assist in identifying and assessing risks of material misstatement due to possible management bias.'
+  },
+  {
+    id: 'p5x_mcq_relatedparty_01', subjectId: 'p5_audit', chapterId: 'audit_fs_items', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 550 — Related Parties',
+    questionText: 'The auditor identifies a significant transaction with a related party that is outside the entity’s normal course of business. What is the most appropriate response?',
+    options: [
+      { id: 'a', text: 'Assume it is at arm’s length because it was approved by management' },
+      { id: 'b', text: 'Understand the business rationale, inspect relevant contracts and approvals, and evaluate whether the transaction is properly accounted for and disclosed' },
+      { id: 'c', text: 'Ignore it if the amount is paid in cash' },
+      { id: 'd', text: 'Treat all related-party transactions as automatically fraudulent'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'An unusual significant related-party transaction requires heightened attention; approval alone does not establish commercial substance or arm’s-length terms.',
+    explanation: 'SA 550 requires the auditor to understand the business rationale of significant transactions outside the entity’s normal course of business, inspect relevant agreements and evaluate accounting, disclosure and whether the transaction may indicate fraud.'
+  },
+  {
+    id: 'p6x_mcq_capm_02', subjectId: 'p6_fm_sm', chapterId: 'fm_cost_capital', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Cost of Equity — CAPM',
+    questionText: 'The risk-free rate is 7%, expected market return is 15% and the equity beta is 1.25. What is the cost of equity under CAPM?',
+    options: [
+      { id: 'a', text: '15%' },
+      { id: 'b', text: '16%' },
+      { id: 'c', text: '17%' },
+      { id: 'd', text: '18%'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'CAPM = risk-free rate + beta × market risk premium.',
+    explanation: 'Ke = 7% + 1.25(15% − 7%) = 7% + 10% = 17%.'
+  },
+  {
+    id: 'p6x_mcq_wacc_02', subjectId: 'p6_fm_sm', chapterId: 'fm_cost_capital', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Weighted Average Cost of Capital',
+    questionText: 'A company finances itself with 60% equity costing 16% and 40% debt with an after-tax cost of 7.5%. What is its WACC?',
+    options: [
+      { id: 'a', text: '10.5%' },
+      { id: 'b', text: '12.6%' },
+      { id: 'c', text: '13.0%' },
+      { id: 'd', text: '14.2%'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Use the after-tax cost of debt supplied and apply the market value weights.',
+    explanation: 'WACC = (60% × 16%) + (40% × 7.5%) = 9.6% + 3.0% = 12.6%.'
+  },
+  {
+    id: 'p6x_mcq_currentratio_01', subjectId: 'p6_fm_sm', chapterId: 'fm_ratios', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Ratio Analysis — Effect of Transactions on Current Ratio',
+    questionText: 'A company has current assets of ₹10 lakh and current liabilities of ₹5 lakh. It pays ₹1 lakh of current liabilities immediately from cash. What is the new current ratio?',
+    options: [
+      { id: 'a', text: '2.00 : 1' },
+      { id: 'b', text: '2.25 : 1' },
+      { id: 'c', text: '1.80 : 1' },
+      { id: 'd', text: '1.50 : 1'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Both current assets and current liabilities reduce by ₹1 lakh.',
+    explanation: 'After payment, current assets = ₹9 lakh and current liabilities = ₹4 lakh. Current ratio = 9/4 = 2.25 : 1.'
+  },
+  {
+    id: 'p6x_mcq_millerorr_01', subjectId: 'p6_fm_sm', chapterId: 'fm_working_capital', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Cash Management — Miller-Orr Model',
+    questionText: 'The Miller-Orr model is primarily used to determine:',
+    options: [
+      { id: 'a', text: 'The optimal order quantity for raw materials' },
+      { id: 'b', text: 'Control limits for cash balances when daily net cash flows are uncertain' },
+      { id: 'c', text: 'The optimum credit period for customers' },
+      { id: 'd', text: 'The economic life of fixed assets'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Miller-Orr is a stochastic cash management model; EOQ is an inventory model.',
+    explanation: 'The Miller-Orr model determines an upper control limit, lower control limit and return point for cash balances where daily net cash flows are uncertain, balancing transaction costs and the opportunity cost of holding cash.'
+  },
+  {
+    id: 'p6x_mcq_securitisation_01', subjectId: 'p6_fm_sm', chapterId: 'fm_financing', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Types of Financing — Securitisation',
+    questionText: 'Which statement best describes securitisation of financial assets?',
+    options: [
+      { id: 'a', text: 'A company converts ordinary equity shares into preference shares' },
+      { id: 'b', text: 'A pool of financial assets or receivables is transferred to a special purpose vehicle which issues securities backed by those assets' },
+      { id: 'c', text: 'A bank increases its cash reserve without transferring any assets' },
+      { id: 'd', text: 'A company replaces all short-term debt with share capital'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Securitisation converts illiquid financial assets into marketable securities through a structured vehicle.',
+    explanation: 'In securitisation, a pool of financial assets such as receivables is transferred to a special purpose vehicle (SPV), which finances the purchase by issuing securities backed by the cash flows from the assets.'
+  },
+  {
+    id: 'p6x_mcq_mendelow_01', subjectId: 'p6_fm_sm', chapterId: 'sm_intro', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Examiner Favorite',
+    icaiReference: 'Stakeholder Analysis — Mendelow’s Matrix',
+    questionText: 'Under Mendelow’s Matrix, how should stakeholders with high power and high interest generally be managed?',
+    options: [
+      { id: 'a', text: 'Keep informed with minimum communication' },
+      { id: 'b', text: 'Monitor with minimal effort' },
+      { id: 'c', text: 'Keep satisfied but do not involve them' },
+      { id: 'd', text: 'Manage closely and actively engage them'
+      }
+    ],
+    correctOptionId: 'd',
+    trapNote: 'High power + high interest = key players; manage closely.',
+    explanation: 'Mendelow’s Matrix classifies stakeholders by power and interest. Those with high power and high interest are key players and should be managed closely through active engagement.'
+  },
+  {
+    id: 'p6x_mcq_plc_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Product Life Cycle — Growth Stage',
+    questionText: 'Which condition is most characteristic of the growth stage of the Product Life Cycle?',
+    options: [
+      { id: 'a', text: 'Sales begin to rise rapidly, competitors enter and the firm may expand distribution and improve the product' },
+      { id: 'b', text: 'Sales are negligible and the product is being developed' },
+      { id: 'c', text: 'Sales decline steadily and the product is withdrawn' },
+      { id: 'd', text: 'The market is fully saturated and growth has stopped'
+      }
+    ],
+    correctOptionId: 'a',
+    trapNote: 'Growth follows introduction and is usually marked by rising sales and increasing competition.',
+    explanation: 'During the growth stage, sales increase rapidly, customer acceptance improves and competitors enter. Firms often expand distribution, improve product features and invest in marketing to build market share.'
+  },
+  {
+    id: 'p6x_mcq_leadership_01', subjectId: 'p6_fm_sm', chapterId: 'sm_exec', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Leadership',
+    questionText: 'Which activity is most closely associated with strategic leadership?',
+    options: [
+      { id: 'a', text: 'Focusing only on routine daily supervision' },
+      { id: 'b', text: 'Anticipating change, envisioning the future, maintaining flexibility and empowering others to create strategic change' },
+      { id: 'c', text: 'Avoiding uncertainty by refusing to revise strategy' },
+      { id: 'd', text: 'Delegating all strategic decisions to external consultants'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'Strategic leadership is future-oriented and involves shaping direction and enabling change.',
+    explanation: 'Strategic leadership involves anticipating, envisioning, maintaining flexibility and empowering others to create strategic change. It helps the organisation deal with complex and uncertain environments.'
+  },
+  {
+    id: 'p6x_mcq_surveillance_01', subjectId: 'p6_fm_sm', chapterId: 'sm_exec', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Control — Strategic Surveillance',
+    questionText: 'Management scans a broad range of internal and external events for unexpected developments that may affect the strategy, even when those developments are not directly linked to a specific premise. This is:',
+    options: [
+      { id: 'a', text: 'Premise control' },
+      { id: 'b', text: 'Implementation control' },
+      { id: 'c', text: 'Strategic surveillance' },
+      { id: 'd', text: 'Operational control'
+      }
+    ],
+    correctOptionId: 'c',
+    trapNote: 'Strategic surveillance is broad and general; premise control checks specific assumptions.',
+    explanation: 'Strategic surveillance is designed to monitor a broad range of events and information sources to uncover important but unanticipated developments that may threaten or affect the strategy.'
+  },
+  {
+    id: 'p6x_mcq_adl_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'ADL Matrix — Industry Maturity and Competitive Position',
+    questionText: 'The ADL Matrix evaluates a business primarily by considering which two dimensions?',
+    options: [
+      { id: 'a', text: 'Market growth and relative market share' },
+      { id: 'b', text: 'Industry maturity stage and competitive position' },
+      { id: 'c', text: 'Product price and product quality' },
+      { id: 'd', text: 'Political risk and economic growth'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'ADL combines industry life-cycle maturity with the organisation’s competitive position; BCG uses growth and relative share.',
+    explanation: 'The Arthur D. Little (ADL) Matrix analyses strategic business units using industry maturity (life-cycle stage) and competitive position. It helps determine appropriate strategic posture across different combinations.'
+  },
+  {
+    id: 'p6x_mcq_alliance_01', subjectId: 'p6_fm_sm', chapterId: 'sm_choices', type: 'mcq', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 2, difficulty: 'Standard ICAI',
+    icaiReference: 'Strategic Alliances',
+    questionText: 'Which statement best describes a strategic alliance?',
+    options: [
+      { id: 'a', text: 'Two firms permanently merge into a single legal entity' },
+      { id: 'b', text: 'Independent organisations cooperate to pursue shared strategic objectives while remaining separate entities' },
+      { id: 'c', text: 'A firm sells all its assets and exits the industry' },
+      { id: 'd', text: 'A company acquires every supplier in its value chain'
+      }
+    ],
+    correctOptionId: 'b',
+    trapNote: 'A strategic alliance involves cooperation, not necessarily merger or acquisition.',
+    explanation: 'A strategic alliance is an arrangement in which independent organisations cooperate to achieve shared strategic objectives while retaining their separate identities and ownership.'
+  }
 ];
 
 export const PAPER56_EXTRA_DESCRIPTIVES: DescriptiveQuestion[] = [
@@ -864,5 +1168,102 @@ export const PAPER56_EXTRA_DESCRIPTIVES: DescriptiveQuestion[] = [
       { step: 'Limitations and judgment', marks: 1, expectedKeywords: ['simplified model', 'cash flow', 'industry context'], description: 'Mention that the matrix is a guide and should be used with wider strategic analysis.' }
     ],
     suggestedAnswer: 'A is a Star (high growth, high relative market share); it may require investment to sustain growth and competitive position. B is a Question Mark (high growth, low share); management must decide whether to invest selectively to build share or exit. C is a Cash Cow (low growth, high share); it generally generates surplus cash that can support other businesses, and may be managed to maintain position or harvest. D is a Dog (low growth, low share); management may consider harvest, divestment or repositioning depending on strategic fit.\n\nThe BCG Matrix is a simplified portfolio tool. Decisions should also consider profitability, cash generation, competitive conditions, synergies, industry life cycle and the organisation’s strategic objectives.'
+  },
+  {
+    id: 'p5x_desc_sampling_01', subjectId: 'p5_audit', chapterId: 'audit_evidence', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 530 — Audit Sampling',
+    questionText: 'The auditor is testing a large population of sales invoices. Explain the factors affecting sample size in tests of details, distinguish sampling risk from non-sampling risk, and describe how the auditor evaluates misstatements identified in the sample.',
+    rubrics: [
+      { step: 'Sample size factors', marks: 3, expectedKeywords: ['assessed risk', 'tolerable misstatement', 'expected misstatement', 'desired assurance', 'population characteristics'], mandatoryCitations: ['SA 530'], description: 'Explain factors that increase or decrease sample size.' },
+      { step: 'Sampling and non-sampling risk', marks: 2, expectedKeywords: ['sample conclusion differs', 'entire population', 'inappropriate procedures', 'misinterpretation'], mandatoryCitations: ['SA 530'], description: 'Distinguish the two categories of audit risk.' },
+      { step: 'Evaluation of results', marks: 3, expectedKeywords: ['project misstatements', 'investigate nature and cause', 'tolerable misstatement', 'additional procedures'], mandatoryCitations: ['SA 530', 'SA 450'], description: 'Explain evaluation and response to sample results.' }
+    ],
+    suggestedAnswer: 'Sample size is affected by the auditor’s desired level of assurance, assessed risk of material misstatement, tolerable misstatement, expected misstatement, population characteristics and the extent of other relevant audit evidence. A higher assessed risk or lower tolerable misstatement generally increases sample size, while stronger other evidence may reduce it.\n\nSampling risk is the risk that the conclusion based on a sample differs from the conclusion that would be reached if the entire population were tested. Non-sampling risk arises from reasons unrelated to sampling, such as selecting an inappropriate procedure, failing to recognise an error or misinterpreting evidence.\n\nThe auditor investigates the nature and cause of misstatements, projects misstatements to the population where appropriate, considers whether the sample provides a reasonable basis for conclusions and evaluates the projected and uncorrected misstatements against tolerable misstatement and overall materiality. Additional procedures or expansion of testing may be required.'
+  },
+  {
+    id: 'p5x_desc_reporting_01', subjectId: 'p5_audit', chapterId: 'audit_report', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'SA 700, SA 701 and SA 705 — Auditor Reporting',
+    questionText: 'A listed entity has a material litigation matter that is adequately disclosed in the financial statements and, in the auditor’s judgment, is of most significance in the audit. Separately, the auditor identifies an accounting misstatement that is material but not pervasive. Explain the reporting treatment of the key audit matter and the misstatement.',
+    rubrics: [
+      { step: 'Key Audit Matter', marks: 3, expectedKeywords: ['SA 701', 'matters communicated to those charged with governance', 'most significance', 'separate KAM section'], mandatoryCitations: ['SA 701'], description: 'Explain the identification and reporting of the KAM.' },
+      { step: 'Modified opinion', marks: 3, expectedKeywords: ['material but not pervasive', 'qualified opinion', 'Basis for Qualified Opinion'], mandatoryCitations: ['SA 705'], description: 'State the appropriate opinion and basis section.' },
+      { step: 'Relationship between KAM and opinion', marks: 2, expectedKeywords: ['KAM not a substitute', 'does not modify opinion', 'modified opinion matter not repeated as KAM'], mandatoryCitations: ['SA 701', 'SA 705'], description: 'Explain the relationship between KAM reporting and a modified opinion.' }
+    ],
+    suggestedAnswer: 'Under SA 701, a Key Audit Matter is a matter that, in the auditor’s professional judgment, was of most significance in the audit of the current-period financial statements. The auditor determines KAMs from matters communicated with those charged with governance. The litigation may be reported in the KAM section if it meets the criteria and is adequately disclosed; the auditor describes why it was significant and how it was addressed.\n\nThe separate accounting misstatement is material but not pervasive. Under SA 705, the auditor expresses a qualified opinion and includes a Basis for Qualified Opinion section describing the misstatement and its effects, where practicable.\n\nKAM reporting does not replace a modified opinion and does not modify the opinion. A matter giving rise to a modified opinion is not described as a KAM in the same manner as an otherwise adequately addressed matter; the auditor follows SA 701 and SA 705 requirements.'
+  },
+  {
+    id: 'p5x_desc_receivables_01', subjectId: 'p5_audit', chapterId: 'audit_fs_items', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Standard ICAI',
+    icaiReference: 'Audit of Trade Receivables — Existence, Rights and Valuation',
+    questionText: 'Trade receivables form a material part of the financial statements. Several balances are overdue, a number of customers have disputed invoices, and subsequent cash receipts are available for some accounts. Explain the audit procedures relevant to existence, rights and obligations, valuation and presentation.',
+    rubrics: [
+      { step: 'Existence and confirmation', marks: 3, expectedKeywords: ['positive confirmations', 'alternative procedures', 'subsequent receipts', 'invoice and dispatch evidence'], mandatoryCitations: ['SA 505', 'SA 500'], description: 'Describe procedures to verify existence.' },
+      { step: 'Rights and valuation', marks: 3, expectedKeywords: ['legal ownership', 'factoring', 'security or assignment', 'ageing', 'expected credit loss', 'impairment'], description: 'Address rights and recoverability.' },
+      { step: 'Presentation and disclosure', marks: 2, expectedKeywords: ['classification', 'related parties', 'concentration', 'allowance', 'disclosure'], description: 'Explain presentation and disclosure checks.' }
+    ],
+    suggestedAnswer: 'Existence: The auditor may send positive external confirmations for selected balances and control the sending and receipt of requests. For non-responses, perform alternative procedures such as tracing subsequent receipts to bank statements and specific invoices, inspecting dispatch documents and customer correspondence, and examining sales invoices and credit notes. Disputed balances require specific investigation.\n\nRights and valuation: Inspect agreements for factoring, assignment, discounting or security over receivables to establish rights. Review ageing, customer financial condition, disputes, subsequent receipts and historical collection patterns. Evaluate the allowance for expected credit losses or impairment under the applicable framework and test management’s assumptions.\n\nPresentation: Check classification as current or non-current, appropriate offsetting, related-party balances, concentration of credit risk and required disclosures. Assess whether overdue or disputed amounts are adequately provided for and disclosed.'
+  },
+  {
+    id: 'p5x_desc_relatedparty_01', subjectId: 'p5_audit', chapterId: 'audit_fs_items', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'SA 550 — Related Parties',
+    questionText: 'During the audit, the auditor discovers a significant transaction with an entity controlled by a director. The transaction is unusual, was not included in the related-party register and was recorded at a price substantially different from comparable market transactions. Explain the auditor’s responsibilities and procedures.',
+    rubrics: [
+      { step: 'Identify and assess related-party risk', marks: 2, expectedKeywords: ['SA 550', 'management inquiry', 'records and documents', 'fraud risk factors'], mandatoryCitations: ['SA 550'], description: 'Explain identification and risk assessment.' },
+      { step: 'Audit procedures', marks: 2, expectedKeywords: ['business rationale', 'contracts', 'approval', 'terms', 'supporting evidence'], mandatoryCitations: ['SA 550'], description: 'Describe procedures for the unusual transaction.' },
+      { step: 'Accounting and disclosure', marks: 2, expectedKeywords: ['complete and accurate disclosure', 'arm’s length assertion', 'material misstatement', 'communication'], mandatoryCitations: ['SA 550'], description: 'Explain the evaluation and reporting implications.' }
+    ],
+    suggestedAnswer: 'Under SA 550, the auditor remains alert for related-party information throughout the audit and makes inquiries of management and those charged with governance, inspects relevant records and evaluates the completeness of related-party identification. The director’s control of the counterparty indicates a related-party relationship.\n\nThe auditor should understand the business rationale, inspect contracts, board minutes and approvals, examine supporting documents, evaluate the commercial substance and compare the terms with available evidence. An unusual transaction outside the normal course of business requires heightened scrutiny and may indicate fraud.\n\nThe auditor evaluates whether the transaction is properly accounted for and whether the nature of the relationship, transaction amount and relevant balances are adequately disclosed. If management has omitted or misstated the related-party information, the auditor communicates the matter and considers the effect on the audit opinion.'
+  },
+  {
+    id: 'p6x_desc_costcapital_pref_01', subjectId: 'p6_fm_sm', chapterId: 'fm_cost_capital', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 10, difficulty: 'Examiner Favorite',
+    icaiReference: 'Cost of Capital — WACC with Equity, Preference Shares and Debt',
+    questionText: 'A company has the following long-term capital at market value: equity ₹50 lakh, 12% preference shares ₹20 lakh and 10% debentures ₹30 lakh. The current market price per equity share is ₹125 and the expected dividend next year is ₹10 per share, with a constant growth rate of 5%. Preference shares are irredeemable and trade at ₹100 each. Debentures are irredeemable and trade at par. The corporate tax rate is 25%. Calculate the cost of equity using the dividend growth model, cost of preference capital, after-tax cost of debt and WACC.',
+    rubrics: [
+      { step: 'Cost of equity', marks: 3, expectedKeywords: ['D1 10', 'P0 125', 'g 5%', '13%'], description: 'Calculate Ke using D1/P0 + g.' },
+      { step: 'Preference and debt cost', marks: 3, expectedKeywords: ['12%', '10%', '7.5%'], description: 'Calculate preference cost and after-tax debt cost.' },
+      { step: 'WACC', marks: 4, expectedKeywords: ['50% equity', '20% preference', '30% debt', '6.5%', '2.4%', '2.25%', '11.15%'], description: 'Apply market value weights and calculate WACC.' }
+    ],
+    suggestedAnswer: 'Cost of equity under dividend growth model: Ke = D1/P0 + g = ₹10/₹125 + 5% = 8% + 5% = 13%.\n\nCost of preference capital = Preference dividend / Net proceeds = 12% (shares trade at par).\n\nAfter-tax cost of debt = 10%(1 − 25%) = 7.5%.\n\nTotal market value = ₹50 lakh + ₹20 lakh + ₹30 lakh = ₹100 lakh. Weights: Equity 50%, Preference 20%, Debt 30%. WACC = (13% × 50%) + (12% × 20%) + (7.5% × 30%) = 6.5% + 2.4% + 2.25% = 11.15%.'
+  },
+  {
+    id: 'p6x_desc_ratios_01', subjectId: 'p6_fm_sm', chapterId: 'fm_ratios', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'Financial Analysis and Planning — Ratio Analysis',
+    questionText: 'The following information relates to Delta Ltd. for the year: Revenue from operations ₹40 lakh; cost of goods sold ₹24 lakh; operating expenses ₹8 lakh; finance cost ₹2 lakh; current assets ₹12 lakh; inventory ₹3 lakh; prepaid expenses ₹1 lakh; current liabilities ₹6 lakh; capital employed ₹20 lakh; EBIT ₹6 lakh. Calculate (i) gross profit ratio, (ii) operating ratio, (iii) quick ratio and (iv) return on capital employed.',
+    rubrics: [
+      { step: 'Gross profit ratio', marks: 2, expectedKeywords: ['gross profit ₹16 lakh', '40%'], description: 'Calculate gross profit as a percentage of revenue.' },
+      { step: 'Operating ratio', marks: 2, expectedKeywords: ['operating cost ₹32 lakh', '80%'], description: 'Calculate cost of goods sold plus operating expenses as a percentage of revenue.' },
+      { step: 'Quick ratio', marks: 2, expectedKeywords: ['quick assets ₹8 lakh', '1.33 : 1'], description: 'Exclude inventory and prepaid expenses.' },
+      { step: 'ROCE', marks: 2, expectedKeywords: ['EBIT ₹6 lakh', 'capital employed ₹20 lakh', '30%'], description: 'Calculate return on capital employed.' }
+    ],
+    suggestedAnswer: '1. Gross profit = Revenue ₹40 lakh − COGS ₹24 lakh = ₹16 lakh. Gross profit ratio = 16/40 × 100 = 40%.\n\n2. Operating cost = COGS ₹24 lakh + Operating expenses ₹8 lakh = ₹32 lakh. Operating ratio = 32/40 × 100 = 80%.\n\n3. Quick assets = Current assets ₹12 lakh − Inventory ₹3 lakh − Prepaid expenses ₹1 lakh = ₹8 lakh. Quick ratio = 8/6 = 1.33 : 1.\n\n4. ROCE = EBIT / Capital employed × 100 = 6/20 × 100 = 30%.'
+  },
+  {
+    id: 'p6x_desc_millerorr_01', subjectId: 'p6_fm_sm', chapterId: 'fm_working_capital', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 6, difficulty: 'Standard ICAI',
+    icaiReference: 'Cash Management — Miller-Orr Model',
+    questionText: 'Explain the Miller-Orr model of cash management. Identify the lower limit, upper limit and return point, and explain how the model balances transaction costs against the opportunity cost of holding cash.',
+    rubrics: [
+      { step: 'Model purpose and assumptions', marks: 2, expectedKeywords: ['uncertain daily net cash flows', 'transaction cost', 'opportunity cost', 'variance'], description: 'Explain the purpose and key assumptions.' },
+      { step: 'Control limits', marks: 2, expectedKeywords: ['lower limit', 'upper limit', 'return point', 'spread'], description: 'Explain the three cash balance levels.' },
+      { step: 'Decision rule', marks: 2, expectedKeywords: ['buy securities at upper limit', 'sell securities at lower limit', 'return point'], description: 'Explain the cash adjustment mechanism.' }
+    ],
+    suggestedAnswer: 'The Miller-Orr model is a stochastic cash management model used where daily net cash flows are uncertain. It balances the fixed transaction cost of buying or selling marketable securities against the opportunity cost of holding cash. The model assumes a specified minimum cash balance, a known transaction cost, an opportunity cost and a variance in daily net cash flows.\n\nThe lower limit is the minimum cash balance set by management. The model calculates an upper control limit and a return point. When the cash balance reaches the upper limit, the firm invests the excess in marketable securities to bring cash back to the return point. When the cash balance reaches the lower limit, the firm sells securities to restore cash to the return point. Within the limits, no transaction is required.'
+  },
+  {
+    id: 'p6x_desc_sm_leadership_01', subjectId: 'p6_fm_sm', chapterId: 'sm_intro', type: 'descriptive', importance: 'HIGH',
+    source: 'Original Jan 2027 practice question — ICAI syllabus aligned', marks: 8, difficulty: 'Examiner Favorite',
+    icaiReference: 'Strategic Management — Strategic Leadership and Stakeholder Management',
+    questionText: 'A company is implementing a major digital transformation. Employees fear job losses, suppliers are concerned about new systems, customers expect faster service and regulators require strong data protection. Explain the role of strategic leadership in managing the change and how stakeholder analysis can support implementation.',
+    rubrics: [
+      { step: 'Strategic leadership role', marks: 3, expectedKeywords: ['anticipate change', 'envision', 'maintain flexibility', 'empower', 'communicate vision'], description: 'Explain the leadership actions required to guide strategic change.' },
+      { step: 'Stakeholder identification and analysis', marks: 3, expectedKeywords: ['employees', 'suppliers', 'customers', 'regulators', 'power', 'interest'], description: 'Identify stakeholders and assess their interests and influence.' },
+      { step: 'Engagement and implementation', marks: 2, expectedKeywords: ['manage closely', 'keep satisfied', 'keep informed', 'monitor', 'feedback'], description: 'Recommend appropriate stakeholder engagement.' }
+    ],
+    suggestedAnswer: 'Strategic leadership involves anticipating and interpreting change, developing a compelling vision, maintaining flexibility, making strategic choices and empowering others to implement change. The leader should communicate the purpose of digital transformation, address employee concerns, provide reskilling, secure resources and monitor progress.\n\nStakeholders include employees, suppliers, customers and regulators. Their power and interest should be assessed, for example through Mendelow’s Matrix. High-power/high-interest stakeholders should be managed closely; high-power/low-interest stakeholders kept satisfied; low-power/high-interest stakeholders kept informed; and low-power/low-interest stakeholders monitored.\n\nThe company should engage employees through consultation and training, suppliers through transition planning, customers through service communication and regulators through compliance assurance. Feedback and performance measures should be used to adjust implementation.'
   }
 ];
