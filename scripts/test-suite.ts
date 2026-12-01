@@ -65,6 +65,7 @@ assert(Boolean(csrCase?.descriptiveQuestions[0].questionText.includes('₹ 6.67 
 assert(!Boolean(csrCase?.descriptiveQuestions[0].questionText.includes('₹ 9 Lakhs')), 'CSR case does not confuse voluntary budget with statutory obligation');
 assert(Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('₹ 6.67 Lakhs')), 'CSR model answer computes statutory unspent obligation');
 assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('or budgeted unspent ₹ 9 Lakhs')), 'CSR model answer contains no conflicting alternative amount');
+assert(!Boolean(csrCase?.descriptiveQuestions[0].suggestedAnswer.includes('budgeted ₹ 15 Lakhs')), 'CSR model answer does not refer to a budget absent from the scenario');
 
 // 4. Audit official CA Intermediate paper mark split.
 console.log('\\n4. Auditing CA Intermediate paper mark split...');
