@@ -48,7 +48,7 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
             Evaluated Past Year Exam Papers & Official Revision Test Papers
           </h1>
           <p className="text-xs text-slate-400">
-            All questions extracted with ICAI Examiner Observations, marking traps, and model answers.
+            Official ICAI source papers are linked below. Only questions explicitly present in the practice bank are available for in-app solving; linked PDFs are not falsely presented as extracted question sets.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                   </span>
 
                   <span className="text-xs font-bold text-amber-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
-                    ICAI Toughness: {paper.difficultyRating}
+                    {paper.difficultyRating === 'Not rated' ? 'Difficulty not rated' : `Difficulty: ${paper.difficultyRating}`}
                   </span>
                 </div>
 
@@ -137,10 +137,10 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                 {/* Key Topics Tested */}
                 <div className="space-y-1.5 pt-2 border-t border-slate-700/60">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                    Core Topics Tested in this Session:
+                    Revision topics / source status:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
-                    {paper.keyTopicsTested.map((topic, ti) => (
+                    {paper.keyTopicsTested.length > 0 ? paper.keyTopicsTested.map((topic, ti) => (
                       <span key={ti} className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 text-[11px] border border-slate-700/80">
                         {topic}
                       </span>
@@ -152,7 +152,7 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                 <div className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
                   <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" />
-                    <span>ICAI Examiner Feedback & Common Mistakes:</span>
+                    <span>Revision note & source status:</span>
                   </span>
                   <p className="text-xs text-slate-300/90 leading-relaxed font-sans">
                     {paper.examinerObservations}
@@ -160,8 +160,10 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="pt-3 border-t border-slate-700/60 flex items-center gap-3">
+              {/* Source and practice actions */}
+              <div className="pt-3 border-t border-slate-700/60 flex flex-col gap-3">
+                {paper.sourceUrl && <a href={paper.sourceUrl} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all">Open official ICAI source PDF <ArrowRight className="w-3.5 h-3.5" /></a>}
+                <div className="flex items-center gap-3">
                 <button
                   onClick={() => {
                     onSelectSubject(paper.subjectId, 'descriptive');
@@ -170,7 +172,7 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                   className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-md transition-all"
                 >
                   <PenTool className="w-3.5 h-3.5" />
-                  <span>Solve Descriptive Problems</span>
+                  <span>Practice subject descriptive bank</span>
                 </button>
 
                 <button
@@ -181,8 +183,9 @@ export const PastPapersVault: React.FC<PastPapersVaultProps> = ({
                   className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 transition-all"
                 >
                   <FileText className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Practice MCQs</span>
+                  <span>Practice subject MCQ bank</span>
                 </button>
+                </div>
               </div>
             </div>
           );
