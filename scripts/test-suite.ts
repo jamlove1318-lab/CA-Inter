@@ -130,7 +130,7 @@ assert(!Boolean(salaryTaxQuestion?.questionText.includes('AY 2024-25')), 'Sectio
 
 
 // 7. Audit Dynamic Descriptive Questions Generator
-console.log('\n6. Auditing Dynamic Descriptive Generator...');
+console.log('\n7. Auditing Dynamic Descriptive Generator...');
 for (const sub of subjects) {
   for (let i = 0; i < 5; i++) {
     const desc = QuestionGeneratorService.generateDynamicDescriptiveQuestion(sub);
@@ -140,7 +140,7 @@ for (const sub of subjects) {
 }
 
 // 8. Audit EvaluatorService
-console.log('\n7. Auditing EvaluatorService (ICAI Step Marking Engine)...');
+console.log('\n8. Auditing EvaluatorService (ICAI Step Marking Engine)...');
 const sampleQ = DESCRIPTIVE_DATABASE[0];
 const mockEvalGood = EvaluatorService.evaluateAnswer(sampleQ, sampleQ.suggestedAnswer);
 assert(mockEvalGood.percentage >= 70, `Model answer evaluates to high score (${mockEvalGood.percentage}%)`);
