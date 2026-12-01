@@ -138,7 +138,7 @@ export const PAPER56_EXTRA_CASE_STUDIES: CaseStudyQuestion[] = [
         icaiReference: 'WACC — Market Value Weights',
         questionText: 'Using the existing company capital structure and existing business beta of 1.20, what is the company’s WACC?',
         options: [
-          { id: 'a', text: '11.70%' },
+          { id: 'a', text: '12.36%' },
           { id: 'b', text: '12.84%' },
           { id: 'c', text: '13.20%' },
           { id: 'd', text: '14.00%'
