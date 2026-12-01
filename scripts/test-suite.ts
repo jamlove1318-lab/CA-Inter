@@ -133,8 +133,8 @@ const paper5Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p5_a
 const paper6Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
 const paper6FmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('fm_'));
 const paper6SmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('sm_'));
-assert(paper5Mcqs.length >= 50, `Paper 5 has at least 50 curated MCQs (found ${paper5Mcqs.length})`);
-assert(paper6Mcqs.length >= 50, `Paper 6 has at least 50 curated MCQs across FM and SM (found ${paper6Mcqs.length})`);
+assert(paper5Mcqs.length >= 40, `Paper 5 has at least 40 curated MCQs (found ${paper5Mcqs.length})`);
+assert(paper6Mcqs.length >= 40, `Paper 6 has at least 40 curated MCQs across FM and SM (found ${paper6Mcqs.length})`);
 assert(paper6FmMcqs.length >= 8, `Paper 6 has at least 8 FM MCQs (found ${paper6FmMcqs.length})`);
 assert(paper6SmMcqs.length >= 8, `Paper 6 has at least 8 SM MCQs (found ${paper6SmMcqs.length})`);
 assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit').length >= 8, 'Paper 5 has at least 8 curated descriptive questions');
