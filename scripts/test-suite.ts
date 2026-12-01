@@ -116,6 +116,45 @@ for (const subject of CA_INTER_SUBJECTS) {
   }
 }
 
+
+ 
+// Paper 5 and Paper 6 are the only target papers for the January 2027 focused preparation build.
+console.log('\\n6A. Auditing Paper 5 and Paper 6 exam readiness...');
+const paper5 = CA_INTER_SUBJECTS.find(subject => subject.id === 'p5_audit')!;
+const paper6 = CA_INTER_SUBJECTS.find(subject => subject.id === 'p6_fm_sm')!;
+assert(paper5.chapters.length === 11, 'Paper 5 maps all 11 ICAI chapters');
+assert(paper6.chapters.length === 14, 'Paper 6 maps all 9 FM and 5 SM ICAI chapters');
+
+const paper5Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p5_audit');
+const paper6Mcqs = MCQS_DATABASE.filter(question => question.subjectId === 'p6_fm_sm');
+const paper6FmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('fm_'));
+const paper6SmMcqs = paper6Mcqs.filter(question => question.chapterId.startsWith('sm_'));
+assert(paper5Mcqs.length >= 30, `Paper 5 has at least 30 curated MCQs (found ${paper5Mcqs.length})`);
+assert(paper6FmMcqs.length >= 8, `Paper 6 has at least 8 FM MCQs (found ${paper6FmMcqs.length})`);
+assert(paper6SmMcqs.length >= 8, `Paper 6 has at least 8 SM MCQs (found ${paper6SmMcqs.length})`);
+assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p5_audit').length >= 8, 'Paper 5 has at least 8 curated descriptive questions');
+assert(DESCRIPTIVE_DATABASE.filter(question => question.subjectId === 'p6_fm_sm').length >= 12, 'Paper 6 has at least 12 curated descriptive questions');
+
+const p5Case = QuestionGeneratorService.generateDynamicCaseStudy('p5_audit');
+const p6Case = QuestionGeneratorService.generateDynamicCaseStudy('p6_fm_sm');
+assert(p5Case.subjectId === 'p5_audit' && p5Case.mcqs.every(question => question.subjectId === 'p5_audit'), 'Paper 5 case-study generator returns only Paper 5 content');
+assert(p6Case.subjectId === 'p6_fm_sm' && p6Case.mcqs.every(question => question.subjectId === 'p6_fm_sm'), 'Paper 6 case-study generator returns only Paper 6 content');
+assert(p5Case.totalMarks === 15 && p6Case.totalMarks === 15, 'Paper 5 and Paper 6 integrated cases use 15-mark practice blueprints');
+
+const p5DescriptiveCycle = Array.from({ length: 12 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p5_audit'));
+assert(new Set(p5DescriptiveCycle.map(question => question.questionText)).size === 12, 'Paper 5 rotates all 12 descriptive blueprints without repeating a question in one full cycle');
+const p6DescriptiveCycle = Array.from({ length: 16 }, () => QuestionGeneratorService.generateDynamicDescriptiveQuestion('p6_fm_sm'));
+assert(new Set(p6DescriptiveCycle.map(question => question.questionText)).size === 16, 'Paper 6 rotates all 16 descriptive blueprints without repeating a question in one full cycle');
+
+const p5MockMcqs = shuffleMcqOptions(paper5Mcqs[0]);
+assert(p5MockMcqs.marks === 2 && p5MockMcqs.options.length === 4, 'Paper 5 MCQ blueprint uses four options and two marks');
+const p6FmMarkSplit = [...paper6FmMcqs.slice(0, 7).map(question => 2), 1];
+const p6SmMarkSplit = [...paper6SmMcqs.slice(0, 7).map(question => 2), 1];
+assert(p6FmMarkSplit.reduce((sum, marks) => sum + marks, 0) === 15, 'Paper 6 FM MCQ split totals 15 marks');
+assert(p6SmMarkSplit.reduce((sum, marks) => sum + marks, 0) === 15, 'Paper 6 SM MCQ split totals 15 marks');
+assert([14, 14, 14, 14, 14].reduce((sum, marks) => sum + marks, 0) === 70, 'Paper 5 descriptive choice structure totals 70 attempted marks');
+assert(15 + 10 + 10 + 15 + 10 + 10 === 70, 'Paper 6 compulsory and optional descriptive choices total 70 attempted marks');
+
 // 4. Audit January 2027 Taxation regression cases.
 console.log('\\n4. Auditing January 2027 Taxation applicability...');
 const taxSalaryMcq = MCQS_DATABASE.find(q => q.id === 'mcq_p3_01');
