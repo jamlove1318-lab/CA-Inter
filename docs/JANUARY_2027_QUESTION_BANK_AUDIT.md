@@ -1,48 +1,67 @@
-# CA Intermediate January 2027 question-engine audit
+# January 2027 Paper 5 and Paper 6 Question-Bank Audit
 
-## Target examination
-January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the source of truth for paper scope, amendments, statutory updates, and study-material editions.
+## Scope
 
-## Confirmed root causes
-- The descriptive generator had only four templates per paper and chose independently with Math.random on every call. It could repeat the same blueprint while other templates were unused.
-- MCQ, beginner, and case-study template cycles existed only in module memory. Reloading the app restarted the sequence.
-- Existing automated tests validated that generated questions had text, options, answers, and rubrics, but did not assert question-template diversity.
-- The salary-computation descriptive template used AY 2024-25 slab assumptions despite being presented as current practice.
+The current focused improvement branch targets only Paper 5 (Auditing and Ethics) and Paper 6 (Financial Management and Strategic Management) for the January 2027 attempt. Other papers are out of scope for this work.
 
-## Changes on this branch
-- Added persistent sampling-without-replacement queues for MCQ, beginner, descriptive, and case-study templates. Browser localStorage keeps the remaining shuffled template sequence across refreshes; in-memory fallback supports environments without browser storage. A regression test now clears the in-memory cache and confirms the next generation resumes from the saved browser queue.
-- Descriptive templates now rotate without replacement within each paper/topic before a new cycle begins.
-- Updated the Section 115BAC salary-computation descriptive template and added a Section 115BAC slab-rate MCQ using AY 2026-27 new-regime slab rates (Finance Act 2025), standard deduction, Chapter VI-A treatment, and 4% cess.
-- Updated the related Section 50C and Section 40(a)(ia) scenario dates to FY 2025-26 / AY 2026-27.
-- Removed the modal's false claim that the current template engine supplies an infinite number of verified ICAI questions.
-- Prevented chapter-filtered practice from injecting questions from unrelated chapters. Intermediate and hard MCQ filters now stay on curated questions until the generated templates have reliable difficulty tags; beginner and mixed practice can use the template generator.
-- Corrected the mock exam label so it no longer claims to be a complete 100-mark ICAI paper. Paper 4's incorrect zero-MCQ configuration was subsequently corrected in the follow-up Paper 4 patch.
-- Added regression checks for four distinct descriptive blueprints per paper and the AY 2026-27 Section 115BAC template.
+## Baseline problems found
 
-## Static bank coverage measured during the audit
-- The static bank now contains 67 MCQs and 14 descriptive questions across 70 listed syllabus chapters. Paper-level MCQ counts are 11 / 14 / 13 / 8 / 12 / 9; descriptive counts are 2 / 3 / 2 / 3 / 2 / 2.
-- There are 4 integrated case studies in the current case-study database.
-- The question-coverage audit initially identified 15 missing chapters; adding original January 2027 practice questions for those chapters exposed two further gaps that were absent from the earlier manual list: AS framework and residential status. Both are now covered as well. The new additions comprise 10 MCQs and 7 descriptive questions in this phase, and the automated coverage assertion checks every syllabus chapter against static questions, case-study questions and generated blueprints.
-- All static and generated MCQ/descriptive chapter IDs are now checked against the canonical syllabus chapter list. Chapter-specific MCQ practice no longer inserts unrelated questions; where no curated question exists, it directs the learner to mixed practice instead.
-- This remains far too sparse for full-syllabus exam preparation. It explains why users exhaust curated questions quickly and encounter the same small set of generator templates.
+The previous repository had a very small curated question bank for these papers, a limited number of descriptive templates, and a subject chapter map that did not reflect the full ICAI chapter structure. The exam simulator also generated only five MCQs and three descriptive questions, so it was a short sampler rather than a full ICAI-format mock paper.
 
-## Additional paper-pattern correction\n- Corrected Paper 4 Costing metadata from 0 MCQ / 100 descriptive to 30 MCQ / 70 descriptive, consistent with ICAI's published new-scheme pattern for all six Intermediate papers. The practice mock sampler now includes MCQs for Paper 4 as well. The sampler still does not reproduce a full 100-mark ICAI paper or guarantee that all its MCQs are case-scenario based.\n\n## Additional content-quality correction
-- Fixed an internal contradiction in the integrated CSR case: the statutory obligation is ₹12.67 lakh and ₹6 lakh was spent, so the unspent statutory obligation is ₹6.67 lakh. The prior prompt mixed that statutory amount with a ₹15 lakh voluntary budget and presented both ₹6.67 lakh and ₹9 lakh as possible unspent amounts. A regression test now guards against the contradiction.
+The dynamic case-study method also ignored the requested Paper 5 or Paper 6 subject and could return a case from another paper.
 
-## Findings that remain open
-- The app is still a deterministic template-and-variation engine, not an AI question-generation service. It cannot honestly guarantee infinitely many unique, independently validated questions.
-- The descriptive engine still has only four base blueprints per paper. Rotation prevents premature repeats; it does not create broad chapter-level coverage.
-- The static question bank and all remaining Taxation MCQ/descriptive templates require a full January 2027 applicability review against ICAI study material, statutory updates, RTPs, and MTPs. Updating an assessment-year label alone is not legal validation.
-- The mock simulator still assembles only five MCQs and three descriptive questions for most papers (three descriptive questions for Paper 4). It is a timed practice sampler, not a full 100-mark paper. A paper-wise 100-mark blueprint and full question selection logic are still needed.
-- MCQ question formats, assertion-reason, multiple-statement, case-scenario, practical, and full-paper blueprint coverage need to be expanded and independently validated. Existing coverage is not yet complete.
+## Syllabus mapping corrected
+
+- Paper 5: all 11 ICAI chapters are now represented separately.
+- Paper 6: all 9 Financial Management chapters and all 5 Strategic Management chapters are now represented separately (14 total).
+
+The legacy topic identifiers for automated audit environment and special audits have been mapped into the relevant official chapter structure rather than treated as extra syllabus chapters.
+
+## Question-bank expansion
+
+New independently written January 2027 practice material has been added in:
+- `src/data/paper56QuestionBank.ts`
+- `src/data/paper56CaseStudies.ts`
+
+The additions include:
+- Paper 5 questions across audit planning, risk assessment, evidence, financial-statement items, documentation, completion, reporting, company audit, bank audit and ethics.
+- Paper 6 questions across the FM and SM syllabus, including numerical MCQs, numerical descriptive problems, strategic analysis, strategic choices and implementation.
+- Integrated Paper 5 audit-risk case study.
+- Integrated Paper 6 financial-management case study.
+- Integrated Paper 6 strategic-management case study.
+
+All new items are labelled as original practice questions. They are not copied or represented as official ICAI questions.
+
+## Generator changes
+
+- Curated Paper 5 and Paper 6 MCQs are now included in the rotating dynamic MCQ pools.
+- Curated descriptive questions are included in the Paper 5 and Paper 6 descriptive rotation.
+- Paper-specific case-study generation now selects only cases belonging to the requested subject.
+- Unique practice IDs are assigned to generated copies to avoid overwriting attempts against the source record.
+
+This is a finite curated bank plus dynamic templates and rotation. It is not literally unlimited unique content. Future expansion should add new independently authored blueprints and parameterized numerical variants, rather than promise unlimited questions.
+
+## Full-paper simulation
+
+The Paper 5 simulator now builds a 100-mark paper using:
+- 15 MCQs × 2 marks = 30.
+- Six descriptive questions × 14 marks offered.
+- Q1 compulsory and the best four of Q2–Q6 counted = 70 attempted marks.
+
+The Paper 6 simulator now builds a 100-mark paper using:
+- Eight FM and eight SM MCQs, 15 marks per section.
+- FM descriptive Q1 compulsory (15) plus best two of Q2–Q4 (10 each).
+- SM descriptive Q5 compulsory (15) plus best two of Q6–Q8 (10 each).
 
 ## Verification status
-The source changes are committed to this dedicated branch for review. A successful GitHub source edit is not proof of a successful build or test run. Run the following in a clean checkout before merging:
 
-```bash
-npm install --package-lock=false
-npm test
-npm run build
-```
+Automated regression tests have been added for:
+- 11 Paper 5 and 14 Paper 6 syllabus chapters.
+- Question bank size and Paper 6 FM/SM MCQ distribution.
+- Descriptive question rotation.
+- Paper-specific case-study generation.
+- Exam mark totals and section structure.
 
-Do not describe the question bank as complete or unlimited until those checks pass and the paper-by-paper January 2027 content audit is finished.
+**Do not treat this work as complete until GitHub Actions reports both the question-bank test suite and production build as successful.** A passing build does not replace a final technical review of the statutory provisions, answer calculations and chapter references.
+
+See [PAPER_5_6_JANUARY_2027_SOURCE_REGISTER.md](./PAPER_5_6_JANUARY_2027_SOURCE_REGISTER.md) for source provenance and the exact attempt-specific material used.
