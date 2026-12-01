@@ -407,11 +407,23 @@ export const ExamSimulator: React.FC = () => {
               <div className="flex items-center justify-between pb-3 border-b border-slate-700">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-lg bg-blue-950 text-blue-300 text-xs font-bold border border-blue-800">
-                    {isMcq ? `MCQ ${currentQIndex + 1} of ${paperMcqs.length}` : selectedSubjectId === 'p6_fm_sm' ? `Descriptive Q${currentQIndex - paperMcqs.length + 1} of 8` : selectedSubjectId === 'p5_audit' ? `Descriptive Q${currentQIndex - paperMcqs.length + 1} of 6` : `Question ${currentQIndex + 1} of ${totalQuestions}`}
+                    {isMcq ? selectedSubjectId === 'p6_fm_sm' ? (currentQIndex < 8 ? `FM MCQ ${currentQIndex + 1} of 8` : `SM MCQ ${currentQIndex - 7} of 8`) : `MCQ ${currentQIndex + 1} of ${paperMcqs.length}` : selectedSubjectId === 'p6_fm_sm' ? `Descriptive Q${currentQIndex - paperMcqs.length + 1} of 8` : selectedSubjectId === 'p5_audit' ? `Descriptive Q${currentQIndex - paperMcqs.length + 1} of 6` : `Question ${currentQIndex + 1} of ${totalQuestions}`}
                   </span>
                   <span className="text-xs text-slate-400">
                     ({isMcq ? `Part I: MCQ • ${currentMcq?.marks} Marks` : `Part II: Descriptive • ${currentDesc?.marks} Marks`})
                   </span>
+                  {!isMcq && selectedSubjectId === 'p5_audit' && (
+                    <span className="text-[10px] text-amber-300">{currentQIndex === paperMcqs.length ? 'Compulsory question' : 'Optional — answer any 4 of Q2–Q6'}</span>
+                  )}
+                  {!isMcq && selectedSubjectId === 'p6_fm_sm' && (
+                    <span className="text-[10px] text-amber-300">
+                      {currentQIndex === paperMcqs.length || currentQIndex === paperMcqs.length + 4
+                        ? 'Compulsory question'
+                        : currentQIndex < paperMcqs.length + 4
+                          ? 'FM optional — answer any 2 of Q2–Q4'
+                          : 'SM optional — answer any 2 of Q6–Q8'}
+                    </span>
+                  )}
                 </div>
 
                 <button
