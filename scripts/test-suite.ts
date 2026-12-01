@@ -79,7 +79,9 @@ const officialPaper56Sources = PAST_PAPERS_VAULT.filter(p => p.sourceUrl);
 assert(officialPaper56Sources.length >= 18, `Official Paper 5/6 source catalogue includes 16 new-scheme PYQs and both Jan 2027 RTPs (found ${officialPaper56Sources.length})`);
 for (const paper of officialPaper56Sources) {
   assert(paper.sourceUrl?.startsWith('https://resource.cdn.icai.org/'), `Official source ${paper.id} links to the ICAI CDN`);
-  assert(paper.questionIds.length === 0 && Boolean(paper.sourceStatus), `Source-only entry ${paper.id} is not falsely marked as extracted into the app`);
+  assert(Boolean(paper.sourceStatus), `Source entry ${paper.id} declares its extraction status`);
+  if (paper.sourceStatus === 'partially-mapped') assert(paper.questionIds.length > 0, `Partially mapped source ${paper.id} identifies its mapped questions`);
+  else assert(paper.questionIds.length === 0, `Source-only entry ${paper.id} is not falsely marked as extracted into the app`);
 }
 
 // 3. Audit case-study arithmetic and internal consistency.
