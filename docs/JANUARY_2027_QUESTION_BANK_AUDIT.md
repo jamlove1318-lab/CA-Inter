@@ -16,7 +16,7 @@ January 2027 CA Intermediate. ICAI's January 2027 applicability guidance is the 
 - Updated the related Section 50C and Section 40(a)(ia) scenario dates to FY 2025-26 / AY 2026-27.
 - Removed the modal's false claim that the current template engine supplies an infinite number of verified ICAI questions.
 - Prevented chapter-filtered practice from injecting questions from unrelated chapters. Intermediate and hard MCQ filters now stay on curated questions until the generated templates have reliable difficulty tags; beginner and mixed practice can use the template generator.
-- Corrected the mock exam label so it no longer claims to be a complete 100-mark ICAI paper, and removed MCQs from Paper 4 (Costing), which is descriptive-only in the current paper configuration.
+- Corrected the mock exam label so it no longer claims to be a complete 100-mark ICAI paper. Paper 4's incorrect zero-MCQ configuration was subsequently corrected in the follow-up Paper 4 patch.
 - Added regression checks for four distinct descriptive blueprints per paper and the AY 2026-27 Section 115BAC template.
 
 ## Static bank coverage measured during the audit
